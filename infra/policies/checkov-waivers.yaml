@@ -1,0 +1,25 @@
+# Checkov Suppression & Waiver Governance Registry (CICD-SEC-04)
+#
+# Modifications to this file require explicit review by security owners (.github/CODEOWNERS).
+# Every `# checkov:skip=<CHECK_ID>:<reason>` annotation in `infra/terraform/` MUST correspond
+# to an active, non-expired entry in `waivers` below.
+#
+# Non-waivable critical GCP checks (hardcoded denylist in scripts/ci/audit_checkov_waivers.py):
+#   - CKV_GCP_15  (BigQuery anonymous/public access)
+#   - CKV_GCP_28  (GCS anonymous/public access)
+#   - CKV_GCP_43  (KMS key rotation <= 90 days)
+#   - CKV_GCP_60  (Cloud SQL public IP)
+#   - CKV_GCP_81  (BigQuery CMEK encryption)
+#   - CKV_GCP_84  (Artifact Registry CMEK encryption)
+#   - CKV_GCP_102 (Cloud Run anonymous/public access)
+#   - CKV_GCP_114 (GCS public access prevention enforced)
+#   - CKV_SECRET_* (All embedded secret checks)
+#
+# Schema for each waiver entry (maximum 90-day duration):
+#   - check_id: "CKV_GCP_XX"
+#     resource_address: "infra/terraform/modules/<module>/main.tf:<resource_type>.<name>"
+#     justification: "Specific technical rationale why the control cannot be satisfied directly."
+#     compensating_control: "Verifiable compensating security control mitigating the residual risk."
+#     expires_on: "YYYY-MM-DD"
+
+waivers: []

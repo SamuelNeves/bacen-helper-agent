@@ -1,0 +1,255 @@
+catalog_version: "1.4.0"
+domain_group: "oprisk_bcm_lgpd"
+controls:
+  - control_id: "CTL-OPRISK-BCM-001"
+    norm_id: "RES-CMN-4557-2017"
+    clause_ref: "Arts. 32-36 (Risco Operacional e Gestão de Continuidade de Negócios — GCN/PCN)"
+    domain: "oprisk_bcm"
+    category: "bcm_dr"
+    requirement_summary: "Manter estrutura integrada de gerenciamento de risco operacional (incluindo risco cibernético e de terceiros/nuvem), Planos de Continuidade de Negócios (PCN), Análise de Impacto (BIA) e testes periódicos de RPO/RTO para segmentos S1 a S5."
+    gcp_services:
+      - "Backup and DR Service"
+      - "Cloud Spanner"
+      - "Cloud Monitoring"
+      - "Cloud Storage"
+    gcp_service_slugs:
+      - "backup-dr"
+      - "cloud-spanner"
+      - "cloud-monitoring"
+      - "cloud-storage"
+    gcp_controls:
+      - "Configure immutable scheduled backups and cross-zone/cross-region disaster recovery orchestration using Backup and DR Service with CMEK."
+      - "Automate periodic DR failover drills measuring actual RPO and RTO metrics against BIA targets in Cloud Monitoring."
+      - "Store signed PCN/DR exercise evidence and Risk Appetite Statement (RAS) telemetry in locked Cloud Storage archives."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+      - "constraints/gcp.restrictNonCmekServices"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud maintains multi-zone/regional hardware resilience and Backup and DR Service; Customer defines BIA, RPO/RTO tolerances, executes periodic PCN drills, and reports outcomes to Risk Committees and the Board."
+    audit_evidence:
+      - "Backup and DR Service policy inventory and immutable snapshot verification logs"
+      - "Periodic DR failover test reports showing measured RPO/RTO vs BIA targets"
+      - "Cloud Monitoring availability SLO burn-rate history"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-OPRISK-LOSSDB-001"
+    norm_id: "RES-BCB-356-2023"
+    clause_ref: "Arts. 1º-25 (RWAOPAD Basileia III — base histórica de perdas operacionais de 10 anos)"
+    domain: "oprisk_bcm"
+    category: "logging_audit"
+    requirement_summary: "Manter base interna imutável e auditável de eventos de perda operacional com histórico mínimo de 10 anos para apuração da parcela RWAOPAD (Basileia III) e divulgação de Pilar 3 (ORA, OR1-OR3)."
+    gcp_services:
+      - "BigQuery"
+      - "Cloud Storage"
+      - "Dataplex"
+      - "Cloud KMS"
+      - "Cloud Audit Logs"
+    gcp_service_slugs:
+      - "bigquery"
+      - "cloud-storage"
+      - "dataplex"
+      - "cloud-kms"
+      - "cloud-audit-logs"
+    gcp_controls:
+      - "Store raw operational-loss event snapshots in a CMEK-encrypted Cloud Storage WORM bucket locked for 10 years (>= 3,650 days) in southamerica-east1."
+      - "Build the governed operational-loss analytical warehouse in BigQuery with CMEK, column-level security, and Dataplex data lineage/quality validation."
+      - "Audit every dataset query and schema mutation via Cloud Audit Logs (Data Access)."
+    org_policy_constraints:
+      - "constraints/gcp.restrictNonCmekServices"
+      - "constraints/storage.uniformBucketLevelAccess"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides WORM Bucket Lock, BigQuery CMEK, and Dataplex governance tooling; Customer guarantees loss-event completeness, accounting reconciliation, RWAOPAD calculation, and Pillar 3 disclosures."
+    audit_evidence:
+      - "Cloud Storage Bucket Lock configuration proving >= 10-year immutability"
+      - "Dataplex data-quality and lineage reports for BigQuery loss datasets"
+      - "Cloud Audit Logs demonstrating controlled write access to loss history tables"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-OPRISK-CTRL-001"
+    norm_id: "RES-CMN-4968-2021"
+    clause_ref: "Arts. 2º-12 (Sistema de Controles Internos, segregação de funções e trilhas de auditoria)"
+    domain: "oprisk_bcm"
+    category: "iam_access"
+    requirement_summary: "Implementar sistema de controles internos com segregação de funções (SoD), integridade de sistemas de informação, trilhas de auditoria contínuas, acompanhamento de deficiências e validação independente."
+    gcp_services:
+      - "Cloud IAM"
+      - "Privileged Access Manager (PAM)"
+      - "Access Approval"
+      - "Policy Controller"
+      - "Cloud Asset Inventory"
+      - "Cloud Audit Logs"
+    gcp_service_slugs:
+      - "cloud-iam"
+      - "privileged-access-manager"
+      - "access-approval"
+      - "policy-controller"
+      - "cloud-asset-inventory"
+      - "cloud-audit-logs"
+    gcp_controls:
+      - "Enforce strict separation of duties across dev/ops/security/audit IAM roles using least-privilege custom roles, PAM dual-approval elevation, and constraints/iam.disableServiceAccountKeyCreation."
+      - "Detect configuration drift and control deficiencies continuously via Cloud Asset Inventory feeds and Policy Controller / Organization Policy constraints."
+      - "Maintain complete Admin Activity and Data Access Cloud Audit Logs for independent internal audit review."
+    org_policy_constraints:
+      - "constraints/iam.disableServiceAccountKeyCreation"
+      - "constraints/iam.allowedPolicyMemberDomains"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud supplies IAM, PAM, Policy Controller, and Cloud Asset Inventory; Customer defines SoD matrices, executes periodic access recertifications, and tracks audit deficiency remediation."
+    audit_evidence:
+      - "IAM policy analyzer and periodic access recertification sign-off reports"
+      - "Cloud Asset Inventory drift alerts and Policy Controller compliance reports"
+      - "PAM dual-control approval audit trails"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-OPRISK-IP-198-001"
+    norm_id: "RES-BCB-198-2022"
+    clause_ref: "Arts. 1º-12 (Conglomerados Tipo 2 e IPs isoladas — risco operacional e continuidade)"
+    domain: "oprisk_bcm"
+    category: "bcm_dr"
+    requirement_summary: "Implementar gerenciamento contínuo e proporcional de risco operacional, risco de liquidez e continuidade de serviços para Instituições de Pagamento isoladas e Conglomerados Tipo 2."
+    gcp_services:
+      - "Backup and DR Service"
+      - "Cloud Monitoring"
+      - "Cloud Logging"
+      - "Security Command Center"
+    gcp_service_slugs:
+      - "backup-dr"
+      - "cloud-monitoring"
+      - "cloud-logging"
+      - "security-command-center"
+    gcp_controls:
+      - "Establish a proportionate regulated GCP landing zone in southamerica-east1 with automated Backup and DR Service snapshots and quarterly restore tests."
+      - "Enable Cloud Monitoring uptime/SLO alerts and quota/anomaly alerting to prevent unplanned payment service outages."
+      - "Centralize operational incident logs in Cloud Logging and Security Command Center."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides managed HA/backup primitives and monitoring; Customer (IP / Tipo 2) maintains proportionate risk policies, PRIP capital compliance, and continuity testing."
+    audit_evidence:
+      - "Quarterly Backup/DR restore verification logs"
+      - "Cloud Monitoring payment-availability incident logs and post-mortems"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-OPRISK-TIPO3-265-001"
+    norm_id: "RES-BCB-265-2022"
+    clause_ref: "Arts. 1º-35 (Conglomerados Prudenciais Tipo 3 — governança de riscos e GCN)"
+    domain: "oprisk_bcm"
+    category: "bcm_dr"
+    requirement_summary: "Estabelecer estrutura integrada de gerenciamento de riscos, gestão documentada de continuidade de negócios (GCN), testes periódicos e reporte tempestivo ao comitê de riscos para Conglomerados Prudenciais Tipo 3 (S2-S4)."
+    gcp_services:
+      - "Backup and DR Service"
+      - "Cloud Spanner"
+      - "Cloud Monitoring"
+      - "Security Command Center"
+    gcp_service_slugs:
+      - "backup-dr"
+      - "cloud-spanner"
+      - "cloud-monitoring"
+      - "security-command-center"
+    gcp_controls:
+      - "Deploy critical Tipo 3 payment/banking workloads in multi-zone HA with tested cross-region DR runbooks backed by Backup and DR Service / Cloud Spanner."
+      - "Export Security Command Center compliance posture scores and Cloud Monitoring SLO burn-rate reports periodically for Risk Committee governance."
+      - "Track operational risk events in immutable Cloud Logging sinks."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+      - "constraints/gcp.restrictNonCmekServices"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud delivers multi-zone/regional resilience and posture telemetry; Customer (Tipo 3 conglomerate) governs risk committee reporting, BIA/GCN testing, and prudential compliance."
+    audit_evidence:
+      - "GCN/DR multi-region failover exercise results and RTO/RPO evidence"
+      - "Periodic Security Command Center compliance posture exports to Risk Committee"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-LGPD-TRANSFER-001"
+    norm_id: "LEI-13709-2018"
+    clause_ref: "Arts. 33-36 (Transferência Internacional de Dados Pessoais)"
+    domain: "lgpd_overlap"
+    category: "privacy_lgpd"
+    requirement_summary: "Garantir base legal e salvaguardas técnicas e contratuais (cláusulas-padrão, localização controlada e criptografia sob controle do controlador) sempre que dados pessoais forem transferidos ou replicados para regiões de nuvem fora do Brasil."
+    gcp_services:
+      - "Organization Policy Service"
+      - "Assured Workloads"
+      - "Cloud KMS"
+      - "Sensitive Data Protection (Cloud DLP)"
+    gcp_service_slugs:
+      - "organization-policy"
+      - "assured-workloads"
+      - "cloud-kms"
+      - "cloud-dlp"
+    gcp_controls:
+      - "Enforce constraints/gcp.resourceLocations pinning primary personal-data processing to southamerica-east1 and limiting any DR replication strictly to legally approved regions."
+      - "Protect cross-border replicated or AI-processed personal data with Cloud KMS CMEK and Cloud DLP de-identification/tokenization prior to egress."
+      - "Pair technical controls with Google Cloud Data Processing Addendum (CDPA) and ANPD Standard Contractual Clauses."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+      - "constraints/gcp.restrictNonCmekServices"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud provides regional resource constraints, CMEK, Cloud DLP, and standard contractual data-processing commitments; Customer (Controller) establishes LGPD Art. 33 legal basis, informs data subjects, and validates cross-border transfer assessments."
+    audit_evidence:
+      - "Organization Policy export verifying resource location restrictions"
+      - "Cloud DLP de-identification templates and transfer impact assessment (RIPD)"
+      - "Executed Cloud Data Processing Addendum (CDPA) and standard clauses"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-LGPD-SEC-PRIV-001"
+    norm_id: "LEI-13709-2018"
+    clause_ref: "Arts. 18 e 46 (Direitos do Titular, Eliminação e Medidas Técnicas de Segurança)"
+    domain: "lgpd_overlap"
+    category: "privacy_lgpd"
+    requirement_summary: "Adotar medidas técnicas e administrativas aptas a proteger dados pessoais contra acessos não autorizados e viabilizar atendimento auditável aos direitos do titular (acesso, portabilidade, revogação de consentimento e eliminação)."
+    gcp_services:
+      - "Sensitive Data Protection (Cloud DLP)"
+      - "Cloud KMS"
+      - "Firestore"
+      - "Cloud Audit Logs"
+    gcp_service_slugs:
+      - "cloud-dlp"
+      - "cloud-kms"
+      - "firestore"
+      - "cloud-audit-logs"
+    gcp_controls:
+      - "Run Sensitive Data Protection (Cloud DLP) discovery and redaction pipelines to prevent unintended CPF, CNPJ, Pix key, or credential leakage in logs, analytics, and LLM telemetry."
+      - "Encrypt personal-data stores (Firestore/Cloud SQL/BigQuery) with CMEK and implement verifiable cascading deletion workflows with pseudonymized erasure receipts logged in Cloud Audit Logs."
+      - "Enforce TTL policies on temporary session stores to satisfy LGPD data minimization (Art. 15-16)."
+    org_policy_constraints:
+      - "constraints/gcp.restrictNonCmekServices"
+      - "constraints/storage.publicAccessPrevention"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides Cloud DLP, CMEK, Firestore TTL, and audit logging; Customer (Controller) designs data subject request (DSAR) workflows, consent records, and lawful retention schedules."
+    audit_evidence:
+      - "Cloud DLP inspection/redaction job logs and PII exclusion test results"
+      - "Pseudonymized LGPD Art. 18 erasure receipt logs in Cloud Audit Logs"
+      - "Firestore/Database TTL retention policy configuration"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-LGPD-ANPD-INC-001"
+    norm_id: "RES-ANPD-15-2024"
+    clause_ref: "Arts. 4º-10 (RCIS — comunicação em 3 dias úteis à ANPD e registro por 5 anos)"
+    domain: "lgpd_overlap"
+    category: "incident_response"
+    requirement_summary: "Detectar, triar e comunicar incidentes relevantes de segurança envolvendo dados pessoais à ANPD em até 3 dias úteis (alinhado ao reporte setorial ao BCB), mantendo registro interno auditável por no mínimo 5 anos."
+    gcp_services:
+      - "Google SecOps (Chronicle)"
+      - "Security Command Center"
+      - "Sensitive Data Protection (Cloud DLP)"
+      - "Cloud Logging"
+      - "Cloud Storage"
+    gcp_service_slugs:
+      - "google-secops"
+      - "security-command-center"
+      - "cloud-dlp"
+      - "cloud-logging"
+      - "cloud-storage"
+    gcp_controls:
+      - "Correlate SCC findings, Cloud DLP sensitive-data exposure alerts, and audit logs in Google SecOps with an automated dual-regulator (BCB + ANPD 3-business-day) triage playbook."
+      - "Retain the formal internal security-incident register and forensic timelines in a locked Cloud Logging bucket / WORM Cloud Storage bucket for >= 5 years in southamerica-east1."
+      - "Flag incidents involving financial data or authentication credentials automatically per CD/ANPD 15/2024 objective risk criteria."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+      - "constraints/storage.uniformBucketLevelAccess"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud notifies Customer of platform-level data incidents per CDPA and provides SecOps/SCC/WORM logging; Customer (Controller/DPO) performs risk triage, notifies ANPD within 3 business days and BCB per sectoral rules, and maintains the 5-year incident register."
+    audit_evidence:
+      - "Dual-regulator (BCB + ANPD 3-business-day) incident response playbook and tabletop exercise log"
+      - "WORM 5-year retention lock attestation on internal incident register bucket"
+      - "Google SecOps / SCC detection-to-triage SLA metrics"
+    southamerica_east1_supported: true

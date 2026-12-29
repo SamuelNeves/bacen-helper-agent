@@ -1,0 +1,79 @@
+name: Regulatory Corpus Vigência Sync Check
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: corpus-sync-check
+  cancel-in-progress: true
+
+jobs:
+  verify-corpus-manifest:
+    name: "Validate Corpus Manifest & BCB Normativos Freshness"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Validate corpus_manifest.yaml, corpus_chunks.json, and control_catalog YAML schemas
+        run: |
+          uv run --with pyyaml python - <<'PY'
+          import json
+          from pathlib import Path
+          import yaml
+
+          manifest_path = Path("knowledge/corpus_manifest.yaml")
+          chunks_path = Path("knowledge/corpus_chunks.json")
+          catalog_dir = Path("knowledge/control_catalog")
+
+          manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+          assert isinstance(manifest, dict) and manifest, "corpus_manifest.yaml must be a non-empty mapping"
+
+          chunks = json.loads(chunks_path.read_text(encoding="utf-8"))
+          assert isinstance(chunks, (list, dict)) and chunks, "corpus_chunks.json must be non-empty"
+
+          catalog_files = sorted(catalog_dir.glob("*.yaml"))
+          assert catalog_files, "knowledge/control_catalog must contain YAML control catalogs"
+          for cf in catalog_files:
+              parsed = yaml.safe_load(cf.read_text(encoding="utf-8"))
+              assert isinstance(parsed, (dict, list)) and parsed, f"Invalid catalog YAML: {cf}"
+
+          print(f"Verified corpus manifest, chunks, and {len(catalog_files)} control catalog file(s).")
+          PY
+
+      - name: Check BCB Normativos API reachability (read-only allowlisted host)
+        run: |
+          uv run python - <<'PY'
+          import http.client
+          import ssl
+
+          context = ssl.create_default_context()
+          conn = http.client.HTTPSConnection("www.bcb.gov.br", 443, timeout=15, context=context)
+          try:
+              conn.request(
+                  "GET",
+                  "/api/servico/sitebcb/normas?quantidade=1",
+                  headers={"User-Agent": "bacen-helper-corpus-sync/1.0", "Accept": "application/json"},
+              )
+              resp = conn.getresponse()
+              resp.read()
+              print(f"BCB Normativos API probe returned HTTP {resp.status}.")
+              if resp.status >= 500:
+                  raise SystemExit(f"BCB API returned server error HTTP {resp.status}")
+          finally:
+              conn.close()
+          PY

@@ -1,0 +1,2 @@
+# Quarantine directory for synthetic eval datasets generated via `agents-cli eval dataset synthesize`.
+# Human verification against official BCB sources is mandatory before promotion to evals/datasets/ (EVAL-010).

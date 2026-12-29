@@ -1,0 +1,11 @@
+# Mandatory code ownership and security review gates (SPEC-06 CICD-SEC-04 & SEC-THREAT-07)
+# Require explicit approval from security & platform owners for IaC, policy, workflow, and container changes.
+
+/.github/                               @org/security-owners @org/platform-maintainers
+/Dockerfile                             @org/security-owners @org/platform-maintainers
+/infra/policies/                        @org/security-owners
+/infra/policies/checkov-waivers.yaml    @org/security-owners
+/infra/terraform/                       @org/security-owners @org/platform-maintainers
+/scripts/ci/                            @org/security-owners @org/platform-maintainers
+/src/bacen_helper_agent/guardrails/     @org/security-owners
+/knowledge/                             @org/regulatory-compliance-owners

@@ -1,0 +1,9 @@
+name: bacen-helper-agent
+agent_directory: src/bacen_helper_agent
+language: python
+framework: google-adk
+create_params:
+  app_name: bacen_helper_agent
+  root_agent_name: bacen_helper_root
+  deployment_target: cloud_run
+  session_type: firestore

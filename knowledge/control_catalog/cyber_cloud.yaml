@@ -1,0 +1,307 @@
+catalog_version: "1.4.0"
+domain_group: "cyber_cloud"
+controls:
+  - control_id: "CTL-CYBER-RESIDENCY-001"
+    norm_id: "RES-CMN-4893-2021"
+    clause_ref: "Art. 16, caput e incisos I-V"
+    domain: "cyber_cloud"
+    category: "data_residency"
+    requirement_summary: "Definir previamente os países e regiões para prestação de serviços relevantes de processamento, armazenamento e computação em nuvem no exterior, assegurando existência de convênio de supervisão com o BCB, acesso irrestrito aos dados e alternativas de continuidade."
+    gcp_services:
+      - "Organization Policy Service"
+      - "Assured Workloads"
+      - "Cloud KMS"
+    gcp_service_slugs:
+      - "organization-policy"
+      - "assured-workloads"
+      - "cloud-kms"
+    gcp_controls:
+      - "Enforce constraints/gcp.resourceLocations restricted to in:southamerica-east1-locations (or pre-approved DR regions covered by BCB supervisory agreements)."
+      - "Deploy workloads inside an Assured Workloads folder with regional data residency controls and Cloud KMS CMEK key rings pinned to southamerica-east1."
+      - "Enforce constraints/gcp.restrictCmekCryptoKeyProjects to guarantee keys remain inside customer-governed KMS projects."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+      - "constraints/gcp.restrictCmekCryptoKeyProjects"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud provides regional isolation guarantees in southamerica-east1, Organization Policy enforcement, and the Financial Services Contract Addendum; Customer defines permitted countries/regions, verifies BCB supervisory cooperation agreements, and submits prior regulatory notices."
+    audit_evidence:
+      - "Effective Organization Policy JSON export confirming constraints/gcp.resourceLocations"
+      - "Cloud Asset Inventory regional resource compliance snapshot"
+      - "Google Cloud Financial Services Contract Addendum (Brazil BACEN mapping)"
+      - "Formal BCB prior communication protocol and region approval record"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-RESIDENCY-002"
+    norm_id: "RES-BCB-85-2021"
+    clause_ref: "Art. 16, caput e incisos I-V"
+    domain: "cyber_cloud"
+    category: "data_residency"
+    requirement_summary: "Garantir governança prévia de países e regiões para contratação de computação em nuvem no exterior por Instituições de Pagamento (IPs), CTVMs, DTVMs, corretoras de câmbio e SPSAVs, com acesso supervisório do BCB e plano de continuidade."
+    gcp_services:
+      - "Organization Policy Service"
+      - "Assured Workloads"
+      - "Cloud KMS"
+    gcp_service_slugs:
+      - "organization-policy"
+      - "assured-workloads"
+      - "cloud-kms"
+    gcp_controls:
+      - "Enforce constraints/gcp.resourceLocations at regulated folder level pinning primary workloads to southamerica-east1."
+      - "Enforce constraints/gcp.restrictNonCmekServices for supported Cloud Storage, Firestore, Cloud SQL, and BigQuery datasets."
+      - "Document explicit DR region allowlist when cross-border replication is authorized under BCB 85/2021 Art. 16."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+      - "constraints/gcp.restrictNonCmekServices"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud enforces technical region placement and regional KMS encryption; Customer (IP/CTVM/SPSAV) validates BCB supervisory agreement coverage, executes vendor due diligence, and files required notifications with BCB."
+    audit_evidence:
+      - "Organization Policy effective export for regulated IP/SPSAV folder"
+      - "Cloud KMS key ring location inventory in southamerica-east1"
+      - "BCB Art. 15/16 cloud contracting notification dossier"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-KMS-001"
+    norm_id: "RES-CMN-4893-2021"
+    clause_ref: "Art. 3º, § 1º, I"
+    domain: "cyber_cloud"
+    category: "encryption_kms"
+    requirement_summary: "Implementar controles criptográficos de confidencialidade e integridade para dados sensíveis em repouso e em trânsito com gestão controlada de chaves criptográficas."
+    gcp_services:
+      - "Cloud KMS"
+      - "Cloud HSM"
+      - "Organization Policy Service"
+      - "Access Approval"
+    gcp_service_slugs:
+      - "cloud-kms"
+      - "cloud-hsm"
+      - "organization-policy"
+      - "access-approval"
+    gcp_controls:
+      - "Enforce constraints/gcp.restrictNonCmekServices and rotate Cloud KMS CMEK / FIPS 140-2 Level 3 Cloud HSM keys every 90 days."
+      - "Enforce constraints/gcp.restrictTlsVersion requiring TLS 1.2+ across load balancers and ingress endpoints."
+      - "Enable Access Approval to require explicit customer cryptographic approval before Google support accesses regulated resources."
+    org_policy_constraints:
+      - "constraints/gcp.restrictNonCmekServices"
+      - "constraints/gcp.restrictTlsVersion"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud provides default encryption at rest/in transit and FIPS-validated Cloud HSM infrastructure; Customer designs key hierarchies, manages CMEK rotation/destruction policies, and enforces TLS/CMEK Org Policies."
+    audit_evidence:
+      - "Cloud KMS key inventory showing rotation_period <= 90 days and protection_level"
+      - "Organization Policy export for constraints/gcp.restrictNonCmekServices"
+      - "Access Approval audit logs exported to Cloud Logging"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-VPCSC-001"
+    norm_id: "RES-CMN-4893-2021"
+    clause_ref: "Art. 3º, § 1º, III"
+    domain: "cyber_cloud"
+    category: "network_perimeter"
+    requirement_summary: "Assegurar segmentação de redes, proteção contra exfiltração de dados e isolamento de ambientes críticos processados em nuvem."
+    gcp_services:
+      - "VPC Service Controls"
+      - "Private Service Connect"
+      - "Cloud Armor"
+      - "Organization Policy Service"
+    gcp_service_slugs:
+      - "vpc-service-controls"
+      - "private-service-connect"
+      - "cloud-armor"
+      - "organization-policy"
+    gcp_controls:
+      - "Enforce VPC Service Controls perimeters isolating Cloud Storage, BigQuery, Firestore, Cloud KMS, Secret Manager, and Vertex AI APIs."
+      - "Enforce constraints/compute.vmExternalIpAccess, constraints/sql.restrictPublicIp, and constraints/storage.publicAccessPrevention."
+      - "Route all Google API calls through Private Service Connect (restricted.googleapis.com) and protect edge ingress with Cloud Armor OWASP CRS WAF."
+    org_policy_constraints:
+      - "constraints/compute.vmExternalIpAccess"
+      - "constraints/sql.restrictPublicIp"
+      - "constraints/storage.publicAccessPrevention"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud operates the VPC, VPC-SC, PSC, and Cloud Armor control planes; Customer defines perimeter boundaries, ingress/egress rules, private DNS routing, and WAF rule tuning."
+    audit_evidence:
+      - "VPC Service Controls perimeter specification and dry-run/enforced violation logs"
+      - "Cloud Armor security policy configuration and blocked-event metrics"
+      - "Organization Policy export blocking public IPs and public storage buckets"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-CONTRACT-001"
+    norm_id: "RES-CMN-4893-2021"
+    clause_ref: "Arts. 15 e 17"
+    domain: "cyber_cloud"
+    category: "third_party_governance"
+    requirement_summary: "Cumprir comunicação prévia ao BCB sobre contratação de serviços relevantes de nuvem e assegurar cláusulas contratuais obrigatórias de acesso a auditoria, segregação lógica, sigilo, notificação de subcontratação e portabilidade/encerramento."
+    gcp_services:
+      - "Cloud Storage"
+      - "Cloud Asset Inventory"
+      - "Cloud Audit Logs"
+    gcp_service_slugs:
+      - "cloud-storage"
+      - "cloud-asset-inventory"
+      - "cloud-audit-logs"
+    gcp_controls:
+      - "Execute the Google Cloud Financial Services Contract Addendum covering BCB audit access, regulatory cooperation, and termination transition."
+      - "Maintain portable open-standard workloads (containers/PostgreSQL/Parquet exports) and test annual data extraction to satisfy Art. 17 exit clauses."
+      - "Maintain automated Cloud Asset Inventory resource exports to support BCB supervisory inspections."
+    org_policy_constraints:
+      - "constraints/storage.uniformBucketLevelAccess"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud provides the Financial Services Contract Addendum, SOC 2/ISO 27001 reports, and open export APIs; Customer executes legal contract review, submits BCB prior communication (Art. 15), and validates cloud exit runbooks."
+    audit_evidence:
+      - "Executed Google Cloud Financial Services Contract Addendum"
+      - "Annual cloud exit and data portability drill report"
+      - "Vendor due diligence and concentration-risk assessment approved by Board/Diretoria"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-PENTEST-001"
+    norm_id: "RES-CMN-5274-2025"
+    clause_ref: "Art. 1º (altera CMN 4.893/2021 — pentest anual e evidências 5 anos)"
+    domain: "cyber_cloud"
+    category: "incident_response"
+    requirement_summary: "Realizar testes anuais independentes de intrusão (pentest) em ambientes críticos, manter inteligência de ameaças (open/deep/dark web) e preservar evidências técnicas verificáveis por no mínimo 5 anos (prazo 01/03/2026)."
+    gcp_services:
+      - "Security Command Center"
+      - "Cloud Storage"
+      - "Google SecOps (Chronicle)"
+    gcp_service_slugs:
+      - "security-command-center"
+      - "cloud-storage"
+      - "google-secops"
+    gcp_controls:
+      - "Archive annual independent penetration test reports, remediation tickets, and Security Command Center vulnerability scans in a Cloud Storage bucket with a locked 5-year Retention Policy (WORM Bucket Lock)."
+      - "Enable Security Command Center Enterprise and Google SecOps threat intelligence feeds (Mandiant / GTI) for proactive exposure and dark-web threat monitoring."
+      - "Enforce constraints/storage.uniformBucketLevelAccess on audit evidence buckets."
+    org_policy_constraints:
+      - "constraints/storage.uniformBucketLevelAccess"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud secures underlying cloud infrastructure and provides SCC/SecOps telemetry plus WORM Bucket Lock; Customer commissions independent annual pentests, remediates findings, and preserves 5-year verifiable evidence for BCB inspection."
+    audit_evidence:
+      - "Signed annual independent penetration test report and remediation closure log"
+      - "Cloud Storage Bucket Lock retention policy attestation (>= 5 years)"
+      - "SCC Enterprise and Google SecOps continuous posture and threat-intel dashboards"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-CERT-001"
+    norm_id: "RES-CMN-5274-2025"
+    clause_ref: "Art. 1º (ciclo de vida de certificados e chaves criptográficas)"
+    domain: "cyber_cloud"
+    category: "encryption_kms"
+    requirement_summary: "Implementar controles rigorosos de emissão, guarda em HSM, renovação, revogação e monitoramento de ciclo de vida de certificados digitais e chaves privadas usadas em canais regulados e RSFN."
+    gcp_services:
+      - "Certificate Authority Service"
+      - "Certificate Manager"
+      - "Cloud HSM"
+      - "Secret Manager"
+    gcp_service_slugs:
+      - "certificate-authority-service"
+      - "certificate-manager"
+      - "cloud-hsm"
+      - "secret-manager"
+    gcp_controls:
+      - "Manage private CAs and short-lived certificates via Certificate Authority Service backed by Cloud HSM keys."
+      - "Automate TLS/mTLS certificate lifecycle and expiry alerting in Certificate Manager and Cloud Monitoring."
+      - "Store any non-HSM integration credentials exclusively in Secret Manager with CMEK and automatic rotation schedules."
+    org_policy_constraints:
+      - "constraints/gcp.restrictNonCmekServices"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud operates FIPS 140-2 Level 3 Cloud HSM and CAS infrastructure; Customer owns ICP-Brasil/RSFN certificate enrollment, revocation procedures, key custody separation, and expiration alerts."
+    audit_evidence:
+      - "Certificate Authority Service issuance and revocation audit logs"
+      - "Cloud HSM key protection-level verification and rotation records"
+      - "Certificate expiration alerting policy and drill logs"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-RSFN-MFA-001"
+    norm_id: "RES-CMN-5274-2025"
+    clause_ref: "Art. 1º (isolamento lógico RSFN/Pix/STR e MFA administrativo)"
+    domain: "cyber_cloud"
+    category: "iam_access"
+    requirement_summary: "Assegurar isolamento lógico rigoroso de ambientes conectados à RSFN, Pix e STR, com autenticação multifator (MFA) resistente a phishing e acesso privilegiado just-in-time para administradores."
+    gcp_services:
+      - "Cloud IAM"
+      - "Cloud Identity"
+      - "Privileged Access Manager (PAM)"
+      - "Chrome Enterprise Premium (BeyondCorp)"
+      - "VPC Service Controls"
+    gcp_service_slugs:
+      - "cloud-iam"
+      - "cloud-identity"
+      - "privileged-access-manager"
+      - "beyondcorp"
+      - "vpc-service-controls"
+    gcp_controls:
+      - "Enforce FIDO2/hardware-key 2SV in Cloud Identity and context-aware device trust via BeyondCorp for all administrative sessions."
+      - "Enforce constraints/iam.disableServiceAccountKeyCreation and constraints/iam.allowedPolicyMemberDomains; require Privileged Access Manager (PAM) approval for break-glass/elevated roles."
+      - "Place RSFN/Pix/STR workloads in dedicated GCP projects and isolated VPC-SC perimeters with zero shared administrative plane."
+    org_policy_constraints:
+      - "constraints/iam.disableServiceAccountKeyCreation"
+      - "constraints/iam.allowedPolicyMemberDomains"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud supplies IAM, Cloud Identity MFA, PAM, and VPC-SC enforcement engines; Customer enforces zero standing admin privileges, hardware MFA enrollment, and dedicated RSFN project/perimeter isolation."
+    audit_evidence:
+      - "Cloud Identity 2SV enforcement compliance report for all admin accounts"
+      - "Privileged Access Manager grant/approval audit trail"
+      - "Organization Policy export confirming service account key creation disabled"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-IP-538-001"
+    norm_id: "RES-BCB-538-2025"
+    clause_ref: "Art. 1º (altera BCB 85/2021 — controles reforçados até 01/03/2026)"
+    domain: "cyber_cloud"
+    category: "incident_response"
+    requirement_summary: "Aplicar para IPs, CTVMs, DTVMs, corretoras de câmbio e SPSAVs os controles reforçados de segurança cibernética: pentest anual independente com guarda de 5 anos, gestão de certificados/chaves, isolamento RSFN/Pix com MFA e monitoramento de ameaças."
+    gcp_services:
+      - "Security Command Center"
+      - "Privileged Access Manager (PAM)"
+      - "Certificate Authority Service"
+      - "Cloud Storage"
+      - "Google SecOps (Chronicle)"
+    gcp_service_slugs:
+      - "security-command-center"
+      - "privileged-access-manager"
+      - "certificate-authority-service"
+      - "cloud-storage"
+      - "google-secops"
+    gcp_controls:
+      - "Mirror CMN 5.274/2025 technical baseline on GCP regulated folders for IPs, CTVMs/DTVMs, and SPSAVs: WORM 5-year pentest evidence bucket, PAM just-in-time admin access, and CAS/HSM certificate management."
+      - "Enforce constraints/iam.disableServiceAccountKeyCreation and constraints/gcp.restrictNonCmekServices."
+      - "Configure Google SecOps and SCC Enterprise detections mapped to BCB incident escalation playbooks."
+    org_policy_constraints:
+      - "constraints/iam.disableServiceAccountKeyCreation"
+      - "constraints/gcp.restrictNonCmekServices"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides the security tooling and immutable storage primitives; Customer (IP/CTVM/SPSAV) implements governance, independent pentest execution, MFA enforcement, and timely BCB reporting."
+    audit_evidence:
+      - "Annual independent pentest report stored in 5-year WORM Cloud Storage bucket"
+      - "PAM access grant logs and Cloud Identity MFA compliance report"
+      - "Threat intelligence monitoring and incident response exercise logs"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-CYBER-LOGGING-001"
+    norm_id: "RES-CMN-4893-2021"
+    clause_ref: "Arts. 20-21"
+    domain: "cyber_cloud"
+    category: "logging_audit"
+    requirement_summary: "Manter trilhas de auditoria íntegras, monitoramento contínuo de incidentes relevantes e guarda de registros de segurança e evidências por no mínimo 5 anos à disposição do BCB."
+    gcp_services:
+      - "Cloud Audit Logs"
+      - "Cloud Logging"
+      - "Cloud Storage"
+      - "Google SecOps (Chronicle)"
+    gcp_service_slugs:
+      - "cloud-audit-logs"
+      - "cloud-logging"
+      - "cloud-storage"
+      - "google-secops"
+    gcp_controls:
+      - "Enable Admin Activity, Data Access (DATA_READ, DATA_WRITE, ADMIN_READ), and System Event Cloud Audit Logs across all regulated projects."
+      - "Route logs via aggregated Organization Log Sink to a CMEK-encrypted Cloud Logging bucket (locked retention) and Cloud Storage WORM bucket locked for >= 1,825 days (5 years) in southamerica-east1."
+      - "Stream security telemetry to Google SecOps for real-time SIEM correlation and incident timeline reconstruction."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+      - "constraints/storage.uniformBucketLevelAccess"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud generates tamper-evident platform audit logs and enforces Cloud Logging / Bucket Lock immutability; Customer enables Data Access audit logs, configures 5-year locked retention sinks, and monitors alerts."
+    audit_evidence:
+      - "Organization-level Cloud Logging sink configuration and locked bucket retention proof (>= 5 years)"
+      - "IAM Data Access audit config export"
+      - "SIEM alerting and incident ticket reconciliation samples"
+    southamerica_east1_supported: true

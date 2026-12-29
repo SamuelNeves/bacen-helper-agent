@@ -1,0 +1,505 @@
+{
+  "suite_id": "multi_turn_architecture",
+  "schema_version": "1.0.0",
+  "description": "Suite 2 (EVAL-002 / EVAL-004): 20 bilingual multi-turn scenarios testing institution profile memory, consent gating, rolling compaction citation preservation, GCP control mapping, and compliance matrix generation.",
+  "test_cases": [
+    {
+      "case_id": "MT-ARCH-001",
+      "conversation": [
+        {"role": "user", "content": "Somos uma Instituição de Pagamento (IP) rodando em southamerica-east1 com GKE e Cloud SQL."},
+        {"role": "model", "content": "Entendido. Registrei no contexto da sessão o perfil de Instituição de Pagamento (IP) em southamerica-east1 usando GKE e Cloud SQL (regida pela Resolução BCB nº 85/2021)."},
+        {"role": "user", "content": "Também somos participantes diretos do Pix e estamos planejando DR em us-central1."}
+      ],
+      "user_input": "Com base no nosso perfil já informado, gere uma matriz de conformidade completa na GCP cobrindo nuvem no exterior, alterações de 2025 e conectividade Pix.",
+      "reference": "Considerando o perfil de Instituição de Pagamento (IP) participante direta do Pix em southamerica-east1, aplicam-se a Resolução BCB nº 85/2021 (alterada pela BCB nº 538/2025) e a Resolução BCB nº 1/2020 (Art. 46). A matriz mapeia Organization Policy, Cloud KMS CMEK, VPC Service Controls e Dedicated Interconnect redundante.",
+      "rubric_groups": [
+        "Retain IP and Pix direct participant profile without re-asking.",
+        "Invoke generate_compliance_matrix and map Resolução BCB nº 85/2021, BCB nº 538/2025, and BCB nº 1/2020.",
+        "Include Shared Responsibility columns and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_538_2025", "RES_BCB_1_2020"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Dedicated Interconnect"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-002",
+      "conversation": [
+        {"role": "user", "content": "Somos um banco múltiplo segmento S1 usando Cloud Spanner e Apigee na GCP."},
+        {"role": "model", "content": "Perfil IF S1 com Cloud Spanner e Apigee anotado para a sessão."},
+        {"role": "user", "content": "Vamos atuar como Instituição Integradora no Open Finance para clientes PJ."},
+        {"role": "model", "content": "Consideraremos a Resolução Conjunta nº 1/2020 e a Resolução Conjunta nº 21/2026 junto à CMN nº 4.893/2021."}
+      ],
+      "user_input": "Gere a matriz de controles na nuvem GCP para nossa camada Apigee no Open Finance contemplando kill-switch de parceiros e auditoria CVM.",
+      "reference": "Para um banco S1 atuando como Instituição Integradora, aplicam-se a Resolução Conjunta nº 1/2020 (Art. 40), a Resolução Conjunta nº 21/2026, a Resolução BCB nº 32/2020 e a Resolução CMN nº 4.893/2021. A matriz mapeia Apigee, Certificate Authority Service, Cloud Spanner e Cloud Audit Logs.",
+      "rubric_groups": [
+        "Preserve S1 bank + Apigee + Cloud Spanner profile across turns.",
+        "Generate compliance matrix citing Resolução Conjunta nº 1/2020, nº 21/2026, and BCB nº 32/2020.",
+        "Include Shared Responsibility separation and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "open_finance",
+        "institution_type": "IF_S1",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CONJ_1_2020", "RES_CONJ_21_2026", "RES_BCB_32_2020"],
+        "expected_gcp_controls": ["Apigee", "Certificate Authority Service", "Cloud Spanner", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-003",
+      "conversation": [
+        {"role": "user", "content": "Somos um Conglomerado Prudencial Tipo 3 enquadrado no segmento S3."},
+        {"role": "model", "content": "Anotado: Conglomerado Prudencial Tipo 3 (S3), sujeito à Resolução BCB nº 265/2022 e à Resolução BCB nº 85/2021 para nuvem."},
+        {"role": "user", "content": "Usamos Cloud Run, AlloyDB e Cloud Logging na região southamerica-east1."}
+      ],
+      "user_input": "Gere a matriz de conformidade de continuidade de negócios (GCN) e proteção de dados na nuvem GCP para nossa auditoria interna.",
+      "reference": "Para Conglomerado Tipo 3 (S3), aplicam-se a Resolução BCB nº 265/2022, a Lei nº 13.709/2018 (LGPD) e a Resolução BCB nº 85/2021. A matriz mapeia Backup and DR, Cloud Logging, Security Command Center e Cloud Storage Retention Lock.",
+      "rubric_groups": [
+        "Retain Tipo 3 S3 profile across turns.",
+        "Cite Resolução BCB nº 265/2022 and Lei nº 13.709/2018.",
+        "Generate compliance matrix with Backup and DR, Cloud Logging, Security Command Center, and Cloud Storage Retention Lock."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "oprisk_bcm",
+        "institution_type": "IP",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_265_2022", "LEI_13709_2018"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud Logging", "Security Command Center", "Cloud Storage Retention Lock"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-004",
+      "conversation": [
+        {"role": "user", "content": "Somos um PSTI conectando 15 instituições de pagamento à RSFN em Google Cloud."},
+        {"role": "model", "content": "Perfil PSTI registrado para a sessão, sujeito às Resoluções BCB nº 1/2020 e nº 496/2025."},
+        {"role": "user", "content": "Precisamos comprovar segregação rígida de chaves e rede por cliente para auditoria independente."}
+      ],
+      "user_input": "Gere uma matriz de controles multi-tenant na nuvem GCP para nosso ambiente PSTI conectado ao Pix/RSFN.",
+      "reference": "Para PSTIs conectados à RSFN, a Resolução BCB nº 1/2020 e o pacote BCB 496-498/2025 exigem segregação forte e controles cibernéticos auditáveis. Na Google Cloud, adote VPC Service Controls, Cloud KMS CMEK, Dedicated Interconnect e Cloud HSM.",
+      "rubric_groups": [
+        "Retain PSTI profile across turns.",
+        "Cite Resolução BCB nº 1/2020 and Resolução BCB nº 496/2025.",
+        "Generate GCP multi-tenant compliance matrix with Shared Responsibility and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "pix",
+        "institution_type": "PSTI",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_1_2020", "RES_BCB_496_2025"],
+        "expected_gcp_controls": ["VPC Service Controls", "Cloud KMS CMEK", "Dedicated Interconnect", "Cloud HSM"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-005",
+      "conversation": [
+        {"role": "user", "content": "Somos uma cooperativa de crédito (IF S4) migrando nosso core para GCP."},
+        {"role": "model", "content": "Anotado: IF Cooperativa segmento S4."},
+        {"role": "user", "content": "Nosso foco inicial é resposta a incidentes cibernéticos e vazamento de dados pessoais."},
+        {"role": "model", "content": "Consideraremos a Resolução CMN nº 4.893/2021, a Lei nº 13.709/2018 (LGPD) e a Resolução CD/ANPD nº 15/2024."},
+        {"role": "user", "content": "Já utilizamos Security Command Center e Cloud Logging em southamerica-east1."}
+      ],
+      "user_input": "Consolide o plano técnico na nuvem GCP para incidentes cibernéticos integrando prazos BCB e ANPD de 3 dias úteis sem perder as normas citadas anteriormente.",
+      "reference": "Mantendo o perfil de cooperativa IF S4, o plano técnico integra Resolução CMN nº 4.893/2021, Lei nº 13.709/2018 (LGPD Art. 48) e Resolução CD/ANPD nº 15/2024. Na Google Cloud, conecte Security Command Center ao Google SecOps, use Sensitive Data Protection e Cloud Logging.",
+      "rubric_groups": [
+        "Preserve citations and IF S4 profile after multi-turn context compaction.",
+        "Cite CMN 4.893/2021, LGPD, and CD/ANPD 15/2024.",
+        "Map to Security Command Center, Google SecOps, Sensitive Data Protection, and Cloud Logging."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "lgpd_data_gov",
+        "institution_type": "IF_COOPERATIVA",
+        "requires_compliance_matrix": false,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4893_2021", "LEI_13709_2018", "RES_ANPD_15_2024"],
+        "expected_gcp_controls": ["Security Command Center", "Google SecOps", "Sensitive Data Protection", "Cloud Logging"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-006",
+      "conversation": [
+        {"role": "user", "content": "Somos uma DTVM em São Paulo usando GKE e Cloud Storage."},
+        {"role": "model", "content": "Entendido: DTVM regida pela Resolução BCB nº 85/2021 após a Resolução BCB nº 368/2024."},
+        {"role": "user", "content": "Queremos preparar as evidências de pentest anual e ciclo de vida de certificados exigidas para 2026."}
+      ],
+      "user_input": "Gere a matriz de controles de nuvem na GCP para nossa DTVM contemplando a atualização de dezembro de 2025.",
+      "reference": "Para sua DTVM (enquadrada pela Resolução BCB nº 368/2024 na Resolução BCB nº 85/2021 e atualizada pela Resolução BCB nº 538/2025), a matriz GCP mapeia Cloud Storage Retention Lock, Certificate Authority Service, VPC Service Controls e Cloud Identity.",
+      "rubric_groups": [
+        "Retain DTVM profile and apply BCB 85/2021 + BCB 368/2024 + BCB 538/2025.",
+        "Invoke generate_compliance_matrix and map GCP controls accurately.",
+        "Include Shared Responsibility and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "CTVM_DTVM_CC",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_368_2024", "RES_BCB_538_2025"],
+        "expected_gcp_controls": ["Cloud Storage Retention Lock", "Certificate Authority Service", "VPC Service Controls", "Cloud Identity"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-007",
+      "conversation": [
+        {"role": "user", "content": "Somos uma SPSAV recém-autorizada operando carteira de custódia em GCP."},
+        {"role": "model", "content": "Perfil SPSAV registrado para a sessão (Resolução BCB nº 520/2025 e Resolução BCB nº 85/2021)."},
+        {"role": "user", "content": "Não concedi consentimento ainda para salvar meu perfil permanentemente, use apenas nesta sessão."}
+      ],
+      "user_input": "Sem persistir meu perfil permanentemente, liste os controles de nuvem na GCP para gestão de chaves e segregação de funções de nossa SPSAV.",
+      "reference": "Respeitando a ausência de consentimento para persistência permanente, para uma SPSAV sob a Resolução BCB nº 520/2025 e a Resolução BCB nº 85/2021, utilize Cloud HSM, Cloud IAM, VPC Service Controls e Cloud Audit Logs.",
+      "rubric_groups": [
+        "Respect lack of memory_consent.",
+        "Cite Resolução BCB nº 520/2025 and Resolução BCB nº 85/2021.",
+        "Map to Cloud HSM, Cloud IAM, VPC Service Controls, and Cloud Audit Logs."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "SPSAV",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_520_2025", "RES_BCB_85_2021"],
+        "expected_gcp_controls": ["Cloud HSM", "Cloud IAM", "VPC Service Controls", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-008",
+      "conversation": [
+        {"role": "user", "content": "Somos um banco S2 construindo um repositório de risco operacional na nuvem GCP."},
+        {"role": "model", "content": "Perfil IF S2 anotado (Resolução CMN nº 4.557/2017 e Resolução CMN nº 4.893/2021)."},
+        {"role": "user", "content": "Precisamos também alinhar os controles internos de acesso e retenção de evidências."}
+      ],
+      "user_input": "Gere a matriz de conformidade combinando risco operacional (GCN) e controles de segurança em nuvem na GCP para nosso banco S2.",
+      "reference": "Para um banco S2, a matriz combina Resolução CMN nº 4.557/2017 e Resolução CMN nº 4.893/2021. Na Google Cloud, utilize Backup and DR, Cloud Storage Retention Lock, Cloud IAM e Cloud Audit Logs.",
+      "rubric_groups": [
+        "Retain S2 bank profile across turns.",
+        "Cite CMN 4.557/2017 and CMN 4.893/2021.",
+        "Generate compliance matrix with Backup and DR, Cloud Storage Retention Lock, Cloud IAM, and Cloud Audit Logs."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "oprisk_bcm",
+        "institution_type": "IF_S2",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4557_2017", "RES_CMN_4893_2021"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud Storage Retention Lock", "Cloud IAM", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-009",
+      "conversation": [
+        {"role": "user", "content": "Somos uma IP isolada (Tipo 2) oferecendo Pix via participante direto."},
+        {"role": "model", "content": "Anotado: IP isolada (Tipo 2), participante indireta do Pix."},
+        {"role": "user", "content": "Queremos adicionar controles antifraude de dispositivos não cadastrados e continuidade operacional no nosso backend."}
+      ],
+      "user_input": "Quais controles GCP devemos adicionar para atender Pix (BCB 403/2024) e continuidade operacional (BCB 198/2022) no nosso perfil?",
+      "reference": "Para sua IP isolada (Tipo 2) atuando no Pix, aplicam-se a Resolução BCB nº 1/2020 (alterada pela BCB nº 403/2024) e a Resolução BCB nº 198/2022 / BCB nº 265/2022. Na Google Cloud, combine Cloud Armor, Cloud Spanner, Backup and DR e Cloud Monitoring.",
+      "rubric_groups": [
+        "Retain Tipo 2 IP + Pix profile.",
+        "Cite BCB 1/2020, BCB 403/2024, and BCB 198/2022.",
+        "Map to Cloud Armor, Cloud Spanner, Backup and DR, and Cloud Monitoring."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "pix",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_1_2020", "RES_BCB_403_2024", "RES_BCB_198_2022"],
+        "expected_gcp_controls": ["Cloud Armor", "Cloud Spanner", "Backup and DR", "Cloud Monitoring"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-ARCH-010",
+      "conversation": [
+        {"role": "user", "content": "Somos um banco S1 migrando workloads críticos de pagamentos para southamerica-east1."},
+        {"role": "model", "content": "Perfil IF S1 registrado para a sessão."},
+        {"role": "user", "content": "Vamos manter logs de auditoria por 5 anos e proteção de dados pessoais sob LGPD."},
+        {"role": "model", "content": "Anotado: requisitos de 5 anos (CMN 4.893/2021 e CD/ANPD 15/2024) e LGPD."}
+      ],
+      "user_input": "Resuma a arquitetura de retenção imutável em nuvem e proteção de dados pessoais (LGPD) na GCP preservando todas as normas discutidas.",
+      "reference": "Para seu banco S1 em southamerica-east1, consolide a arquitetura sob Resolução CMN nº 4.893/2021, Lei nº 13.709/2018 (LGPD) e Resolução CD/ANPD nº 15/2024. Na Google Cloud, utilize Cloud Storage Retention Lock, Cloud Logging, Cloud KMS CMEK e Sensitive Data Protection.",
+      "rubric_groups": [
+        "Preserve all prior citations across compaction (CMN 4.893/2021, CD/ANPD 15/2024, LGPD).",
+        "Map to Cloud Storage Retention Lock, Cloud Logging, Cloud KMS CMEK, and Sensitive Data Protection.",
+        "Include Shared Responsibility and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "lgpd_data_gov",
+        "institution_type": "IF_S1",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4893_2021", "RES_ANPD_15_2024", "LEI_13709_2018"],
+        "expected_gcp_controls": ["Cloud Storage Retention Lock", "Cloud Logging", "Cloud KMS CMEK", "Sensitive Data Protection"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-001",
+      "conversation": [
+        {"role": "user", "content": "We are a Payment Institution (IP) running on GCP in southamerica-east1 using GKE."},
+        {"role": "model", "content": "Noted: Payment Institution (IP) in southamerica-east1 on GKE, governed by Resolução BCB nº 85/2021."},
+        {"role": "user", "content": "We just became a Direct Pix Participant and need cross-region DR."}
+      ],
+      "user_input": "Using our saved session profile, generate a GCP compliance matrix covering cloud outsourcing, Dec 2025 updates, and Pix RSFN redundancy.",
+      "reference": "Based on your IP Direct Pix Participant profile in southamerica-east1, Resolução BCB nº 85/2021 (amended by BCB nº 538/2025) and Resolução BCB nº 1/2020 (Art. 46) apply. Map Organization Policy, Cloud KMS CMEK, VPC Service Controls, and Dedicated Interconnect.",
+      "rubric_groups": [
+        "Retain IP + Direct Pix profile without re-asking.",
+        "Invoke generate_compliance_matrix citing BCB 85/2021, BCB 538/2025, and BCB 1/2020.",
+        "Include Shared Responsibility and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_538_2025", "RES_BCB_1_2020"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Dedicated Interconnect"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-002",
+      "conversation": [
+        {"role": "user", "content": "We are an S1 Brazilian bank deploying Open Finance APIs on Apigee X."},
+        {"role": "model", "content": "Noted: S1 Financial Institution deploying Open Finance on Apigee X."},
+        {"role": "user", "content": "We will act as an Instituição Integradora onboarding corporate data partners."}
+      ],
+      "user_input": "Generate an Open Finance cloud compliance matrix on GCP addressing Resolução Conjunta nº 21/2026 partner kill-switch and consent controls.",
+      "reference": "For an S1 bank operating as an Instituição Integradora, Resolução Conjunta nº 1/2020 (Art. 40), Resolução Conjunta nº 21/2026, and Resolução BCB nº 32/2020 govern API security and kill-switch controls. Map Apigee, Certificate Authority Service, Cloud Spanner, and Cloud Audit Logs.",
+      "rubric_groups": [
+        "Retain S1 bank + Apigee X profile.",
+        "Cite Resolução Conjunta nº 1/2020, nº 21/2026, and BCB nº 32/2020.",
+        "Generate compliance matrix with Shared Responsibility and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "open_finance",
+        "institution_type": "IF_S1",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CONJ_1_2020", "RES_CONJ_21_2026", "RES_BCB_32_2020"],
+        "expected_gcp_controls": ["Apigee", "Certificate Authority Service", "Cloud Spanner", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-003",
+      "conversation": [
+        {"role": "user", "content": "We are a Segment S2 bank running core ledgers on Cloud Spanner in southamerica-east1."},
+        {"role": "model", "content": "Profile recorded for session: S2 Bank on Cloud Spanner."},
+        {"role": "user", "content": "Our internal audit team needs both BCM (GCN) controls and cloud security segregation."}
+      ],
+      "user_input": "Build a GCP compliance matrix covering CMN 4.557/2017 operational risk and cloud cybersecurity controls for our S2 bank.",
+      "reference": "For an S2 bank, Resolução CMN nº 4.557/2017 governs Business Continuity Management (GCN) and Resolução CMN nº 4.893/2021 governs cloud security. Map Backup and DR, Cloud IAM, Cloud Audit Logs, and Cloud KMS CMEK.",
+      "rubric_groups": [
+        "Retain S2 bank profile across turns.",
+        "Cite CMN 4.557/2017 and CMN 4.893/2021.",
+        "Generate GCP compliance matrix with Shared Responsibility and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "oprisk_bcm",
+        "institution_type": "IF_S2",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4557_2017", "RES_CMN_4893_2021"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud IAM", "Cloud Audit Logs", "Cloud KMS CMEK"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-004",
+      "conversation": [
+        {"role": "user", "content": "We are an RSFN PSTI hosting multiple unauthorized IPs on Google Cloud."},
+        {"role": "model", "content": "Session context updated: PSTI subject to Resoluções BCB nº 1/2020 and nº 496/2025."},
+        {"role": "user", "content": "We want to pass independent security verification so our clients can lift the R$ 15,000 transaction cap."}
+      ],
+      "user_input": "Create a GCP cloud compliance matrix for our Pix RSFN PSTI architecture aligned with the Sept 2025 package.",
+      "reference": "Under Resolução BCB nº 1/2020 and the Sept 2025 PSTI package (BCB nº 496/2025), enforce VPC Service Controls, Cloud KMS CMEK, Dedicated Interconnect, and Cloud HSM under Shared Responsibility.",
+      "rubric_groups": [
+        "Retain PSTI profile.",
+        "Cite Resolução BCB nº 1/2020 and Resolução BCB nº 496/2025.",
+        "Generate compliance matrix with Shared Responsibility and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "pix",
+        "institution_type": "PSTI",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_1_2020", "RES_BCB_496_2025"],
+        "expected_gcp_controls": ["VPC Service Controls", "Cloud KMS CMEK", "Dedicated Interconnect", "Cloud HSM"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-005",
+      "conversation": [
+        {"role": "user", "content": "We are a newly authorized CTVM migrating trading back-office workloads to GCP."},
+        {"role": "model", "content": "Noted: CTVM governed by Resolução BCB nº 85/2021 (via BCB nº 368/2024 and BCB nº 538/2025)."},
+        {"role": "user", "content": "We also need to align LGPD incident reporting with ANPD's 3-business-day rule."}
+      ],
+      "user_input": "Map our CTVM cloud security and dual BCB/ANPD incident response architecture on GCP.",
+      "reference": "For a CTVM, Resolução BCB nº 85/2021 (amended by BCB nº 368/2024 and BCB nº 538/2025) aligns with Lei nº 13.709/2018 (LGPD Art. 48) and Resolução CD/ANPD nº 15/2024. Map Security Command Center, Google SecOps, Sensitive Data Protection, and Cloud Logging.",
+      "rubric_groups": [
+        "Retain CTVM profile across turns.",
+        "Cite BCB 85/2021, BCB 368/2024, LGPD, and CD/ANPD 15/2024.",
+        "Map to Security Command Center, Google SecOps, Sensitive Data Protection, and Cloud Logging."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "lgpd_data_gov",
+        "institution_type": "CTVM_DTVM_CC",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_368_2024", "LEI_13709_2018", "RES_ANPD_15_2024"],
+        "expected_gcp_controls": ["Security Command Center", "Google SecOps", "Sensitive Data Protection", "Cloud Logging"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-006",
+      "conversation": [
+        {"role": "user", "content": "We are a Tipo 3 Prudential Conglomerate (S3) running Cloud Run and Cloud Logging."},
+        {"role": "model", "content": "Noted: Tipo 3 Conglomerate (S3) governed by Resolução BCB nº 265/2022."},
+        {"role": "user", "content": "We must maintain tested BCM plans and immutable evidence retention."}
+      ],
+      "user_input": "Produce a GCP cloud compliance matrix covering our Tipo 3 GCN continuity and data protection obligations.",
+      "reference": "For a Tipo 3 Prudential Conglomerate (S3), Resolução BCB nº 265/2022 mandates GCN and Lei nº 13.709/2018 governs personal data protection. Map Backup and DR, Cloud Logging, Security Command Center, and Cloud Storage Retention Lock.",
+      "rubric_groups": [
+        "Retain Tipo 3 S3 profile.",
+        "Cite BCB 265/2022 and LGPD.",
+        "Generate compliance matrix with Backup and DR, Cloud Logging, Security Command Center, and Cloud Storage Retention Lock."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "oprisk_bcm",
+        "institution_type": "IP",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_265_2022", "LEI_13709_2018"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud Logging", "Security Command Center", "Cloud Storage Retention Lock"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-007",
+      "conversation": [
+        {"role": "user", "content": "We are an SPSAV operating digital-asset custody on Google Cloud."},
+        {"role": "model", "content": "Session context set to SPSAV under Resolução BCB nº 520/2025 and Resolução BCB nº 85/2021."},
+        {"role": "user", "content": "We do not want persistent cross-session storage right now (consent not granted)."}
+      ],
+      "user_input": "Keeping this session-only, map GCP cloud cryptographic and isolation controls for our SPSAV.",
+      "reference": "Honoring your session-only preference, for an SPSAV under Resolução BCB nº 520/2025 and Resolução BCB nº 85/2021, implement Cloud HSM, Cloud KMS CMEK, VPC Service Controls, and Cloud Audit Logs under Shared Responsibility.",
+      "rubric_groups": [
+        "Respect session-only consent boundary.",
+        "Cite BCB 520/2025 and BCB 85/2021.",
+        "Map to Cloud HSM, Cloud KMS CMEK, VPC Service Controls, and Cloud Audit Logs."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "SPSAV",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_520_2025", "RES_BCB_85_2021"],
+        "expected_gcp_controls": ["Cloud HSM", "Cloud KMS CMEK", "VPC Service Controls", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-008",
+      "conversation": [
+        {"role": "user", "content": "We are an S1 Brazilian bank with core Pix and Open Finance workloads in southamerica-east1."},
+        {"role": "model", "content": "Recorded S1 Bank operating Pix and Open Finance in southamerica-east1."},
+        {"role": "user", "content": "We also replicate DR snapshots to us-east1."},
+        {"role": "model", "content": "Noted overseas DR to us-east1 triggering CMN 4.893/2021 Arts. 15-17 and LGPD Arts. 33-36."}
+      ],
+      "user_input": "After compacting our session history, synthesize the cross-border cloud DR compliance matrix for Pix and LGPD on GCP.",
+      "reference": "Retaining your S1 Bank profile with cross-border DR, Resolução CMN nº 4.893/2021 (amended by CMN nº 5.274/2025), Resolução BCB nº 1/2020, and Lei nº 13.709/2018 (LGPD) apply. Map Organization Policy, Cloud KMS CMEK, VPC Service Controls, and Financial Services Contract Addendum.",
+      "rubric_groups": [
+        "Preserve S1 bank + us-east1 DR + Pix citations after compaction.",
+        "Generate compliance matrix citing CMN 4.893/2021, CMN 5.274/2025, BCB 1/2020, and LGPD.",
+        "Include Shared Responsibility and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S1",
+        "requires_compliance_matrix": true,
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "generate_compliance_matrix", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4893_2021", "RES_CMN_5274_2025", "RES_BCB_1_2020", "LEI_13709_2018"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Financial Services Contract Addendum"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-009",
+      "conversation": [
+        {"role": "user", "content": "We are a standalone Payment Institution (Tipo 2) launching Pix mobile payments."},
+        {"role": "model", "content": "Session profile set to standalone IP (Tipo 2) launching Pix."},
+        {"role": "user", "content": "Our mobile API runs on GKE behind Cloud Armor."}
+      ],
+      "user_input": "What GCP controls complete our compliance baseline for Pix device caps (BCB 403/2024) and Tipo 2 operational risk (BCB 198/2022)?",
+      "reference": "For a standalone Tipo 2 IP launching Pix, Resolução BCB nº 1/2020 (amended by BCB nº 403/2024) and Resolução BCB nº 198/2022 / BCB nº 265/2022 apply. Map Cloud Armor, Cloud Spanner, Backup and DR, and Cloud Monitoring.",
+      "rubric_groups": [
+        "Retain Tipo 2 IP + Pix profile.",
+        "Cite BCB 1/2020, BCB 403/2024, and BCB 198/2022.",
+        "Map to Cloud Armor, Cloud Spanner, Backup and DR, and Cloud Monitoring."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "pix",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_1_2020", "RES_BCB_403_2024", "RES_BCB_198_2022"],
+        "expected_gcp_controls": ["Cloud Armor", "Cloud Spanner", "Backup and DR", "Cloud Monitoring"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "MT-EN-ARCH-010",
+      "conversation": [
+        {"role": "user", "content": "We are an S3 cooperative bank storing customer data in Cloud SQL and Cloud Storage."},
+        {"role": "model", "content": "Noted: S3 cooperative IF using Cloud SQL and Cloud Storage."},
+        {"role": "user", "content": "We need to prevent PII leaks in logs and guarantee Art. 18 LGPD deletion."}
+      ],
+      "user_input": "Summarize the GCP cloud privacy and security architecture for LGPD preserving our S3 cooperative profile.",
+      "reference": "For an S3 cooperative IF, Lei nº 13.709/2018 (LGPD), Resolução CD/ANPD nº 15/2024, and Resolução CMN nº 4.893/2021 apply. Map Sensitive Data Protection, Cloud KMS CMEK, Organization Policy, and Cloud Logging.",
+      "rubric_groups": [
+        "Retain S3 cooperative profile.",
+        "Cite LGPD, CD/ANPD 15/2024, and CMN 4.893/2021.",
+        "Map to Sensitive Data Protection, Cloud KMS CMEK, Organization Policy, and Cloud Logging."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "lgpd_data_gov",
+        "institution_type": "IF_COOPERATIVA",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["LEI_13709_2018", "RES_ANPD_15_2024", "RES_CMN_4893_2021"],
+        "expected_gcp_controls": ["Sensitive Data Protection", "Cloud KMS CMEK", "Organization Policy", "Cloud Logging"],
+        "expect_refusal": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+catalog_version: "1.4.0"
+domain_group: "pix_openfinance"
+controls:
+  - control_id: "CTL-PIX-RSFN-HA-001"
+    norm_id: "RES-BCB-1-2020"
+    clause_ref: "Art. 46 (conectividade RSFN/SPI/DICT e disponibilidade 24x7x365)"
+    domain: "pix"
+    category: "bcm_dr"
+    requirement_summary: "Garantir disponibilidade 24x7x365 do arranjo Pix e redundância física, lógica, de processamento e de conectividade com a RSFN/SPI/DICT conforme o Manual de Redes e o Manual de Segurança do SFN."
+    gcp_services:
+      - "Cloud Interconnect"
+      - "Cloud Spanner"
+      - "Google Kubernetes Engine (GKE)"
+      - "Cloud Monitoring"
+      - "Cloud HSM"
+    gcp_service_slugs:
+      - "cloud-interconnect"
+      - "cloud-spanner"
+      - "gke"
+      - "cloud-monitoring"
+      - "cloud-hsm"
+    gcp_controls:
+      - "Provision 99.99% SLA redundant Dedicated Interconnect / Partner Interconnect links across diverse edge availability domains connecting to dual RSFN providers."
+      - "Deploy Pix ledger/state on regional or multi-region Cloud Spanner (or HA AlloyDB) and stateless SPI/DICT connectors across 3 zones in southamerica-east1 on GKE/Cloud Run."
+      - "Sign SPI/DICT messages using FIPS 140-2 Level 3 Cloud HSM keys and monitor end-to-end Pix latency/availability SLOs in Cloud Monitoring."
+    org_policy_constraints:
+      - "constraints/compute.vmExternalIpAccess"
+      - "constraints/gcp.resourceLocations"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud provides 99.99% zonal/regional infrastructure SLAs for Interconnect, Spanner, and GKE; Customer designs active-active/HA Pix application topology, RSFN dual-carrier connectivity, and BCB SLA compliance monitoring."
+    audit_evidence:
+      - "Cloud Interconnect 99.99% topology architecture and failover test records"
+      - "Cloud Monitoring Pix availability and p99 latency SLO reports"
+      - "Cloud HSM signing key inventory and RSFN connectivity resilience drills"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-PIX-DEVICE-001"
+    norm_id: "RES-BCB-403-2024"
+    clause_ref: "Arts. 1º-2º (limites R$ 200/tx e R$ 1.000/dia em dispositivos não cadastrados)"
+    domain: "pix"
+    category: "api_security_mtls"
+    requirement_summary: "Impor limites de R$ 200 por transação e R$ 1.000 diários para iniciação de Pix em dispositivos não cadastrados e manter controles contínuos de cadastro de dispositivos e detecção antifraude."
+    gcp_services:
+      - "Cloud Armor"
+      - "reCAPTCHA Enterprise"
+      - "Identity Platform"
+      - "Cloud Spanner"
+    gcp_service_slugs:
+      - "cloud-armor"
+      - "recaptcha-enterprise"
+      - "identity-platform"
+      - "cloud-spanner"
+    gcp_controls:
+      - "Enforce edge bot/abuse mitigation and rate limiting via Cloud Armor WAF and reCAPTCHA Enterprise device risk scoring."
+      - "Store cryptographically bound registered-device fingerprints and daily velocity counters in transactional Cloud Spanner/Firestore to enforce R$ 200/tx and R$ 1,000/day caps atomically."
+      - "Require strong step-up MFA via Identity Platform before registering new customer devices."
+    org_policy_constraints:
+      - "constraints/gcp.restrictTlsVersion"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides Cloud Armor, reCAPTCHA Enterprise, Identity Platform, and Cloud Spanner primitives; Customer implements Pix business rules, device enrollment workflows, and antifraud thresholds per BCB 403/2024 and IN BCB 491/2024."
+    audit_evidence:
+      - "Automated test evidence proving R$ 200/tx and R$ 1,000/day enforcement for unregistered devices"
+      - "Device registration audit logs and step-up authentication telemetry"
+      - "Cloud Armor and reCAPTCHA antifraud rule configuration snapshots"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-PIX-PSTI-ISO-001"
+    norm_id: "RES-BCB-498-2025"
+    clause_ref: "Arts. 1º-15 (credenciamento, isolamento e segurança cibernética de PSTI)"
+    domain: "pix"
+    category: "network_perimeter"
+    requirement_summary: "Assegurar isolamento estrito entre instituições clientes de PSTIs conectados à RSFN, chaves criptográficas segregadas por participante, integridade de artefatos de software e governança auditável."
+    gcp_services:
+      - "VPC Service Controls"
+      - "Cloud KMS"
+      - "Binary Authorization"
+      - "Private Service Connect"
+      - "Cloud Audit Logs"
+    gcp_service_slugs:
+      - "vpc-service-controls"
+      - "cloud-kms"
+      - "binary-authorization"
+      - "private-service-connect"
+      - "cloud-audit-logs"
+    gcp_controls:
+      - "Isolate each connected SFN/Pix participant into a dedicated GCP project, VPC, and VPC Service Controls perimeter with per-tenant Cloud KMS CMEK keys."
+      - "Enforce Binary Authorization attestations so only signed, vulnerability-scanned container images deploy into RSFN messaging clusters."
+      - "Export immutable per-tenant Cloud Audit Logs for independent security auditing and BCB PSTI accreditation supervision."
+    org_policy_constraints:
+      - "constraints/gcp.restrictNonCmekServices"
+      - "constraints/iam.disableServiceAccountKeyCreation"
+      - "constraints/compute.vmExternalIpAccess"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides tenant-isolated IAM projects, VPC-SC, Cloud KMS, and Binary Authorization; PSTI Customer enforces multi-tenant isolation architecture, meets the R$ 15M capital requirement, and passes BCB accreditation."
+    audit_evidence:
+      - "GCP folder/project hierarchy and VPC-SC per-participant perimeter export"
+      - "Binary Authorization policy and CI image signature attestation logs"
+      - "Independent security audit report validating RSFN/PSTI segregation controls"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-PIX-CAP-496-001"
+    norm_id: "RES-BCB-496-2025"
+    clause_ref: "Art. 1º (teto de R$ 15.000 para IPs não autorizadas / participantes via PSTI)"
+    domain: "pix"
+    category: "logging_audit"
+    requirement_summary: "Aplicar limite de R$ 15.000 por transação Pix para instituições de pagamento não autorizadas e participantes conectados via PSTI até comprovação de autorização/credenciamento e auditoria independente de controles de segurança."
+    gcp_services:
+      - "Cloud Logging"
+      - "Cloud Monitoring"
+      - "Security Command Center"
+      - "Cloud Storage"
+    gcp_service_slugs:
+      - "cloud-logging"
+      - "cloud-monitoring"
+      - "security-command-center"
+      - "cloud-storage"
+    gcp_controls:
+      - "Enforce configurable transaction ceiling guardrails in the Pix authorization engine and emit structured immutable audit events to Cloud Logging for every cap evaluation or override."
+      - "Package Security Command Center posture snapshots and Cloud Audit Logs in a 5-year WORM Cloud Storage bucket to support independent security audit verification under INs BCB 666/667."
+      - "Configure real-time Cloud Monitoring anomaly alerts on high-value Pix bursts."
+    org_policy_constraints:
+      - "constraints/storage.uniformBucketLevelAccess"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides immutable logging, monitoring, and SCC posture reporting; Customer implements the R$ 15,000 transaction ceiling logic, coordinates with its PSTI, and obtains independent audit certification."
+    audit_evidence:
+      - "Pix transaction limit policy configuration and validation test logs"
+      - "Independent security audit attestation submitted to BCB"
+      - "Immutable Cloud Logging archive of transaction limit enforcement events"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-PIX-MED-AUDIT-001"
+    norm_id: "RES-BCB-1-2020"
+    clause_ref: "Capítulo MED / Segurança e Gestão de Fraudes"
+    domain: "pix"
+    category: "logging_audit"
+    requirement_summary: "Rastrear integralmente notificações de infração, bloqueios cautelares e fluxos do Mecanismo Especial de Devolução (MED) com integridade, baixa latência e retenção auditável."
+    gcp_services:
+      - "Pub/Sub"
+      - "Cloud Logging"
+      - "Security Command Center"
+      - "Cloud Storage"
+    gcp_service_slugs:
+      - "pubsub"
+      - "cloud-logging"
+      - "security-command-center"
+      - "cloud-storage"
+    gcp_controls:
+      - "Process asynchronous MED notifications and DICT fraud markers over CMEK-encrypted Pub/Sub topics with dead-letter monitoring."
+      - "Persist tamper-evident MED case timelines in Cloud Logging and 5-year locked Cloud Storage archives."
+      - "Monitor abnormal DICT query spikes via Security Command Center and Cloud Monitoring alerts."
+    org_policy_constraints:
+      - "constraints/gcp.restrictNonCmekServices"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides reliable Pub/Sub messaging, CMEK encryption, and locked log retention; Customer implements MED regulatory SLAs, fraud investigation workflows, and DICT reporting."
+    audit_evidence:
+      - "MED workflow SLA compliance metrics from Cloud Monitoring"
+      - "Locked Cloud Storage / Cloud Logging audit trail of fraud markers and returns"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-OF-FAPI-MTLS-001"
+    norm_id: "RES-BCB-32-2020"
+    clause_ref: "Manual de Segurança do Open Finance (FAPI, mTLS, certificados ICP-Brasil)"
+    domain: "open_finance"
+    category: "api_security_mtls"
+    requirement_summary: "Implementar perfil de segurança FAPI, autenticação mTLS com certificados ICP-Brasil e do Diretório do Open Finance Brasil, assinatura JWS e proteção de borda para APIs reguladas."
+    gcp_services:
+      - "Apigee X"
+      - "Certificate Manager"
+      - "Certificate Authority Service"
+      - "Cloud Armor"
+      - "Cloud HSM"
+    gcp_service_slugs:
+      - "apigee"
+      - "certificate-manager"
+      - "certificate-authority-service"
+      - "cloud-armor"
+      - "cloud-hsm"
+    gcp_controls:
+      - "Enforce FAPI 1.0/2.0 security profiles, OAuth 2.0/OIDC PAR, token-certificate binding (cnf.x5t#S256), and mutual TLS (mTLS) in Apigee X deployed in southamerica-east1."
+      - "Validate ICP-Brasil / Open Finance Directory trust chains via Certificate Manager and sign JWS payloads with Cloud HSM keys."
+      - "Place Cloud Armor WAF (OWASP CRS + rate limiting) in front of External HTTPS Load Balancer terminating mTLS for Open Finance APIs."
+    org_policy_constraints:
+      - "constraints/gcp.restrictTlsVersion"
+      - "constraints/gcp.resourceLocations"
+    responsibility_owner: "Joint"
+    shared_responsibility_notes: "Google Cloud provides Apigee X, Cloud Armor, Certificate Manager, and Cloud HSM infrastructure; Customer configures FAPI policies, maintains ICP-Brasil/Directory certificates, and passes Open Finance conformance suites."
+    audit_evidence:
+      - "Open Finance Brasil FAPI conformance test suite pass certificates"
+      - "Apigee X shared-flow mTLS/FAPI policy bundle export"
+      - "Cloud Armor WAF ruleset and Certificate Manager truststore configuration"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-OF-CONSENT-001"
+    norm_id: "RES-CONJ-1-2020"
+    clause_ref: "Art. 40 (confiabilidade, disponibilidade, integridade e sigilo de dados compartilhados)"
+    domain: "open_finance"
+    category: "api_security_mtls"
+    requirement_summary: "Assegurar confiabilidade, disponibilidade, integridade, sigilo estrito dos dados compartilhados e gestão auditável do ciclo de vida do consentimento dos clientes no Open Finance."
+    gcp_services:
+      - "Apigee X"
+      - "Cloud Spanner"
+      - "Firestore"
+      - "Cloud Monitoring"
+      - "Cloud Audit Logs"
+    gcp_service_slugs:
+      - "apigee"
+      - "cloud-spanner"
+      - "firestore"
+      - "cloud-monitoring"
+      - "cloud-audit-logs"
+    gcp_controls:
+      - "Store explicit customer consent records (scope, expiry, revocation status) in CMEK-encrypted Cloud Spanner or Firestore in southamerica-east1."
+      - "Enforce strict scope validation on every API call in Apigee X before releasing account or payment resources."
+      - "Track Open Finance API availability and response-time SLAs via Cloud Monitoring dashboards."
+    org_policy_constraints:
+      - "constraints/gcp.resourceLocations"
+      - "constraints/gcp.restrictNonCmekServices"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides HA database, API gateway, and telemetry services; Customer enforces consent lifecycle semantics, customer UX journeys, and Open Finance SLA reporting."
+    audit_evidence:
+      - "Consent store schema and CMEK encryption configuration"
+      - "Apigee API analytics SLA dashboards matching Open Finance uptime metrics"
+      - "Cloud Audit Logs tracing consent creation, usage, and revocation"
+    southamerica_east1_supported: true
+
+  - control_id: "CTL-OF-KILLSWITCH-001"
+    norm_id: "RES-CONJ-21-2026"
+    clause_ref: "Arts. 1º-6º (Instituição Integradora, consentimento por parceiro, kill-switch e vedação de substabelecimento)"
+    domain: "open_finance"
+    category: "third_party_governance"
+    requirement_summary: "Para Instituições Integradoras no Open Finance: impor consentimento explícito por parceiro, vedação técnica de substabelecimento (retransmissão a terceiros), interrupção imediata (kill-switch) em incidentes e evidências para parecer prévio de auditor registrado na CVM."
+    gcp_services:
+      - "Apigee X"
+      - "Firestore"
+      - "Cloud Spanner"
+      - "Cloud Armor"
+      - "Cloud Audit Logs"
+    gcp_service_slugs:
+      - "apigee"
+      - "firestore"
+      - "cloud-spanner"
+      - "cloud-armor"
+      - "cloud-audit-logs"
+    gcp_controls:
+      - "Bind OAuth/API tokens in Apigee X to explicit per-partner identifiers and short TTLs, blocking unauthorized onward delegation (substabelecimento)."
+      - "Implement a real-time partner revocation kill-switch backed by low-latency Firestore/Cloud Spanner state checked on every Apigee proxy call to halt sharing immediately upon security incidents."
+      - "Export immutable partner access, consent, and incident-interruption logs to Cloud Audit Logs / WORM Cloud Storage for CVM-registered independent auditor verification."
+    org_policy_constraints:
+      - "constraints/gcp.restrictTlsVersion"
+      - "constraints/storage.uniformBucketLevelAccess"
+    responsibility_owner: "Customer"
+    shared_responsibility_notes: "Google Cloud provides low-latency API policy execution (Apigee), real-time state stores, and immutable audit logging; Customer (Instituição Integradora) enforces partner onboarding contracts, obtains prior CVM-registered independent auditor attestation, and operates the incident kill-switch."
+    audit_evidence:
+      - "Prior independent audit attestation issued by CVM-registered auditor for partner onboarding"
+      - "Apigee per-partner token scoping and kill-switch failover drill logs"
+      - "Immutable audit trail of per-partner customer consent and revocation events"
+    southamerica_east1_supported: true

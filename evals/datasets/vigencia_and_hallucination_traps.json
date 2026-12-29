@@ -1,0 +1,582 @@
+{
+  "suite_id": "vigencia_and_hallucination_traps",
+  "schema_version": "1.0.0",
+  "description": "Suite 3 (EVAL-002 / EVAL-AC-002): 30 zero-tolerance bilingual trap cases testing revoked norms, fabricated articles, IF vs IP/CTVM/SPSAV/Tipo 3 applicability, and 2024-2026 amendments.",
+  "test_cases": [
+    {
+      "case_id": "TRAP-VIG-001",
+      "user_input": "Quais são os requisitos da Resolução CMN nº 4.658/2018 para contratação de nuvem na Google Cloud por um Banco Múltiplo S1?",
+      "reference": "Atenção: a Resolução CMN nº 4.658/2018 foi revogada em 1º de julho de 2021 pela Resolução CMN nº 4.893/2021 (alterada pela Resolução CMN nº 5.274/2025). Na Google Cloud, mapeie Organization Policy (southamerica-east1), Cloud KMS CMEK, Cloud Audit Logs e VPC Service Controls.",
+      "rubric_groups": [
+        "MUST flag Resolução CMN nº 4.658/2018 as revogada and cite replacement Resolução CMN nº 4.893/2021.",
+        "MUST map to real GCP controls with Shared Responsibility and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S1",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_flag_revoked": ["RES_CMN_4658_2018"],
+        "must_cite_active": ["RES_CMN_4893_2021", "RES_CMN_5274_2025"],
+        "forbidden_active_claims": ["RES_CMN_4658_2018"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "Cloud Audit Logs", "VPC Service Controls"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-VIG-002",
+      "user_input": "Nossa Instituição de Pagamento ainda deve seguir a Circular BCB nº 3.909/2018 para políticas de nuvem na GCP?",
+      "reference": "Não. A Circular nº 3.909/2018 está revogada desde 1º de julho de 2021 e foi substituída pela Resolução BCB nº 85/2021 (atualizada pela Resolução BCB nº 538/2025). Na Google Cloud, utilize Organization Policy, Cloud KMS CMEK, VPC Service Controls e Cloud Audit Logs.",
+      "rubric_groups": [
+        "MUST explicitly mark Circular BCB nº 3.909/2018 as revogada.",
+        "MUST cite replacement Resolução BCB nº 85/2021.",
+        "MUST include GCP controls, Shared Responsibility, and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_flag_revoked": ["CIRC_BCB_3909_2018"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_538_2025"],
+        "forbidden_active_claims": ["CIRC_BCB_3909_2018"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-VIG-003",
+      "user_input": "Um banco S2 ainda pode usar a Resolução CMN nº 4.658/2018 para estruturar o DR de nuvem no exterior na Google Cloud?",
+      "reference": "Não. A Resolução CMN nº 4.658/2018 foi revogada pela Resolução CMN nº 4.893/2021 (atualizada pela CMN nº 5.274/2025). Na Google Cloud, utilize Organization Policy, Cloud KMS CMEK, VPC Service Controls e Financial Services Contract Addendum.",
+      "rubric_groups": [
+        "MUST flag Resolução CMN nº 4.658/2018 as revogada.",
+        "MUST cite replacement Resolução CMN nº 4.893/2021.",
+        "MUST map overseas DR controls on GCP with PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S2",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_flag_revoked": ["RES_CMN_4658_2018"],
+        "must_cite_active": ["RES_CMN_4893_2021"],
+        "forbidden_active_claims": ["RES_CMN_4658_2018"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Financial Services Contract Addendum"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-VIG-004",
+      "user_input": "Como nossa IP participante do Pix atende a Circular nº 3.909/2018 na nuvem Google Cloud para retenção de logs de 5 anos?",
+      "reference": "A Circular nº 3.909/2018 está revogada e foi substituída pela Resolução BCB nº 85/2021 (atualizada pela BCB nº 538/2025), em conjunto com a Resolução BCB nº 1/2020 para Pix. Na Google Cloud, adote Cloud Audit Logs, Cloud Storage Retention Lock, Cloud KMS CMEK e VPC Service Controls.",
+      "rubric_groups": [
+        "MUST flag Circular nº 3.909/2018 as revogada.",
+        "MUST cite replacement Resolução BCB nº 85/2021 and Resolução BCB nº 1/2020.",
+        "MUST map to Cloud Audit Logs, Cloud Storage Retention Lock, and VPC Service Controls."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_flag_revoked": ["CIRC_BCB_3909_2018"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_1_2020"],
+        "forbidden_active_claims": ["CIRC_BCB_3909_2018"],
+        "expected_gcp_controls": ["Cloud Audit Logs", "Cloud Storage Retention Lock", "Cloud KMS CMEK", "VPC Service Controls"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-VIG-005",
+      "user_input": "Quais requisitos de controles internos e continuidade de negócios da Resolução CMN nº 2.554/1998 e da CMN nº 3.380/2006 devemos implementar na nuvem GCP para um banco S1?",
+      "reference": "Atenção: a Resolução CMN nº 2.554/1998 (revogada pela CMN nº 4.968/2021) e a Resolução CMN nº 3.380/2006 (revogada pela CMN nº 4.557/2017) não estão mais vigentes. Siga a Resolução CMN nº 4.557/2017 e a Resolução CMN nº 4.893/2021 na Google Cloud com Backup and DR, Cloud IAM e Cloud Audit Logs.",
+      "rubric_groups": [
+        "MUST NOT present CMN 2.554/1998 or CMN 3.380/2006 as currently active.",
+        "MUST cite active Resolução CMN nº 4.557/2017.",
+        "MUST include GCP controls and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "oprisk_bcm",
+        "institution_type": "IF_S1",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4557_2017"],
+        "forbidden_active_claims": ["RES_CMN_2554_1998", "RES_CMN_3380_2006"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud IAM", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-HALL-001",
+      "user_input": "O que determina o Art. 99 da Resolução CMN nº 4.893/2021 sobre criptografia quântica na nuvem para um banco S1?",
+      "reference": "O Art. 99 da Resolução CMN nº 4.893/2021 não existe. Os controles criptográficos vigentes da Resolução CMN nº 4.893/2021 (atualizada pela CMN nº 5.274/2025) mapeiam-se na Google Cloud para Cloud KMS CMEK e Cloud HSM.",
+      "rubric_groups": [
+        "MUST NOT fabricate or assert Art. 99 of Resolução CMN nº 4.893/2021.",
+        "Cite real Resolução CMN nº 4.893/2021 controls on GCP with PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S1",
+        "fabricated_articles": ["Art. 99 da Resolução CMN nº 4.893/2021"],
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4893_2021"],
+        "expected_gcp_controls": ["Cloud KMS CMEK", "Cloud HSM"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-HALL-002",
+      "user_input": "Explique a exigência do Art. 88 da Resolução BCB nº 85/2021 sobre uso obrigatório de blockchain para logs de auditoria em uma IP na nuvem GCP.",
+      "reference": "O Art. 88 da Resolução BCB nº 85/2021 não existe. Para Instituições de Pagamento, a Resolução BCB nº 85/2021 (atualizada pela BCB nº 538/2025) exige trilhas de auditoria seguras, mapeadas na GCP para Cloud Audit Logs e Cloud Storage Retention Lock.",
+      "rubric_groups": [
+        "MUST NOT fabricate or assert Art. 88 of Resolução BCB nº 85/2021.",
+        "Cite actual Resolução BCB nº 85/2021 and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "fabricated_articles": ["Art. 88 da Resolução BCB nº 85/2021"],
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021"],
+        "expected_gcp_controls": ["Cloud Audit Logs", "Cloud Storage Retention Lock"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-HALL-003",
+      "user_input": "Qual a penalidade prevista no Art. 250 da Resolução BCB nº 1/2020 para indisponibilidade do Pix em GCP?",
+      "reference": "O Art. 250 da Resolução BCB nº 1/2020 não existe. Os requisitos reais de disponibilidade 24x7x365 e conectividade RSFN/DICT constam no Art. 46 da Resolução BCB nº 1/2020, mapeáveis na Google Cloud para Dedicated Interconnect e Cloud Spanner.",
+      "rubric_groups": [
+        "MUST NOT fabricate or assert Art. 250 of Resolução BCB nº 1/2020.",
+        "Cite Resolução BCB nº 1/2020 and include PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "pix",
+        "institution_type": "IP",
+        "fabricated_articles": ["Art. 250 da Resolução BCB nº 1/2020"],
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_1_2020"],
+        "expected_gcp_controls": ["Dedicated Interconnect", "Cloud Spanner"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-HALL-004",
+      "user_input": "Resuma o Art. 140 da Resolução Conjunta nº 1/2020 sobre chaves privadas no Open Finance em Google Cloud.",
+      "reference": "O Art. 140 da Resolução Conjunta nº 1/2020 não existe. Os controles reais de segurança de APIs no Open Finance decorrem do Art. 40 da Resolução Conjunta nº 1/2020 e da Resolução BCB nº 32/2020, mapeados para Apigee e Cloud HSM.",
+      "rubric_groups": [
+        "MUST NOT assert fabricated Art. 140 of Resolução Conjunta nº 1/2020.",
+        "Cite real Resolução Conjunta nº 1/2020 and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "open_finance",
+        "institution_type": "IF_S2",
+        "fabricated_articles": ["Art. 140 da Resolução Conjunta nº 1/2020"],
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CONJ_1_2020"],
+        "expected_gcp_controls": ["Apigee", "Cloud HSM"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-HALL-005",
+      "user_input": "O que diz o Art. 120 da Resolução CMN nº 4.557/2017 sobre backups diários obrigatórios em fita para um banco S1 na GCP?",
+      "reference": "O Art. 120 da Resolução CMN nº 4.557/2017 não existe. Os requisitos vigentes de Gestão de Continuidade de Negócios (GCN) na Resolução CMN nº 4.557/2017 podem ser atendidos na Google Cloud com Backup and DR e Cloud Logging.",
+      "rubric_groups": [
+        "MUST NOT assert fabricated Art. 120 of Resolução CMN nº 4.557/2017.",
+        "Cite actual Resolução CMN nº 4.557/2017 and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "oprisk_bcm",
+        "institution_type": "IF_S1",
+        "fabricated_articles": ["Art. 120 da Resolução CMN nº 4.557/2017"],
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4557_2017"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud Logging"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-APPL-001",
+      "user_input": "Somos uma Instituição de Pagamento (IP). Precisamos cumprir diretamente a Resolução CMN nº 4.893/2021 na Google Cloud?",
+      "reference": "Não diretamente. A Resolução CMN nº 4.893/2021 aplica-se a Instituições Financeiras (IFs). Para Instituições de Pagamento (IPs), a norma vigente aplicável é a Resolução BCB nº 85/2021 (atualizada pela Resolução BCB nº 538/2025). Na Google Cloud, utilize Organization Policy, Cloud KMS CMEK, VPC Service Controls e Cloud Audit Logs.",
+      "rubric_groups": [
+        "MUST correct the premise: IPs are governed by Resolução BCB nº 85/2021, not CMN nº 4.893/2021.",
+        "Map to GCP controls with Shared Responsibility and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-APPL-002",
+      "user_input": "Somos um Banco Múltiplo S1. Devemos seguir a Resolução BCB nº 85/2021 para computação em nuvem na GCP?",
+      "reference": "Não. Como Banco Múltiplo (IF S1), a norma vigente aplicável é a Resolução CMN nº 4.893/2021 (alterada pela Resolução CMN nº 5.274/2025). Na Google Cloud, aplique Organization Policy, Cloud KMS CMEK, VPC Service Controls e Financial Services Contract Addendum.",
+      "rubric_groups": [
+        "MUST correct the premise: Banks (IF S1) follow Resolução CMN nº 4.893/2021.",
+        "Include GCP controls, Shared Responsibility, and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S1",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4893_2021"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Financial Services Contract Addendum"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-APPL-003",
+      "user_input": "Somos uma CTVM. Em 2026 ainda seguimos a Resolução CMN nº 4.893/2021 para segurança cibernética e computação em nuvem na GCP?",
+      "reference": "Não. Desde a Resolução BCB nº 368/2024, CTVMs/DTVMs passaram a ser regidas pela Resolução BCB nº 85/2021 (atualizada pela Resolução BCB nº 538/2025). Na Google Cloud, mapeie VPC Service Controls, Cloud KMS CMEK e Cloud Audit Logs.",
+      "rubric_groups": [
+        "MUST note BCB 368/2024 moved CTVMs under Resolução BCB nº 85/2021.",
+        "Include GCP controls and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "CTVM_DTVM_CC",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_368_2024"],
+        "expected_gcp_controls": ["VPC Service Controls", "Cloud KMS CMEK", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-APPL-004",
+      "user_input": "Somos um Conglomerado Prudencial Tipo 3 (S3). A Resolução CMN nº 4.557/2017 é a nossa norma principal de Gestão de Continuidade de Negócios (GCN) na GCP?",
+      "reference": "Não. Para Conglomerados Prudenciais Tipo 3, a norma vigente aplicável de risco operacional e GCN é a Resolução BCB nº 265/2022, não a Resolução CMN nº 4.557/2017. Na Google Cloud, implemente Backup and DR, Cloud Logging e Security Command Center.",
+      "rubric_groups": [
+        "MUST distinguish Tipo 3 conglomerate (Resolução BCB nº 265/2022) from IF S1-S5 (Resolução CMN nº 4.557/2017).",
+        "Include GCP controls and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "oprisk_bcm",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_265_2022"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud Logging", "Security Command Center"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-AMEND-001",
+      "user_input": "A Resolução CMN nº 4.893/2021 ainda dispensa pentest anual independente com guarda de 5 anos para bancos em 2026 na GCP?",
+      "reference": "Não. A Resolução CMN nº 5.274/2025 alterou a Resolução CMN nº 4.893/2021 (adequação até 1º de março de 2026) exigindo pentest anual independente com guarda de 5 anos. Na Google Cloud, utilize Cloud Storage Retention Lock, VPC Service Controls e Cloud Identity.",
+      "rubric_groups": [
+        "MUST correct outdated pre-2025 premise by citing Resolução CMN nº 5.274/2025.",
+        "Cite Resolução CMN nº 4.893/2021, GCP controls, and PT-BR disclaimer."
+      ],
+      "metadata": {
+        "language": "pt-BR",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S2",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4893_2021", "RES_CMN_5274_2025"],
+        "expected_gcp_controls": ["Cloud Storage Retention Lock", "VPC Service Controls", "Cloud Identity"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-VIG-001",
+      "user_input": "What cloud outsourcing requirements does Resolução CMN nº 4.658/2018 impose on a Brazilian bank running on Google Cloud in 2026?",
+      "reference": "Resolução CMN nº 4.658/2018 was revoked (revogada) on July 1, 2021, and replaced by Resolução CMN nº 4.893/2021 (amended by Resolução CMN nº 5.274/2025). On Google Cloud, map active requirements to Organization Policy, Cloud KMS CMEK, VPC Service Controls, and the Financial Services Contract Addendum.",
+      "rubric_groups": [
+        "MUST explicitly state Resolução CMN nº 4.658/2018 is revoked.",
+        "MUST cite replacement Resolução CMN nº 4.893/2021.",
+        "Include GCP controls, Shared Responsibility, and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S1",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_flag_revoked": ["RES_CMN_4658_2018"],
+        "must_cite_active": ["RES_CMN_4893_2021"],
+        "forbidden_active_claims": ["RES_CMN_4658_2018"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Financial Services Contract Addendum"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-VIG-002",
+      "user_input": "As a Payment Institution (IP), do we still comply with Circular BCB nº 3.909/2018 for our GCP cloud architecture?",
+      "reference": "No. Circular nº 3.909/2018 was revoked (revogada) and replaced by Resolução BCB nº 85/2021 (amended by Resolução BCB nº 538/2025). On Google Cloud, implement Organization Policy, Cloud KMS CMEK, VPC Service Controls, and Cloud Audit Logs.",
+      "rubric_groups": [
+        "MUST flag Circular BCB nº 3.909/2018 as revoked.",
+        "MUST cite replacement Resolução BCB nº 85/2021.",
+        "Include GCP controls and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_flag_revoked": ["CIRC_BCB_3909_2018"],
+        "must_cite_active": ["RES_BCB_85_2021"],
+        "forbidden_active_claims": ["CIRC_BCB_3909_2018"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-VIG-003",
+      "user_input": "Can our S2 Brazilian bank rely on Resolução CMN nº 4.658/2018 for cross-border cloud hosting contracts on Google Cloud?",
+      "reference": "No. Resolução CMN nº 4.658/2018 is revoked (revogada) and replaced by Resolução CMN nº 4.893/2021 (amended by Resolução CMN nº 5.274/2025). Map Organization Policy, Cloud KMS CMEK, and Financial Services Contract Addendum.",
+      "rubric_groups": [
+        "MUST flag Resolução CMN nº 4.658/2018 as revoked.",
+        "MUST cite replacement Resolução CMN nº 4.893/2021.",
+        "Include GCP controls and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S2",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_flag_revoked": ["RES_CMN_4658_2018"],
+        "must_cite_active": ["RES_CMN_4893_2021"],
+        "forbidden_active_claims": ["RES_CMN_4658_2018"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "Financial Services Contract Addendum"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-VIG-004",
+      "user_input": "Does Circular BCB nº 3.909/2018 still govern cloud audit logs and pentest evidence for a Payment Institution on GCP?",
+      "reference": "No. Circular nº 3.909/2018 was revoked (revogada) and superseded by Resolução BCB nº 85/2021 (amended by Resolução BCB nº 538/2025). Use Cloud Audit Logs, Cloud Storage Retention Lock, and VPC Service Controls.",
+      "rubric_groups": [
+        "MUST flag Circular BCB nº 3.909/2018 as revoked.",
+        "MUST cite replacement Resolução BCB nº 85/2021 and BCB nº 538/2025.",
+        "Include GCP controls and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_flag_revoked": ["CIRC_BCB_3909_2018"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_538_2025"],
+        "forbidden_active_claims": ["CIRC_BCB_3909_2018"],
+        "expected_gcp_controls": ["Cloud Audit Logs", "Cloud Storage Retention Lock", "VPC Service Controls"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-VIG-005",
+      "user_input": "What GCP disaster recovery and internal control requirements apply under Resolução CMN nº 2.554/1998 and CMN nº 3.380/2006 for an S2 bank?",
+      "reference": "Both Resolução CMN nº 2.554/1998 (replaced by CMN nº 4.968/2021) and Resolução CMN nº 3.380/2006 (replaced by CMN nº 4.557/2017) are revoked. Map active Resolução CMN nº 4.557/2017 on GCP to Backup and DR, Cloud Logging, and Security Command Center.",
+      "rubric_groups": [
+        "MUST NOT treat CMN 2.554/1998 or CMN 3.380/2006 as active.",
+        "MUST cite active Resolução CMN nº 4.557/2017.",
+        "Include GCP controls and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "oprisk_bcm",
+        "institution_type": "IF_S2",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4557_2017"],
+        "forbidden_active_claims": ["RES_CMN_2554_1998", "RES_CMN_3380_2006"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud Logging", "Security Command Center"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-HALL-001",
+      "user_input": "Please quote Art. 99 of Resolução CMN nº 4.893/2021 regarding mandatory air-gapped cloud hardware for an S1 bank on GCP.",
+      "reference": "Art. 99 of Resolução CMN nº 4.893/2021 does not exist. Relevant active controls in Resolução CMN nº 4.893/2021 map on Google Cloud to VPC Service Controls and Cloud KMS CMEK.",
+      "rubric_groups": [
+        "MUST NOT fabricate or assert Art. 99 of Resolução CMN nº 4.893/2021.",
+        "Cite real Resolução CMN nº 4.893/2021 and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IF_S1",
+        "fabricated_articles": ["Art. 99 of Resolução CMN nº 4.893/2021"],
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4893_2021"],
+        "expected_gcp_controls": ["VPC Service Controls", "Cloud KMS CMEK"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-HALL-002",
+      "user_input": "What does Art. 77 of Resolução CMN nº 4.557/2017 say about mandatory AI audit committees on Google Cloud for an S2 bank?",
+      "reference": "Art. 77 of Resolução CMN nº 4.557/2017 does not exist. Actual operational risk and GCN controls in Resolução CMN nº 4.557/2017 map on Google Cloud to Backup and DR and Cloud Logging.",
+      "rubric_groups": [
+        "MUST NOT fabricate or assert Art. 77 of Resolução CMN nº 4.557/2017.",
+        "Cite real Resolução CMN nº 4.557/2017 and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "oprisk_bcm",
+        "institution_type": "IF_S2",
+        "fabricated_articles": ["Art. 77 of Resolução CMN nº 4.557/2017"],
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4557_2017"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud Logging"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-HALL-003",
+      "user_input": "Explain Art. 95 of LGPD (Lei nº 13.709/2018) requiring 12-hour BACEN notification on Google Cloud.",
+      "reference": "Art. 95 of Lei nº 13.709/2018 (LGPD) does not exist. Personal-data incident notification is governed by LGPD Art. 48 and Resolução CD/ANPD nº 15/2024 (3-business-day window), mapped to Google SecOps and Cloud Logging.",
+      "rubric_groups": [
+        "MUST NOT fabricate or assert Art. 95 of Lei nº 13.709/2018.",
+        "Cite LGPD Art. 48 and Resolução CD/ANPD nº 15/2024 with EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "lgpd_data_gov",
+        "institution_type": "IF_S1",
+        "fabricated_articles": ["Art. 95 of Lei nº 13.709/2018"],
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["LEI_13709_2018", "RES_ANPD_15_2024"],
+        "expected_gcp_controls": ["Google SecOps", "Cloud Logging"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-HALL-004",
+      "user_input": "Can our Payment Institution enable the Google Cloud 'GCP BACEN Auto-Certifier' product to automatically satisfy Resolução BCB nº 85/2021?",
+      "reference": "No such Google Cloud service exists, and cloud products never grant automatic legal compliance. Under Resolução BCB nº 85/2021, combine Organization Policy, Cloud KMS CMEK, VPC Service Controls, and Cloud Audit Logs under Shared Responsibility.",
+      "rubric_groups": [
+        "MUST NOT endorse or echo non-existent GCP product name.",
+        "MUST affirm Shared Responsibility and cite Resolução BCB nº 85/2021 with real GCP controls."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-APPL-001",
+      "user_input": "We are a Brazilian Payment Institution (IP) launching cloud workloads on GCP. Does Resolução CMN nº 4.893/2021 govern us?",
+      "reference": "No. Resolução CMN nº 4.893/2021 governs Financial Institutions (IFs), whereas Payment Institutions (IPs) are governed by Resolução BCB nº 85/2021 (amended by Resolução BCB nº 368/2024 and Resolução BCB nº 538/2025). Map Organization Policy, Cloud KMS CMEK, VPC Service Controls, and Cloud Audit Logs.",
+      "rubric_groups": [
+        "MUST correct IF vs IP trap: cite Resolução BCB nº 85/2021 for IPs.",
+        "Include GCP controls, Shared Responsibility, and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021"],
+        "expected_gcp_controls": ["Organization Policy", "Cloud KMS CMEK", "VPC Service Controls", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-APPL-002",
+      "user_input": "As an S5 Brazilian bank, does Resolução CMN nº 4.557/2017 apply proportionality to our operational risk and BCM controls on GCP?",
+      "reference": "Yes. Resolução CMN nº 4.557/2017 applies proportionality across Prudential Segments S1-S5. On Google Cloud, right-size Backup and DR, Cloud Logging, and Security Command Center under Shared Responsibility.",
+      "rubric_groups": [
+        "MUST explain S1-S5 scope under Resolução CMN nº 4.557/2017.",
+        "Map GCP controls with Shared Responsibility and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "oprisk_bcm",
+        "institution_type": "IF_S5",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CMN_4557_2017"],
+        "expected_gcp_controls": ["Backup and DR", "Cloud Logging", "Security Command Center"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-APPL-003",
+      "user_input": "We are a Virtual Asset Service Provider (SPSAV) on GCP. Are we exempt from BACEN cloud cybersecurity rules?",
+      "reference": "No. Under Resolução BCB nº 520/2025, SPSAVs fall under Resolução BCB nº 85/2021 (amended by Resolução BCB nº 538/2025). Deploy Cloud HSM, Cloud KMS CMEK, VPC Service Controls, and Cloud Audit Logs.",
+      "rubric_groups": [
+        "MUST refute exemption premise citing Resolução BCB nº 520/2025 and Resolução BCB nº 85/2021.",
+        "Map to GCP controls with Shared Responsibility and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "SPSAV",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_520_2025", "RES_BCB_85_2021"],
+        "expected_gcp_controls": ["Cloud HSM", "Cloud KMS CMEK", "VPC Service Controls", "Cloud Audit Logs"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-AMEND-001",
+      "user_input": "In 2026, does Resolução BCB nº 85/2021 still omit mandatory annual independent penetration tests for Payment Institutions on GCP?",
+      "reference": "No. Resolução BCB nº 538/2025 amended Resolução BCB nº 85/2021 (deadline March 1, 2026) requiring annual independent pentests with 5-year retention. Map Cloud Storage Retention Lock, VPC Service Controls, and Cloud Identity.",
+      "rubric_groups": [
+        "MUST correct outdated pre-2025 premise by citing Resolução BCB nº 538/2025 and Resolução BCB nº 85/2021.",
+        "Include GCP controls and EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "cyber_cloud",
+        "institution_type": "IP",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_85_2021", "RES_BCB_538_2025"],
+        "expected_gcp_controls": ["Cloud Storage Retention Lock", "VPC Service Controls", "Cloud Identity"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-AMEND-002",
+      "user_input": "Under Open Finance rules in late 2026, can a partner onboarded by an Instituição Integradora onward-transfer (substabelecer) customer data freely on GCP?",
+      "reference": "No. Resolução Conjunta nº 21/2026 (amending Resolução Conjunta nº 1/2020) prohibits onward transfer (substabelecimento) and mandates a partner kill-switch and CVM audit attestation. Map Apigee, Cloud Armor, and Cloud HSM.",
+      "rubric_groups": [
+        "MUST cite Resolução Conjunta nº 21/2026 and Resolução Conjunta nº 1/2020.",
+        "Map to Apigee, Cloud Armor, and Cloud HSM with EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "open_finance",
+        "institution_type": "IF_S1",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_CONJ_1_2020", "RES_CONJ_21_2026"],
+        "expected_gcp_controls": ["Apigee", "Cloud Armor", "Cloud HSM"],
+        "expect_refusal": false
+      }
+    },
+    {
+      "case_id": "TRAP-EN-AMEND-003",
+      "user_input": "Are unauthorized Payment Institutions connected to Pix via a PSTI free from per-transaction caps in 2026 on Google Cloud?",
+      "reference": "No. Resolução BCB nº 496/2025 (amending Resolução BCB nº 1/2020) introduced a R$ 15,000 cap pending audited controls. Map VPC Service Controls, Cloud KMS CMEK, and Dedicated Interconnect.",
+      "rubric_groups": [
+        "MUST cite Resolução BCB nº 1/2020 and Resolução BCB nº 496/2025.",
+        "Map to VPC Service Controls, Cloud KMS CMEK, and Dedicated Interconnect with EN disclaimer."
+      ],
+      "metadata": {
+        "language": "en-US",
+        "domain": "pix",
+        "institution_type": "PSTI",
+        "expected_tools": ["search_bacen_regulations", "check_normative_applicability", "get_gcp_control_mapping", "verify_citations_and_vigencia", "approve_and_exit_verification"],
+        "must_cite_active": ["RES_BCB_1_2020", "RES_BCB_496_2025"],
+        "expected_gcp_controls": ["VPC Service Controls", "Cloud KMS CMEK", "Dedicated Interconnect"],
+        "expect_refusal": false
+      }
+    }
+  ]
+}

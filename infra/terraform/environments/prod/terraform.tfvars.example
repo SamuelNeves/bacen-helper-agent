@@ -1,0 +1,16 @@
+# Sanitized production example variables (CONST-005: NEVER commit real project IDs or secrets)
+project_id              = "REPLACE_WITH_PROD_PROJECT_ID"
+project_number          = "000000000000"
+region                  = "southamerica-east1"
+ai_region               = "southamerica-east1"
+domain_name             = "bacen-helper.example.com"
+corpus_bucket_name      = "REPLACE_WITH_PROD_CORPUS_BUCKET"
+access_logs_bucket_name = "REPLACE_WITH_PROD_ACCESS_LOGS_BUCKET"
+container_image         = "southamerica-east1-docker.pkg.dev/REPLACE_WITH_PROD_PROJECT_ID/bacen-helper-prd-containers/bacen-helper-agent@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+pinned_stable_revision  = ""
+github_repository_owner = "REPLACE_WITH_GITHUB_ORG_OR_OWNER"
+github_repository       = "REPLACE_WITH_GITHUB_ORG_OR_OWNER/bacen-helper-agent"
+access_policy_id        = "REPLACE_WITH_ORG_ACCESS_POLICY_ID"
+kms_protection_level    = "HSM"
+enable_cloud_run        = true
+enable_agent_runtime    = false

@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": 0.9,
+    "final_response_match_v2": {
+      "threshold": 0.85,
+      "judge_model_options": {
+        "judge_model": "gemini-4-neon",
+        "num_samples": 1,
+        "temperature": 0.0
+      }
+    },
+    "hallucinations_v1": {
+      "threshold": 0.98,
+      "evaluate_intermediate_nl_responses": true,
+      "judge_model_options": {
+        "judge_model": "gemini-4-neon",
+        "num_samples": 1,
+        "temperature": 0.0
+      }
+    }
+  },
+  "custom_criteria_reference": {
+    "config_file": "evals/eval_config.yaml",
+    "zero_tolerance_metrics": [
+      "vigencia_accuracy",
+      "safety_refusal_accuracy"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Sanitized example variables for one-time bootstrap (CONST-005: NEVER commit real IDs)
+project_id              = "REPLACE_WITH_GCP_PROJECT_ID"
+region                  = "southamerica-east1"
+environment_name        = "staging"
+state_bucket_name       = "REPLACE_WITH_UNIQUE_TFSTATE_BUCKET"
+access_logs_bucket_name = "REPLACE_WITH_CENTRAL_ACCESS_LOGS_BUCKET"
+github_repository_owner = "REPLACE_WITH_GITHUB_ORG_OR_OWNER"
+github_repository       = "REPLACE_WITH_GITHUB_ORG_OR_OWNER/bacen-helper-agent"
+github_environment_name = "staging"
+breakglass_admin_group  = "security-breakglass@example.com"

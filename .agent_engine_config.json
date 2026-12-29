@@ -1,0 +1,18 @@
+{
+  "display_name": "bacen-helper-agent",
+  "agent_framework": "google-adk",
+  "identity_type": "AGENT_IDENTITY",
+  "python_version": "3.12",
+  "env_var_refs": [
+    "DEPLOYMENT_ENV",
+    "DEPLOYMENT_TARGET",
+    "MODEL_FAST",
+    "MODEL_REASONING",
+    "MODEL_EMBEDDING",
+    "MODEL_ARMOR_TEMPLATE_ID",
+    "MODEL_ARMOR_LOCATION",
+    "RAG_CORPUS_ID",
+    "BCB_API_BASE_URL",
+    "GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY"
+  ]
+}

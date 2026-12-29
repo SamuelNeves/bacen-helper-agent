@@ -1,0 +1,626 @@
+corpus_version: "2026.12.2"
+snapshot_date: "2026-12-29"
+last_bcb_drift_check_utc: "2026-12-29T06:00:00Z"
+schema_version: "1.0.0"
+embedding_model: "gemini-embedding-001"
+reranker_model: "semantic-ranker-default-004"
+domains:
+  - cyber_cloud
+  - pix
+  - open_finance
+  - oprisk_bcm
+  - lgpd_overlap
+
+normativos:
+  - norm_id: "RES-CMN-4893-2021"
+    display_title: "Resolução CMN nº 4.893/2021"
+    norm_type: "Resolução CMN"
+    norm_number: "4893"
+    year: 2021
+    issuing_body: "CMN"
+    publication_date: "2021-02-26"
+    effective_date: "2021-07-01"
+    vigencia_status: "VIGENTE_COM_ALTERACOES"
+    is_revoked: false
+    revoked_by: null
+    amended_by:
+      - "RES-CMN-5117-2024"
+      - "RES-CMN-5274-2025"
+    domains:
+      - cyber_cloud
+      - oprisk_bcm
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893"
+    subject_summary: "Dispõe sobre a política de segurança cibernética e sobre os requisitos para a contratação de serviços de processamento e armazenamento de dados e de computação em nuvem a serem observados pelas instituições autorizadas a funcionar pelo Banco Central do Brasil sob escopo do CMN."
+    vinculos:
+      - relation_type: "revoga"
+        related_normativo: "Resolução CMN nº 4.658/2018"
+        effective_date: "2021-07-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução CMN nº 5.117/2024"
+        effective_date: "2024-03-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução CMN nº 5.274/2025"
+        effective_date: "2026-03-01"
+
+  - norm_id: "RES-CMN-5274-2025"
+    display_title: "Resolução CMN nº 5.274/2025"
+    norm_type: "Resolução CMN"
+    norm_number: "5274"
+    year: 2025
+    issuing_body: "CMN"
+    publication_date: "2025-12-18"
+    effective_date: "2026-03-01"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - cyber_cloud
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274"
+    subject_summary: "Altera a Resolução CMN nº 4.893/2021 para reforçar testes anuais independentes de intrusão com retenção de 5 anos, ciclo de vida de certificados e chaves, isolamento lógico RSFN/Pix/STR com MFA administrativo e inteligência de ameaças, com adequação até 1º de março de 2026."
+    vinculos:
+      - relation_type: "altera"
+        related_normativo: "Resolução CMN nº 4.893/2021"
+        effective_date: "2026-03-01"
+
+  - norm_id: "RES-BCB-85-2021"
+    display_title: "Resolução BCB nº 85/2021"
+    norm_type: "Resolução BCB"
+    norm_number: "85"
+    year: 2021
+    issuing_body: "BCB"
+    publication_date: "2021-04-08"
+    effective_date: "2021-07-01"
+    vigencia_status: "VIGENTE_COM_ALTERACOES"
+    is_revoked: false
+    revoked_by: null
+    amended_by:
+      - "RES-BCB-368-2024"
+      - "RES-BCB-520-2025"
+      - "RES-BCB-538-2025"
+    domains:
+      - cyber_cloud
+      - oprisk_bcm
+    applicable_entities:
+      - IP
+      - CTVM_DTVM_CC
+      - SPSAV
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=85"
+    subject_summary: "Dispõe sobre a política de segurança cibernética e sobre os requisitos para a contratação de serviços de processamento e armazenamento de dados e de computação em nuvem a serem observados pelas instituições de pagamento, CTVMs, DTVMs, corretoras de câmbio e SPSAVs."
+    vinculos:
+      - relation_type: "revoga"
+        related_normativo: "Circular BCB nº 3.909/2018"
+        effective_date: "2021-07-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 368/2024"
+        effective_date: "2024-03-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 520/2025"
+        effective_date: "2025-11-10"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 538/2025"
+        effective_date: "2026-03-01"
+
+  - norm_id: "RES-BCB-368-2024"
+    display_title: "Resolução BCB nº 368/2024"
+    norm_type: "Resolução BCB"
+    norm_number: "368"
+    year: 2024
+    issuing_body: "BCB"
+    publication_date: "2024-01-25"
+    effective_date: "2024-03-01"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - cyber_cloud
+    applicable_entities:
+      - IP
+      - CTVM_DTVM_CC
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=368"
+    subject_summary: "Altera a Resolução BCB nº 85/2021 para incluir sociedades corretoras de títulos e valores mobiliários (CTVMs), distribuidoras (DTVMs) e sociedades corretoras de câmbio sob o escopo de segurança cibernética e computação em nuvem do BCB."
+    vinculos:
+      - relation_type: "altera"
+        related_normativo: "Resolução BCB nº 85/2021"
+        effective_date: "2024-03-01"
+
+  - norm_id: "RES-BCB-520-2025"
+    display_title: "Resolução BCB nº 520/2025"
+    norm_type: "Resolução BCB"
+    norm_number: "520"
+    year: 2025
+    issuing_body: "BCB"
+    publication_date: "2025-11-10"
+    effective_date: "2025-11-10"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - cyber_cloud
+      - oprisk_bcm
+    applicable_entities:
+      - SPSAV
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=520"
+    subject_summary: "Disciplina a prestação de serviços de ativos virtuais por Sociedades Prestadoras de Serviços de Ativos Virtuais (SPSAVs), submetendo sua governança de segurança cibernética e contratação de nuvem aos padrões da Resolução BCB nº 85/2021."
+    vinculos:
+      - relation_type: "altera"
+        related_normativo: "Resolução BCB nº 85/2021"
+        effective_date: "2025-11-10"
+
+  - norm_id: "RES-BCB-538-2025"
+    display_title: "Resolução BCB nº 538/2025"
+    norm_type: "Resolução BCB"
+    norm_number: "538"
+    year: 2025
+    issuing_body: "BCB"
+    publication_date: "2025-12-18"
+    effective_date: "2026-03-01"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - cyber_cloud
+    applicable_entities:
+      - IP
+      - CTVM_DTVM_CC
+      - SPSAV
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=538"
+    subject_summary: "Altera a Resolução BCB nº 85/2021 espelhando os controles da Resolução CMN nº 5.274/2025 (pentest anual independente com retenção de 5 anos, gestão de certificados/chaves, isolamento lógico RSFN/Pix e MFA administrativo, threat intelligence), com prazo até 1º de março de 2026."
+    vinculos:
+      - relation_type: "altera"
+        related_normativo: "Resolução BCB nº 85/2021"
+        effective_date: "2026-03-01"
+
+  - norm_id: "RES-BCB-1-2020"
+    display_title: "Resolução BCB nº 1/2020"
+    norm_type: "Resolução BCB"
+    norm_number: "1"
+    year: 2020
+    issuing_body: "BCB"
+    publication_date: "2020-08-12"
+    effective_date: "2020-11-03"
+    vigencia_status: "VIGENTE_COM_ALTERACOES"
+    is_revoked: false
+    revoked_by: null
+    amended_by:
+      - "RES-BCB-403-2024"
+      - "RES-BCB-496-2025"
+    domains:
+      - pix
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+      - IP
+      - PSTI
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=1"
+    subject_summary: "Institui o arranjo de pagamentos Pix e aprova o seu Regulamento, estabelecendo disponibilidade 24x7x365, requisitos de conectividade e redundância à RSFN/SPI/DICT (Art. 46), SLAs operacionais e Mecanismo Especial de Devolução (MED)."
+    vinculos:
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 403/2024"
+        effective_date: "2024-11-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 496/2025"
+        effective_date: "2025-09-05"
+
+  - norm_id: "RES-BCB-403-2024"
+    display_title: "Resolução BCB nº 403/2024"
+    norm_type: "Resolução BCB"
+    norm_number: "403"
+    year: 2024
+    issuing_body: "BCB"
+    publication_date: "2024-07-22"
+    effective_date: "2024-11-01"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - pix
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+      - IP
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=403"
+    subject_summary: "Altera o Regulamento do Pix (Resolução BCB nº 1/2020) para estabelecer limites de R$ 200 por transação e R$ 1.000 diários em dispositivos de acesso não cadastrados e reforçar controles antifraude e gestão de dispositivos."
+    vinculos:
+      - relation_type: "altera"
+        related_normativo: "Resolução BCB nº 1/2020"
+        effective_date: "2024-11-01"
+
+  - norm_id: "RES-BCB-496-2025"
+    display_title: "Resolução BCB nº 496/2025"
+    norm_type: "Resolução BCB"
+    norm_number: "496"
+    year: 2025
+    issuing_body: "BCB"
+    publication_date: "2025-09-05"
+    effective_date: "2025-09-05"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - pix
+    applicable_entities:
+      - IP
+      - PSTI
+      - FINTECH_BAAS
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=496"
+    subject_summary: "Estabelece teto de R$ 15.000 por transação Pix para instituições de pagamento não autorizadas e participantes conectados à RSFN via PSTI até a conclusão de autorização/credenciamento e auditoria independente de segurança."
+    vinculos:
+      - relation_type: "altera"
+        related_normativo: "Resolução BCB nº 1/2020"
+        effective_date: "2025-09-05"
+
+  - norm_id: "RES-BCB-498-2025"
+    display_title: "Resolução BCB nº 498/2025"
+    norm_type: "Resolução BCB"
+    norm_number: "498"
+    year: 2025
+    issuing_body: "BCB"
+    publication_date: "2025-09-05"
+    effective_date: "2025-09-05"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - pix
+      - cyber_cloud
+    applicable_entities:
+      - PSTI
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=498"
+    subject_summary: "Estabelece requisitos rigorosos de credenciamento, governança, segregação de ambientes, segurança cibernética e capital social mínimo de R$ 15 milhões para Provedores de Serviços de Tecnologia da Informação (PSTIs) na RSFN."
+    vinculos:
+      - relation_type: "regulamenta"
+        related_normativo: "Resolução BCB nº 1/2020"
+        effective_date: "2025-09-05"
+
+  - norm_id: "RES-CONJ-1-2020"
+    display_title: "Resolução Conjunta nº 1/2020"
+    norm_type: "Resolução Conjunta"
+    norm_number: "1"
+    year: 2020
+    issuing_body: "CMN_BCB_CONJUNTA"
+    publication_date: "2020-05-04"
+    effective_date: "2020-06-01"
+    vigencia_status: "VIGENTE_COM_ALTERACOES"
+    is_revoked: false
+    revoked_by: null
+    amended_by:
+      - "RES-CONJ-10-2024"
+      - "RES-CONJ-21-2026"
+    domains:
+      - open_finance
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+      - IP
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1"
+    subject_summary: "Dispõe sobre a implementação do Sistema Financeiro Aberto (Open Finance), regulando requisitos de confiabilidade, disponibilidade, integridade, segurança de APIs, gestão de consentimento e parcerias (Art. 40 e correlatos)."
+    vinculos:
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução Conjunta nº 10/2024"
+        effective_date: "2025-01-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução Conjunta nº 21/2026"
+        effective_date: "2026-10-22"
+
+  - norm_id: "RES-BCB-32-2020"
+    display_title: "Resolução BCB nº 32/2020"
+    norm_type: "Resolução BCB"
+    norm_number: "32"
+    year: 2020
+    issuing_body: "BCB"
+    publication_date: "2020-10-29"
+    effective_date: "2020-11-03"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - open_finance
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+      - IP
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=32"
+    subject_summary: "Estabelece os requisitos técnicos e procedimentos operacionais para a implementação do Open Finance, vinculando participantes aos Manuais Técnicos e ao Manual de Segurança (FAPI, mTLS, certificados ICP-Brasil/Diretório e assinatura criptográfica)."
+    vinculos:
+      - relation_type: "regulamenta"
+        related_normativo: "Resolução Conjunta nº 1/2020"
+        effective_date: "2020-11-03"
+
+  - norm_id: "RES-CONJ-21-2026"
+    display_title: "Resolução Conjunta nº 21/2026"
+    norm_type: "Resolução Conjunta"
+    norm_number: "21"
+    year: 2026
+    issuing_body: "CMN_BCB_CONJUNTA"
+    publication_date: "2026-10-22"
+    effective_date: "2026-10-22"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - open_finance
+      - lgpd_overlap
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+      - IP
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=21"
+    subject_summary: "Altera a Resolução Conjunta nº 1/2020 para disciplinar a Instituição Integradora no Open Finance, exigindo parecer prévio de auditor independente registrado na CVM para parceiros, consentimento explícito por parceiro, interrupção imediata (kill-switch) em incidentes e vedação de substabelecimento."
+    vinculos:
+      - relation_type: "altera"
+        related_normativo: "Resolução Conjunta nº 1/2020"
+        effective_date: "2026-10-22"
+
+  - norm_id: "RES-CMN-4557-2017"
+    display_title: "Resolução CMN nº 4.557/2017"
+    norm_type: "Resolução CMN"
+    norm_number: "4557"
+    year: 2017
+    issuing_body: "CMN"
+    publication_date: "2017-02-23"
+    effective_date: "2017-08-23"
+    vigencia_status: "VIGENTE_COM_ALTERACOES"
+    is_revoked: false
+    revoked_by: null
+    amended_by:
+      - "RES-CMN-4943-2021"
+      - "RES-CMN-5089-2023"
+      - "RES-CMN-5187-2024"
+      - "RES-CMN-5194-2024"
+      - "RES-CMN-5226-2025"
+    domains:
+      - oprisk_bcm
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4557"
+    subject_summary: "Dispõe sobre a estrutura de gerenciamento de riscos (incluindo risco operacional, cibernético e de terceiros/nuvem), gestão de continuidade de negócios (GCN/PCN), base interna de perdas operacionais e gerenciamento de capital para segmentos S1 a S5."
+    vinculos:
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução CMN nº 5.194/2024"
+        effective_date: "2025-01-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução CMN nº 5.226/2025"
+        effective_date: "2025-12-01"
+
+  - norm_id: "RES-CMN-4968-2021"
+    display_title: "Resolução CMN nº 4.968/2021"
+    norm_type: "Resolução CMN"
+    norm_number: "4968"
+    year: 2021
+    issuing_body: "CMN"
+    publication_date: "2021-11-25"
+    effective_date: "2022-01-01"
+    vigencia_status: "VIGENTE_COM_ALTERACOES"
+    is_revoked: false
+    revoked_by: null
+    amended_by:
+      - "RES-CMN-5117-2024"
+      - "RES-CMN-5178-2024"
+      - "RES-CONJ-18-2025"
+    domains:
+      - oprisk_bcm
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4968"
+    subject_summary: "Dispõe sobre o sistema de controles internos das instituições financeiras e demais instituições autorizadas sob escopo do CMN, exigindo segregação de funções, segurança e integridade de sistemas, trilhas de auditoria e acompanhamento de deficiências."
+    vinculos:
+      - relation_type: "revoga"
+        related_normativo: "Resolução CMN nº 2.554/1998"
+        effective_date: "2022-01-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução Conjunta nº 18/2025"
+        effective_date: "2026-01-01"
+
+  - norm_id: "RES-BCB-198-2022"
+    display_title: "Resolução BCB nº 198/2022"
+    norm_type: "Resolução BCB"
+    norm_number: "198"
+    year: 2022
+    issuing_body: "BCB"
+    publication_date: "2022-03-11"
+    effective_date: "2023-01-01"
+    vigencia_status: "VIGENTE_COM_ALTERACOES"
+    is_revoked: false
+    revoked_by: null
+    amended_by:
+      - "RES-BCB-448-2024"
+      - "RES-BCB-608-2026"
+    domains:
+      - oprisk_bcm
+    applicable_entities:
+      - IP
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=198"
+    subject_summary: "Estabelece requerimentos mínimos de PRIP e estrutura contínua de gerenciamento de risco operacional, risco de liquidez e continuidade de serviços proporcional à complexidade de instituições de pagamento isoladas e Conglomerados Tipo 2."
+    vinculos:
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 448/2024"
+        effective_date: "2025-01-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 608/2026"
+        effective_date: "2026-07-01"
+
+  - norm_id: "RES-BCB-265-2022"
+    display_title: "Resolução BCB nº 265/2022"
+    norm_type: "Resolução BCB"
+    norm_number: "265"
+    year: 2022
+    issuing_body: "BCB"
+    publication_date: "2022-11-25"
+    effective_date: "2023-07-01"
+    vigencia_status: "VIGENTE_COM_ALTERACOES"
+    is_revoked: false
+    revoked_by: null
+    amended_by:
+      - "RES-BCB-332-2023"
+      - "RES-BCB-447-2024"
+      - "RES-BCB-608-2026"
+    domains:
+      - oprisk_bcm
+    applicable_entities:
+      - IP
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=265"
+    subject_summary: "Dispõe sobre a estrutura de gerenciamento de riscos, gestão de continuidade de negócios (GCN), registro de eventos operacionais e gerenciamento de capital aplicável aos Conglomerados Prudenciais Tipo 3 (S2, S3 e S4)."
+    vinculos:
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 447/2024"
+        effective_date: "2025-01-01"
+      - relation_type: "alterado_por"
+        related_normativo: "Resolução BCB nº 608/2026"
+        effective_date: "2026-07-01"
+
+  - norm_id: "RES-BCB-356-2023"
+    display_title: "Resolução BCB nº 356/2023"
+    norm_type: "Resolução BCB"
+    norm_number: "356"
+    year: 2023
+    issuing_body: "BCB"
+    publication_date: "2023-11-28"
+    effective_date: "2025-01-01"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - oprisk_bcm
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+      - IP
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=356"
+    subject_summary: "Estabelece os procedimentos para apuração da parcela RWAOPAD (Basileia III Abordagem Padronizada de risco operacional), exigindo base histórica imutável de perdas operacionais de 10 anos e divulgação de Pilar 3 (ORA, OR1-OR3)."
+    vinculos:
+      - relation_type: "revoga"
+        related_normativo: "Circular BCB nº 3.640/2013"
+        effective_date: "2025-01-01"
+
+  - norm_id: "LEI-13709-2018"
+    display_title: "Lei nº 13.709/2018 (LGPD)"
+    norm_type: "Lei Federal"
+    norm_number: "13709"
+    year: 2018
+    issuing_body: "CONGRESSO_NACIONAL"
+    publication_date: "2018-08-14"
+    effective_date: "2020-09-18"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - lgpd_overlap
+    applicable_entities:
+      - ALL_REGULATED
+    canonical_url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    subject_summary: "Lei Geral de Proteção de Dados Pessoais (LGPD): direitos do titular e eliminação (Art. 18), transferência internacional de dados (Arts. 33-36), medidas técnicas e administrativas de segurança (Art. 46) e comunicação de incidentes (Art. 48)."
+    vinculos: []
+
+  - norm_id: "RES-ANPD-15-2024"
+    display_title: "Resolução CD/ANPD nº 15/2024"
+    norm_type: "Resolução CD/ANPD"
+    norm_number: "15"
+    year: 2024
+    issuing_body: "ANPD"
+    publication_date: "2024-04-24"
+    effective_date: "2024-04-26"
+    vigencia_status: "VIGENTE"
+    is_revoked: false
+    revoked_by: null
+    amended_by: []
+    domains:
+      - lgpd_overlap
+      - cyber_cloud
+    applicable_entities:
+      - ALL_REGULATED
+    canonical_url: "https://www.gov.br/anpd/pt-br/assuntos/noticias/resolucao-cd-anpd-no-15-2024"
+    subject_summary: "Aprova o Regulamento de Comunicação de Incidente de Segurança (RCIS), definindo prazo de 3 dias úteis para comunicação à ANPD, critérios objetivos de risco/dano relevante (incluindo dados financeiros e credenciais) e retenção de 5 anos do registro interno."
+    vinculos:
+      - relation_type: "regulamenta"
+        related_normativo: "Lei nº 13.709/2018 (LGPD)"
+        effective_date: "2024-04-26"
+
+  - norm_id: "RES-CMN-4658-2018"
+    display_title: "Resolução CMN nº 4.658/2018"
+    norm_type: "Resolução CMN"
+    norm_number: "4658"
+    year: 2018
+    issuing_body: "CMN"
+    publication_date: "2018-04-26"
+    effective_date: "2018-04-26"
+    vigencia_status: "REVOGADA"
+    is_revoked: true
+    revoked_by: "RES-CMN-4893-2021"
+    amended_by: []
+    domains:
+      - cyber_cloud
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4658"
+    subject_summary: "REVOGADA pela Resolução CMN nº 4.893/2021 a partir de 01/07/2021. Antiga norma sobre política de segurança cibernética e contratação de computação em nuvem por instituições financeiras."
+    vinculos:
+      - relation_type: "revogado_por"
+        related_normativo: "Resolução CMN nº 4.893/2021"
+        effective_date: "2021-07-01"
+
+  - norm_id: "CIRC-BCB-3909-2018"
+    display_title: "Circular BCB nº 3.909/2018"
+    norm_type: "Circular"
+    norm_number: "3909"
+    year: 2018
+    issuing_body: "BCB"
+    publication_date: "2018-08-16"
+    effective_date: "2018-08-16"
+    vigencia_status: "REVOGADA"
+    is_revoked: true
+    revoked_by: "RES-BCB-85-2021"
+    amended_by: []
+    domains:
+      - cyber_cloud
+    applicable_entities:
+      - IP
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Circular&numero=3909"
+    subject_summary: "REVOGADA pela Resolução BCB nº 85/2021 a partir de 01/07/2021. Antiga norma sobre política de segurança cibernética e contratação de serviços de nuvem para instituições de pagamento."
+    vinculos:
+      - relation_type: "revogado_por"
+        related_normativo: "Resolução BCB nº 85/2021"
+        effective_date: "2021-07-01"
+
+  - norm_id: "RES-CMN-2554-1998"
+    display_title: "Resolução CMN nº 2.554/1998"
+    norm_type: "Resolução CMN"
+    norm_number: "2554"
+    year: 1998
+    issuing_body: "CMN"
+    publication_date: "1998-09-24"
+    effective_date: "1998-09-24"
+    vigencia_status: "REVOGADA"
+    is_revoked: true
+    revoked_by: "RES-CMN-4968-2021"
+    amended_by: []
+    domains:
+      - oprisk_bcm
+    applicable_entities:
+      - IF_BANCO
+      - IF_COOPERATIVA
+    canonical_url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=2554"
+    subject_summary: "REVOGADA pela Resolução CMN nº 4.968/2021 a partir de 01/01/2022. Antiga norma sobre implantação e implementação de sistema de controles internos."
+    vinculos:
+      - relation_type: "revogado_por"
+        related_normativo: "Resolução CMN nº 4.968/2021"
+        effective_date: "2022-01-01"

@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bacen-helper-agent"
+version = "0.1.0"
+description = "Pure-advisory Google ADK multi-agent system mapping BACEN/CMN/ANPD resolutions to Google Cloud security controls."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "google-adk>=1.0.0",
+    "google-cloud-modelarmor>=0.1.0",
+    "google-genai>=1.10.0",
+    "httpx>=0.28.0,<1.0.0",
+    "opentelemetry-api>=1.29.0,<2.0.0",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.29.0,<2.0.0",
+    "opentelemetry-sdk>=1.29.0,<2.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "google-cloud-bigquery>=3.27.0",
+    "google-cloud-discoveryengine>=0.13.0",
+    "google-cloud-firestore>=2.19.0",
+    "google-cloud-logging>=3.11.0",
+    "google-cloud-storage>=2.18.0",
+]
+dev = [
+    "bandit>=1.8.0",
+    "hypothesis>=6.120.0",
+    "mypy>=1.14.0",
+    "pip-audit>=2.7.3",
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.6",
+    "types-PyYAML>=6.0.12.20241230",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bacen_helper_agent"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "evals", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "N", "SIM", "RUF"]
+ignore = [
+    "S101",  # assert allowed in tests and type narrowing
+    "E501",  # long regulatory strings in prompts/datasets
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108"]
+"evals/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q --strict-markers"
+markers = [
+    "unit: Deterministic offline unit tests",
+    "security: Security invariant, SSRF, ACL, and PII redaction tests",
+    "eval: Deterministic offline agent evaluation tests",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "evals"]
+skips = ["B101"]

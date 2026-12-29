@@ -1,0 +1,313 @@
+name: CI Security & Quality Gates
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CONFTEST_VERSION: "0.58.0"
+
+jobs:
+  secret-and-hygiene-gate:
+    name: "Gate 1: Secret, PII & Workflow Hygiene"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run Gitleaks secret & PII scan
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+
+      - name: Audit GitHub Actions workflows with zizmor
+        run: uvx zizmor .github/workflows/
+
+      - name: Enforce SHA pinning, permissions, and forbidden-file hygiene
+        run: uv run --with pyyaml python scripts/ci/check_workflow_hygiene.py
+
+  app-sec-and-quality:
+    name: "Gate 2: Application Security & Quality"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync development dependencies
+        run: uv sync --extra dev
+
+      - name: Lint and check formatting with ruff
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Static type checking with mypy --strict
+        run: uv run mypy --strict src/bacen_helper_agent/
+
+      - name: Run unit and security tests with coverage gate
+        env:
+          AGENT_TEST_MODE: deterministic_mock
+          EGRESS_LIVE_BCB_ENABLED: "false"
+        run: uv run pytest tests/unit/ --cov=src/bacen_helper_agent --cov-fail-under=85
+
+      - name: Static security analysis with bandit
+        run: uv run bandit -r src/bacen_helper_agent/ -ll -ii
+
+      - name: Dependency CVE audit with pip-audit
+        run: |
+          uv export --no-emit-project --no-dev --format requirements-txt --output-file /tmp/requirements-lock.txt
+          uv run pip-audit --strict --require-hashes -r /tmp/requirements-lock.txt
+
+  codeql-sast:
+    name: "Gate 2b: CodeQL SAST (Python & Actions)"
+    if: github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language:
+          - python
+          - actions
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@85fbd84f16fa50e45d9220231f4d97196476e3bf # codeql-bundle-v2.27.7
+        with:
+          languages: ${{ matrix.language }}
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@85fbd84f16fa50e45d9220231f4d97196476e3bf # codeql-bundle-v2.27.7
+        with:
+          category: "/language:${{ matrix.language }}"
+
+  iac-security-stack-gate:
+    name: "Gate 3: Security Stack IaC Validation Matrix"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Set up TFLint
+        uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
+        with:
+          tflint_version: "v0.55.1"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+
+      - name: Verify Terraform canonical formatting
+        run: terraform fmt -check -recursive infra/terraform
+
+      - name: Validate every Terraform module and environment root
+        run: |
+          set -euo pipefail
+          for dir in \
+            infra/terraform/bootstrap \
+            infra/terraform/modules/kms_cmek \
+            infra/terraform/modules/iam_wif \
+            infra/terraform/modules/network_perimeter \
+            infra/terraform/modules/data_knowledge \
+            infra/terraform/modules/cloud_run_agent \
+            infra/terraform/modules/agent_runtime \
+            infra/terraform/modules/observability \
+            infra/terraform/environments/staging \
+            infra/terraform/environments/prod; do
+            echo "==> Validating ${dir}"
+            terraform -chdir="${dir}" init -backend=false -input=false
+            terraform -chdir="${dir}" validate
+          done
+
+      - name: Run TFLint with Google provider ruleset
+        run: |
+          tflint --init --config="${GITHUB_WORKSPACE}/infra/terraform/.tflint.hcl"
+          tflint --recursive --config="${GITHUB_WORKSPACE}/infra/terraform/.tflint.hcl" --chdir=infra/terraform
+
+      - name: Audit Checkov suppression waivers
+        run: uv run --with pyyaml python scripts/ci/audit_checkov_waivers.py
+
+      - name: Run Checkov Terraform security checks
+        run: |
+          uvx checkov -d infra/terraform \
+            --framework terraform \
+            --compact \
+            --output cli \
+            --output sarif \
+            --output-file-path .
+
+      - name: Run Trivy Config IaC misconfiguration scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: "config"
+          scan-ref: "infra/terraform"
+          severity: "HIGH,CRITICAL"
+          exit-code: "1"
+
+      - name: Install Conftest v${{ env.CONFTEST_VERSION }} with checksum verification
+        run: |
+          set -euo pipefail
+          TARBALL="conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz"
+          BASE_URL="https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}"
+          curl -sSLf -o "/tmp/${TARBALL}" "${BASE_URL}/${TARBALL}"
+          curl -sSLf -o /tmp/checksums.txt "${BASE_URL}/checksums.txt"
+          (cd /tmp && grep " ${TARBALL}$" checksums.txt | sha256sum -c -)
+          tar -xzf "/tmp/${TARBALL}" -C /usr/local/bin conftest
+          conftest --version
+
+      - name: Verify OPA Rego v1 unit tests and evaluate HCL security stack policies
+        run: |
+          set -euo pipefail
+          conftest verify --policy infra/policies
+          conftest test infra/terraform \
+            --parser hcl2 \
+            --policy infra/policies/terraform_hcl \
+            --all-namespaces
+
+  container-supply-chain:
+    name: "Gate 4: Container Supply Chain Gate"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Install Conftest v${{ env.CONFTEST_VERSION }} with checksum verification
+        run: |
+          set -euo pipefail
+          TARBALL="conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz"
+          BASE_URL="https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}"
+          curl -sSLf -o "/tmp/${TARBALL}" "${BASE_URL}/${TARBALL}"
+          curl -sSLf -o /tmp/checksums.txt "${BASE_URL}/checksums.txt"
+          (cd /tmp && grep " ${TARBALL}$" checksums.txt | sha256sum -c -)
+          tar -xzf "/tmp/${TARBALL}" -C /usr/local/bin conftest
+
+      - name: Evaluate Dockerfile against OPA container hardening policy
+        run: conftest test Dockerfile --parser dockerfile --policy infra/policies/docker
+
+      - name: Build local container image (no push)
+        run: docker build --no-cache -t bacen-helper-agent:ci-local .
+
+      - name: Scan container image with Trivy (fail on fixable HIGH/CRITICAL CVEs)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: "image"
+          image-ref: "bacen-helper-agent:ci-local"
+          severity: "HIGH,CRITICAL"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Generate CycloneDX SBOM artifact
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: "image"
+          image-ref: "bacen-helper-agent:ci-local"
+          format: "cyclonedx"
+          output: "sbom.cdx.json"
+
+      - name: Upload CycloneDX SBOM build artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: container-sbom-cyclonedx
+          path: sbom.cdx.json
+          retention-days: 14
+
+  agent-deterministic-eval:
+    name: "Gate 5: Deterministic Agent Eval Gate"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync dependencies
+        run: uv sync --extra dev
+
+      - name: Run deterministic offline agent eval suite (zero cloud creds, zero egress)
+        env:
+          AGENT_TEST_MODE: deterministic_mock
+          EGRESS_LIVE_BCB_ENABLED: "false"
+        run: |
+          set -euo pipefail
+          uv run python -m evals.runner --mode ci --output-json eval-report.json
+          uv run pytest -m eval tests/
+          if command -v agents-cli >/dev/null 2>&1; then
+            agents-cli eval run \
+              --dataset evals/datasets/vigencia_and_hallucination_traps.json \
+              --config evals/ci_eval_config.yaml
+            agents-cli eval run \
+              --dataset evals/datasets/adversarial_security_and_scope.json \
+              --config evals/ci_eval_config.yaml
+          fi
+
+      - name: Upload deterministic eval report artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deterministic-eval-report
+          path: eval-report.json
+          retention-days: 14
+          if-no-files-found: warn
