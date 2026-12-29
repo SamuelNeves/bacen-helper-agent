@@ -8,12 +8,16 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
+from fastapi.testclient import TestClient
 from opentelemetry.sdk.trace.export import SpanExportResult
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.sdk.trace.sampling import Decision
 
 from bacen_helper_agent.agents.gcp_mapper import gcp_mapper_after_model_callback
-from bacen_helper_agent.agents.intake_router import classify_intent_deterministic
+from bacen_helper_agent.agents.intake_router import (
+    classify_intent_deterministic,
+    detect_entity_category,
+)
 from bacen_helper_agent.agents.root_agent import run_advisory_turn_offline
 from bacen_helper_agent.agents.verifier_loop import (
     DEGRADED_BANNER_EN_US,
@@ -72,6 +76,7 @@ from bacen_helper_agent.schemas import (
     VerifierVerdict,
     VigenciaStatus,
 )
+from bacen_helper_agent.server import create_app
 from bacen_helper_agent.telemetry.bq_analytics import get_bq_analytics_plugin, sanitize_bq_row
 from bacen_helper_agent.telemetry.logging_config import (
     CloudLoggingJsonFormatter,
@@ -79,7 +84,10 @@ from bacen_helper_agent.telemetry.logging_config import (
 )
 from bacen_helper_agent.telemetry.metrics import BacenMetricsRegistry, validate_metric_labels
 from bacen_helper_agent.telemetry.otel_setup import FailOpenSpanExporter, setup_telemetry
-from bacen_helper_agent.telemetry.redaction_processor import redact_text
+from bacen_helper_agent.telemetry.redaction_processor import (
+    BacenRedactionLogFilter,
+    redact_text,
+)
 from bacen_helper_agent.telemetry.sampling import (
     BacenPrioritySampler,
     get_sampler_for_target,
@@ -658,15 +666,32 @@ def test_telemetry_metrics_sampling_logging_otel_and_bq() -> None:
 
     # BQ analytics row sanitization & plugin factory
     row = sanitize_bq_row(
-        {"prompt_content": "texto sensivel", "response_content": "resposta", "intent": "QA"},
+        {"prompt": "texto sensivel", "response": "resposta", "intent": "QA"},
         log_prompt_content=False,
         salt="salt",
     )
-    assert "prompt_content" not in row and "prompt_sha256" in row
+    assert "prompt" not in row and "prompt_sha256" in row
+    assert "response" not in row and "response_sha256" in row
     assert get_bq_analytics_plugin(dev_settings) is None
 
-    redacted, counts = redact_text("Telefone +55 (11) 98765-4321 e Bearer eyJaaa.bbb.ccc")
+    log_filter = BacenRedactionLogFilter()
+    assert log_filter.filter(record) is True
+    assert "[REDACTED_EMAIL]" in str(record.msg)
+
+    dashes = "-" * 5
+    secret_sample = (
+        "Telefone +55 (11) 98765-4321, CNPJ 11.222.333/0001-81, "
+        + "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.sig1234567890, "
+        + "AIza"
+        + "SyFakeUnitTestKeyValue0123456789abcde, "
+        + f"{dashes}BEGIN "
+        + f"PRIVATE KEY{dashes}\nABC\n{dashes}END "
+        + f"PRIVATE KEY{dashes}"
+    )
+    redacted, counts = redact_text(secret_sample)
     assert "[REDACTED_PHONE]" in redacted and counts["phone"] >= 1
+    assert "[REDACTED_CNPJ]" in redacted and counts["cnpj"] >= 1
+    assert counts["secret"] >= 1 and counts["bearer"] >= 1
 
 
 # ---------------------------------------------------------------------------
@@ -825,3 +850,85 @@ async def test_additional_offline_intents_and_bilingual_matrix_paths() -> None:
         "What Open Finance Res. Conjunta 1/2020 mTLS controls apply on Apigee in Google Cloud?"
     )
     assert c_en.detected_language == "en-US"
+
+
+@pytest.mark.unit
+def test_server_session_profile_a2a_and_entity_detection_edges() -> None:
+    app = create_app(
+        settings=Settings(
+            deployment_env="dev",
+            session_backend="firestore",
+            agent_test_mode="deterministic_mock",
+            egress_live_bcb_enabled=False,
+        )
+    )
+    client = TestClient(app)
+    headers = {"X-Test-User-Sub": "edge-user-01", "X-Test-Tenant-Id": "tenant-edge"}
+
+    # Session CRUD + 404 on unknown session
+    created = client.post("/v1/sessions", headers=headers, json={"language": "pt-BR"})
+    assert created.status_code == 201
+    sid = created.json()["session_id"]
+    assert client.get(f"/v1/sessions/{sid}", headers=headers).status_code == 200
+    assert client.get("/v1/sessions/nonexistent_sess_99", headers=headers).status_code == 404
+    assert client.delete(f"/v1/sessions/{sid}", headers=headers).status_code == 204
+
+    # Profile PATCH before consent -> 403; after consent -> 200; stale version -> 409
+    no_consent = client.patch(
+        "/v1/users/me/profile",
+        headers=headers,
+        json={"institution_category": "IP"},
+    )
+    assert no_consent.status_code == 403
+
+    consent_on = client.put(
+        "/v1/users/me/memory/consent",
+        headers=headers,
+        json={"granted": True, "consent_version": "1.0.0"},
+    )
+    assert consent_on.status_code == 200
+
+    first_patch = client.patch(
+        "/v1/users/me/profile",
+        headers=headers,
+        json={"institution_category": "IP", "expected_profile_version": 0},
+    )
+    assert first_patch.status_code == 200
+
+    stale_patch = client.patch(
+        "/v1/users/me/profile",
+        headers=headers,
+        json={"institution_category": "IF_BANCO", "expected_profile_version": 0},
+    )
+    assert stale_patch.status_code == 409
+
+    # Memory list + consent revocation with erase_existing
+    assert client.get("/v1/users/me/memory", headers=headers).status_code == 200
+    revoke = client.put(
+        "/v1/users/me/memory/consent",
+        headers=headers,
+        json={"granted": False, "erase_existing": True},
+    )
+    assert revoke.status_code == 200
+
+    # A2A JSON-RPC error envelopes (invalid version & unknown method)
+    bad_ver = client.post(
+        "/a2a/v1",
+        headers=headers,
+        json={"jsonrpc": "1.0", "id": "1", "method": "message/send", "params": {}},
+    )
+    assert "error" in bad_ver.json()
+    bad_method = client.post(
+        "/a2a/v1",
+        headers=headers,
+        json={"jsonrpc": "2.0", "id": "2", "method": "unknown/method", "params": {}},
+    )
+    assert "error" in bad_method.json()
+
+    # Entity category detection across Brazilian financial sector categories
+    assert detect_entity_category("Cooperativa de credito") == InstitutionCategory.IF_COOPERATIVA
+    assert detect_entity_category("Operamos como CTVM") == InstitutionCategory.CTVM_DTVM_CC
+    assert detect_entity_category("Nossa SPSAV de ativos virtuais") == InstitutionCategory.SPSAV
+    assert detect_entity_category("Somos um PSTI conectado a RSFN") == InstitutionCategory.PSTI
+    assert detect_entity_category("Fintech BaaS parceira") == InstitutionCategory.FINTECH_BAAS
+    assert detect_entity_category("Banco comercial S1") == InstitutionCategory.IF_BANCO
