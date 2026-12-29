@@ -13,6 +13,8 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 from opentelemetry.sdk.trace.sampling import Decision
 
 from bacen_helper_agent.agents.gcp_mapper import gcp_mapper_after_model_callback
+from bacen_helper_agent.agents.intake_router import classify_intent_deterministic
+from bacen_helper_agent.agents.root_agent import run_advisory_turn_offline
 from bacen_helper_agent.agents.verifier_loop import (
     DEGRADED_BANNER_EN_US,
     DEGRADED_BANNER_PT_BR,
@@ -292,10 +294,7 @@ async def test_firestore_profile_session_and_vector_memory_adapters() -> None:
         validate_session_id("../bad")
     with pytest.raises(StateSizeLimitExceededError):
         enforce_persisted_state_cap({"huge": "x" * 70_000}, max_bytes=64_000)
-    old_session = created.model_copy(
-        update={"last_update_time": (datetime.now(UTC) - timedelta(hours=30)).timestamp()}
-    )
-    assert is_session_idle_expired(old_session) is True
+    assert is_session_idle_expired(created, now=datetime.now(UTC) + timedelta(hours=30)) is True
 
     # FirestoreVectorMemoryService non-in-memory path
     mem_svc = FirestoreVectorMemoryService(
@@ -423,19 +422,32 @@ async def test_guardrail_plugin_model_armor_and_egress_scrubbing() -> None:
     )
     assert await plugin.before_agent_callback(callback_context=ctx) is None
 
-    # before_model_callback compaction and 11-call cap
-    long_req = _MockLlmRequest(
+    # before_model_callback compaction (drops middle turns), oversized refusal, and 11-call cap
+    compactable_req = _MockLlmRequest(
         contents=[
-            FallbackContent(role="user", parts=[FallbackPart(text="A" * 180_000)]),
-            FallbackContent(role="model", parts=[FallbackPart(text="B" * 180_000)]),
+            FallbackContent(role="user", parts=[FallbackPart(text="Anchor")]),
+            FallbackContent(role="model", parts=[FallbackPart(text="A" * 160_000)]),
+            FallbackContent(role="user", parts=[FallbackPart(text="B" * 160_000)]),
+            FallbackContent(role="model", parts=[FallbackPart(text="Recent reply")]),
             FallbackContent(role="user", parts=[FallbackPart(text="Pergunta atual")]),
         ]
     )
-    assert await plugin.before_model_callback(callback_context=ctx, llm_request=long_req) is None
+    assert (
+        await plugin.before_model_callback(callback_context=ctx, llm_request=compactable_req)
+        is None
+    )
     assert ctx.state.get("temp:_orch_compacted_in_turn") is True
 
+    oversized_req = _MockLlmRequest(
+        contents=[FallbackContent(role="user", parts=[FallbackPart(text="X" * 300_000)])]
+    )
+    assert (
+        await plugin.before_model_callback(callback_context=ctx, llm_request=oversized_req)
+        is not None
+    )
+
     ctx.state["temp:_orch_llm_calls"] = 11
-    cap_resp = await plugin.before_model_callback(callback_context=ctx, llm_request=long_req)
+    cap_resp = await plugin.before_model_callback(callback_context=ctx, llm_request=compactable_req)
     assert cap_resp is not None
 
     # after_tool_callback evidence sanitization and verifier pass tracking
@@ -586,7 +598,8 @@ def test_telemetry_metrics_sampling_logging_otel_and_bq() -> None:
     assert "BacenPrioritySampler" in sampler.get_description()
     forced = sampler.should_sample(None, 12345, "turn", attributes={"bacen.degraded_mode": True})
     assert forced.decision == Decision.RECORD_AND_SAMPLE
-    assert should_force_sample_turn({"bacen.verifier_passed": False}) is True
+    force_flag, force_reason = should_force_sample_turn({"bacen.verifier_passed": False})
+    assert force_flag is True and force_reason == "verifier_failed"
     assert get_sampler_for_target("cloud_run", "prod") is not None
     assert get_sampler_for_target("agent_runtime", "staging") is not None
 
@@ -763,3 +776,42 @@ async def test_bcb_client_live_http_success_cache_404_retry_and_ssrf() -> None:
             normativo_number="4893",
             year=2021,
         )
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_additional_offline_intents_and_bilingual_matrix_paths() -> None:
+    cfg = Settings(agent_test_mode="deterministic_mock", egress_live_bcb_enabled=False)
+
+    # English compliance matrix generation across multiple domains
+    matrix_res = await run_advisory_turn_offline(
+        "Generate a compliance matrix mapping CMN 4.893/2021, Pix BCB 1/2020, and LGPD to GCP.",
+        settings=cfg,
+    )
+    assert matrix_res.active_language == "en-US"
+    assert matrix_res.verifier_verdict == "PASS"
+    assert "Cloud KMS" in matrix_res.response_text or "GCP" in matrix_res.response_text
+
+    # Regulatory update check for 2025/2026 amendments
+    upd_res = await run_advisory_turn_offline(
+        "Quais foram as atualizacoes recentes da CMN 5.274/2025 e BCB 538/2025?",
+        settings=cfg,
+    )
+    assert upd_res.active_language == "pt-BR"
+    assert upd_res.verifier_verdict == "PASS"
+
+    # Profile management fast-path (zero specialist invocations)
+    prof_res = await run_advisory_turn_offline(
+        "Atualize meu perfil: somos uma IP Tipo 3 operando Pix em southamerica-east1.",
+        settings=cfg,
+    )
+    assert prof_res.fast_path is True
+    assert prof_res.specialists_invoked == []
+
+    # Direct intent classifier edge cases
+    c_clar = classify_intent_deterministic("Ajuda com nuvem")
+    assert c_clar.detected_language == "pt-BR"
+    c_en = classify_intent_deterministic(
+        "What Open Finance Res. Conjunta 1/2020 mTLS controls apply on Apigee in Google Cloud?"
+    )
+    assert c_en.detected_language == "en-US"

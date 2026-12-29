@@ -24,7 +24,7 @@ _PEM_END = _PEM_DASHES + "END"
 _PEM_PRIV_KEY_BLOCK_RE = re.compile(
     rf"{_PEM_BEGIN}\s+(?:[A-Z0-9 ]+\s+)?PRIVATE\s+KEY{_PEM_DASHES}"
     rf"[\s\S]*?"
-    rf"(?:{_PEM_END}\s+(?:[A-Z0-9 ]+\s+)?PRIVATE\s+KEY{_PEM_DASHES}|$)",
+    rf"(?:{_PEM_END}\s+(?:[A-Z0-9 ]+\s+)?PRIVATE\s+KEY{_PEM_DASHES}|\Z)",
     re.MULTILINE,
 )
 
