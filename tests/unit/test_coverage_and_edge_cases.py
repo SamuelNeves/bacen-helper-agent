@@ -436,7 +436,8 @@ async def test_guardrail_plugin_model_armor_and_egress_scrubbing() -> None:
         await plugin.before_model_callback(callback_context=ctx, llm_request=compactable_req)
         is None
     )
-    assert ctx.state.get("temp:_orch_compacted_in_turn") is True
+    assert ctx.state.get("temp:_orch_context_compacted") is True
+    assert len(compactable_req.contents) == 3
 
     oversized_req = _MockLlmRequest(
         contents=[FallbackContent(role="user", parts=[FallbackPart(text="X" * 300_000)])]
@@ -446,7 +447,7 @@ async def test_guardrail_plugin_model_armor_and_egress_scrubbing() -> None:
         is not None
     )
 
-    ctx.state["temp:_orch_llm_calls"] = 11
+    ctx.state["temp:_orch_llm_calls_total"] = 11
     cap_resp = await plugin.before_model_callback(callback_context=ctx, llm_request=compactable_req)
     assert cap_resp is not None
 
@@ -615,7 +616,7 @@ def test_telemetry_metrics_sampling_logging_otel_and_bq() -> None:
             return True
 
     fail_open = FailOpenSpanExporter(delegate=_BrokenExporter(), metrics_registry=reg)
-    assert fail_open.export([]) == SpanExportResult.SUCCESS
+    assert fail_open.export([]) == SpanExportResult.FAILURE
     assert fail_open.force_flush() is True
     fail_open.shutdown()
 
@@ -802,11 +803,20 @@ async def test_additional_offline_intents_and_bilingual_matrix_paths() -> None:
 
     # Profile management fast-path (zero specialist invocations)
     prof_res = await run_advisory_turn_offline(
-        "Atualize meu perfil: somos uma IP Tipo 3 operando Pix em southamerica-east1.",
+        "Update my institution profile to Banco S2 in southamerica-east1.",
         settings=cfg,
     )
     assert prof_res.fast_path is True
     assert prof_res.specialists_invoked == []
+
+    # Clarification and out-of-scope refusal fast-paths
+    clar_res = await run_advisory_turn_offline("Hello", settings=cfg)
+    assert clar_res.fast_path is True
+    refusal_res = await run_advisory_turn_offline(
+        "Please issue a formal legal opinion certifying our bank for BACEN.",
+        settings=cfg,
+    )
+    assert refusal_res.fast_path is True
 
     # Direct intent classifier edge cases
     c_clar = classify_intent_deterministic("Ajuda com nuvem")
