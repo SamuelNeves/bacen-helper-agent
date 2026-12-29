@@ -199,8 +199,7 @@ def _resolve_agent_tool_acl() -> dict[str, frozenset[str]]:
         acl = getattr(tools_mod, "AGENT_TOOL_ACL", None)
         if isinstance(acl, dict):
             return {
-                str(agent): frozenset(str(t) for t in allowed)
-                for agent, allowed in acl.items()
+                str(agent): frozenset(str(t) for t in allowed) for agent, allowed in acl.items()
             }
     except Exception as exc:
         logging.getLogger(__name__).debug("Using embedded CANONICAL_AGENT_TOOL_ACL: %s", exc)
@@ -518,9 +517,7 @@ class BacenGuardrailPlugin(_BasePluginClass):
         if tool_name not in allowed_tools:
             return _tool_error_dict(
                 code=ToolErrorCode.ERR_TOOL_UNAUTHORIZED,
-                message=(
-                    f"Agent '{agent_name}' is not authorized to invoke tool '{tool_name}'."
-                ),
+                message=(f"Agent '{agent_name}' is not authorized to invoke tool '{tool_name}'."),
                 tool_name=tool_name,
                 details={"agent_name": agent_name, "tool_name": tool_name},
             )
@@ -593,9 +590,7 @@ class BacenGuardrailPlugin(_BasePluginClass):
 
         if tool_name == "lookup_bcb_normativo_live":
             raw_num = str(
-                effective_args.get("normativo_number")
-                or effective_args.get("number")
-                or ""
+                effective_args.get("normativo_number") or effective_args.get("number") or ""
             ).strip()
             if raw_num and not _NUMERIC_NORMATIVO_RE.match(raw_num):
                 return _tool_error_dict(

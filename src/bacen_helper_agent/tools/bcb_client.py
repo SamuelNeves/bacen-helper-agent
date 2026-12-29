@@ -298,9 +298,7 @@ class BcbNormativosClient:
                 if not isinstance(item, dict):
                     continue
                 rel = str(item.get("TipoVinculo") or item.get("relation_type") or "vinculo").lower()
-                target = str(
-                    item.get("Normativo") or item.get("related_normativo") or ""
-                ).strip()
+                target = str(item.get("Normativo") or item.get("related_normativo") or "").strip()
                 eff = _parse_iso_date(item.get("Data") or item.get("effective_date"))
                 if not target:
                     continue
@@ -328,7 +326,9 @@ class BcbNormativosClient:
             vigencia = VigenciaStatus.VIGENTE
 
         year_suffix = f"/{parsed_year}" if parsed_year else ""
-        citation_key = f"{normativo_type.value} nº {_format_pt_number(normativo_number)}{year_suffix}"
+        citation_key = (
+            f"{normativo_type.value} nº {_format_pt_number(normativo_number)}{year_suffix}"
+        )
         slug = _short_type_slug(normativo_type)
         norm_id = f"RES-{slug.upper()}-{normativo_number}-{parsed_year or '0000'}"
         manifest_match = self.get_manifest_entry(normativo_type, normativo_number, year)
@@ -400,7 +400,8 @@ class BcbNormativosClient:
             record=record,
             error_code=error_code,
             error_message=warning,
-            retryable=error_code in {ToolErrorCode.ERR_TIMEOUT, ToolErrorCode.ERR_UPSTREAM_UNAVAILABLE},
+            retryable=error_code
+            in {ToolErrorCode.ERR_TIMEOUT, ToolErrorCode.ERR_UPSTREAM_UNAVAILABLE},
         )
 
     async def lookup(

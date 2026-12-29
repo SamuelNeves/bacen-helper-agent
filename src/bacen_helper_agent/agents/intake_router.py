@@ -374,28 +374,82 @@ _ENTITY_MENTION_PATTERNS: tuple[tuple[InstitutionCategory, re.Pattern[str]], ...
 )
 
 _NORM_MENTION_SPECS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("Resolução CMN nº 4.893/2021", re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?4\.?893(?:/2021)?\b")),
-    ("Resolução CMN nº 4.658/2018", re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?4\.?658(?:/2018)?\b")),
-    ("Resolução CMN nº 5.274/2025", re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?5\.?274(?:/2025)?\b")),
-    ("Resolução BCB nº 85/2021", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?85(?:/2021)?\b|\b85/2021\b")),
-    ("Resolução BCB nº 368/2024", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?368(?:/2024)?\b|\b368/2024\b")),
-    ("Resolução BCB nº 538/2025", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?538(?:/2025)?\b|\b538/2025\b")),
-    ("Circular nº 3.909/2018", re.compile(r"(?i)\b(?:circular\s*(?:n[º°]?\s*)?)?3\.?909(?:/2018)?\b")),
+    (
+        "Resolução CMN nº 4.893/2021",
+        re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?4\.?893(?:/2021)?\b"),
+    ),
+    (
+        "Resolução CMN nº 4.658/2018",
+        re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?4\.?658(?:/2018)?\b"),
+    ),
+    (
+        "Resolução CMN nº 5.274/2025",
+        re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?5\.?274(?:/2025)?\b"),
+    ),
+    (
+        "Resolução BCB nº 85/2021",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?85(?:/2021)?\b|\b85/2021\b"),
+    ),
+    (
+        "Resolução BCB nº 368/2024",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?368(?:/2024)?\b|\b368/2024\b"),
+    ),
+    (
+        "Resolução BCB nº 538/2025",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?538(?:/2025)?\b|\b538/2025\b"),
+    ),
+    (
+        "Circular nº 3.909/2018",
+        re.compile(r"(?i)\b(?:circular\s*(?:n[º°]?\s*)?)?3\.?909(?:/2018)?\b"),
+    ),
     ("Resolução BCB nº 1/2020", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?1/2020\b")),
-    ("Resolução BCB nº 403/2024", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?403(?:/2024)?\b|\b403/2024\b")),
-    ("Resolução BCB nº 496/2025", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?496(?:/2025)?\b|\b496/2025\b")),
-    ("Resolução BCB nº 498/2025", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?498(?:/2025)?\b|\b498/2025\b")),
+    (
+        "Resolução BCB nº 403/2024",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?403(?:/2024)?\b|\b403/2024\b"),
+    ),
+    (
+        "Resolução BCB nº 496/2025",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?496(?:/2025)?\b|\b496/2025\b"),
+    ),
+    (
+        "Resolução BCB nº 498/2025",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?498(?:/2025)?\b|\b498/2025\b"),
+    ),
     ("Resolução Conjunta nº 1/2020", re.compile(r"(?i)\bconjunta\s*(?:n[º°]?\s*)?1/2020\b")),
-    ("Resolução Conjunta nº 21/2026", re.compile(r"(?i)\bconjunta\s*(?:n[º°]?\s*)?21(?:/2026)?\b|\b21/2026\b")),
+    (
+        "Resolução Conjunta nº 21/2026",
+        re.compile(r"(?i)\bconjunta\s*(?:n[º°]?\s*)?21(?:/2026)?\b|\b21/2026\b"),
+    ),
     ("Resolução BCB nº 32/2020", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?32/2020\b")),
-    ("Resolução CMN nº 4.557/2017", re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?4\.?557(?:/2017)?\b")),
-    ("Resolução CMN nº 4.968/2021", re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?4\.?968(?:/2021)?\b")),
-    ("Resolução CMN nº 2.554/1998", re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?2\.?554(?:/1998)?\b")),
-    ("Resolução BCB nº 198/2022", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?198(?:/2022)?\b|\b198/2022\b")),
-    ("Resolução BCB nº 265/2022", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?265(?:/2022)?\b|\b265/2022\b")),
-    ("Resolução BCB nº 356/2023", re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?356(?:/2023)?\b|\b356/2023\b")),
+    (
+        "Resolução CMN nº 4.557/2017",
+        re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?4\.?557(?:/2017)?\b"),
+    ),
+    (
+        "Resolução CMN nº 4.968/2021",
+        re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?4\.?968(?:/2021)?\b"),
+    ),
+    (
+        "Resolução CMN nº 2.554/1998",
+        re.compile(r"(?i)\b(?:cmn\s*(?:n[º°]?\s*)?)?2\.?554(?:/1998)?\b"),
+    ),
+    (
+        "Resolução BCB nº 198/2022",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?198(?:/2022)?\b|\b198/2022\b"),
+    ),
+    (
+        "Resolução BCB nº 265/2022",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?265(?:/2022)?\b|\b265/2022\b"),
+    ),
+    (
+        "Resolução BCB nº 356/2023",
+        re.compile(r"(?i)\bbcb\s*(?:n[º°]?\s*)?356(?:/2023)?\b|\b356/2023\b"),
+    ),
     ("Lei nº 13.709/2018 (LGPD)", re.compile(r"(?i)\b(?:lgpd|13\.?709(?:/2018)?)\b")),
-    ("Resolução CD/ANPD nº 15/2024", re.compile(r"(?i)\b(?:anpd\s*(?:n[º°]?\s*)?15(?:/2024)?|15/2024|rcis)\b")),
+    (
+        "Resolução CD/ANPD nº 15/2024",
+        re.compile(r"(?i)\b(?:anpd\s*(?:n[º°]?\s*)?15(?:/2024)?|15/2024|rcis)\b"),
+    ),
 )
 
 _REVOKED_NORM_RE = re.compile(
@@ -567,7 +621,9 @@ def classify_intent_deterministic(
         requires_gcp = True
     elif wants_update and not wants_arch:
         intent_type = IntentType.REGULATORY_UPDATE_CHECK
-        requires_gcp = bool(re.search(r"(?i)\b(?:gcp|google\s+cloud|nuvem|cloud|controles?)\b", user_text))
+        requires_gcp = bool(
+            re.search(r"(?i)\b(?:gcp|google\s+cloud|nuvem|cloud|controles?)\b", user_text)
+        )
     elif wants_arch:
         intent_type = IntentType.ARCHITECTURE_CONTROL_MAPPING
         requires_gcp = True
@@ -626,9 +682,7 @@ def intake_router_after_model_callback(
         else:
             parsed = IntentClassification(
                 intent_type=IntentType.CLARIFICATION_NEEDED,
-                detected_language=(
-                    "en-US" if state.get("active_language") == "en-US" else "pt-BR"
-                ),
+                detected_language=("en-US" if state.get("active_language") == "en-US" else "pt-BR"),
                 routed_domains=[],
                 needs_entity_clarification=True,
             )

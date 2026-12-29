@@ -64,9 +64,7 @@ _CREDENTIAL_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
     (
         "aws_secret_assignment",
-        re.compile(
-            r"(?i)aws_secret_access_key\s*[:=]\s*[\"']?[0-9A-Za-z/+=]{30,}[\"']?"
-        ),
+        re.compile(r"(?i)aws_secret_access_key\s*[:=]\s*[\"']?[0-9A-Za-z/+=]{30,}[\"']?"),
     ),
     (
         "bearer_jwt",
@@ -139,9 +137,7 @@ def scan_for_credentials(text: str) -> CredentialScanResult:
         redacted, count = pattern.subn(CREDENTIAL_MASK, redacted)
         if count > 0:
             normalized_cat = (
-                "gcp_service_account_json"
-                if category == "gcp_service_account_marker"
-                else category
+                "gcp_service_account_json" if category == "gcp_service_account_marker" else category
             )
             if normalized_cat not in categories:
                 categories.append(normalized_cat)

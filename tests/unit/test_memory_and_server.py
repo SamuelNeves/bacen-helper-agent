@@ -200,7 +200,9 @@ async def test_in_memory_profile_repository_consent_and_occ() -> None:
 
 
 @pytest.mark.unit
-def test_merge_rolling_summary_preserves_dropped_citations_revoked_caveats_and_constraints() -> None:
+def test_merge_rolling_summary_preserves_dropped_citations_revoked_caveats_and_constraints() -> (
+    None
+):
     revoked_ref = CitedNormativoRef(
         norm_id="RES-CMN-4658-2018",
         display_title="Resolução CMN nº 4.658/2018",
@@ -472,7 +474,9 @@ def test_healthz_readyz_and_a2a_v1_agent_card() -> None:
     assert ready.status_code == 200
     ready_json = ready.json()
     assert ready_json["status"] == "ready"
-    assert "lookup_bcb_normativo_live:corpus_snapshot_fallback" in ready_json["degraded_capabilities"]
+    assert (
+        "lookup_bcb_normativo_live:corpus_snapshot_fallback" in ready_json["degraded_capabilities"]
+    )
 
     # A2A v1.0 Agent Card validation
     card_resp = client.get("/.well-known/agent-card.json")
@@ -518,7 +522,10 @@ def test_unauthenticated_and_invalid_auth_rejected_with_401() -> None:
 
     # Reject alg:none JWT and expired JWT
     none_jwt = _make_test_jwt({"sub": "alice"}, header={"alg": "none"})
-    assert client.get("/v1/sessions", headers={"Authorization": f"Bearer {none_jwt}"}).status_code == 401
+    assert (
+        client.get("/v1/sessions", headers={"Authorization": f"Bearer {none_jwt}"}).status_code
+        == 401
+    )
 
     expired_jwt = _make_test_jwt({"sub": "alice", "exp": int(time.time()) - 60})
     assert (
@@ -537,7 +544,9 @@ def test_unauthenticated_and_invalid_auth_rejected_with_401() -> None:
         profile_repository=InMemoryProfileRepository(),
     )
     prod_client = TestClient(prod_app)
-    assert prod_client.get("/v1/sessions", headers={"X-Test-User-Sub": "attacker"}).status_code == 401
+    assert (
+        prod_client.get("/v1/sessions", headers={"X-Test-User-Sub": "attacker"}).status_code == 401
+    )
 
 
 @pytest.mark.unit
@@ -741,7 +750,9 @@ def test_chat_json_sse_post_verification_gating_and_a2a_rpc() -> None:
     assert a2a_resp.status_code == 200
     a2a_json = a2a_resp.json()
     assert a2a_json["result"]["status"]["state"] == "completed"
-    assert "Verified advisory guidance" in a2a_json["result"]["status"]["message"]["parts"][0]["text"]
+    assert (
+        "Verified advisory guidance" in a2a_json["result"]["status"]["message"]["parts"][0]["text"]
+    )
 
     # Post-verification SSE gating: FAIL verdict must emit ZERO delta chunks!
     def fail_handler(

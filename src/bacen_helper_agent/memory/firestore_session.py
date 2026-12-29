@@ -414,13 +414,17 @@ class FirestoreSessionService:
 
         doc_ref = self._session_doc_ref(session.user_id, safe_session_id)
         event_id = str(serialized_event["id"])
-        await doc_ref.collection("events").document(event_id).set(
-            {
-                **serialized_event,
-                "tenant_id": tenant_id,
-                "subject_hash": subject_hash,
-                "expire_at": session.expire_at,
-            }
+        await (
+            doc_ref.collection("events")
+            .document(event_id)
+            .set(
+                {
+                    **serialized_event,
+                    "tenant_id": tenant_id,
+                    "subject_hash": subject_hash,
+                    "expire_at": session.expire_at,
+                }
+            )
         )
         doc_payload = session.model_dump(mode="python")
         doc_payload["tenant_id"] = tenant_id

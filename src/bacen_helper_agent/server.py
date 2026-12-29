@@ -242,7 +242,9 @@ def _normalize_language(
     if message:
         if PT_BR_HINT_PATTERN.search(message):
             return "pt-BR"
-        if re.search(r"\b(?:what|how|which|google cloud|requirements|compliance)\b", message, re.IGNORECASE):
+        if re.search(
+            r"\b(?:what|how|which|google cloud|requirements|compliance)\b", message, re.IGNORECASE
+        ):
             return "en-US"
     return fallback
 
@@ -458,7 +460,9 @@ def _normalize_advisory_output(
         or ""
     ).strip()
     if not answer_text:
-        answer_text = QUARANTINE_MESSAGE_PT_BR if language_val == "pt-BR" else QUARANTINE_MESSAGE_EN_US
+        answer_text = (
+            QUARANTINE_MESSAGE_PT_BR if language_val == "pt-BR" else QUARANTINE_MESSAGE_EN_US
+        )
 
     raw_verdict = data.get("verdict") or data.get("verifier_verdict") or "PASS"
     if isinstance(raw_verdict, dict):
@@ -697,10 +701,14 @@ async def _invoke_advisory_turn(
             p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
         )
         for param_name, param in sig.parameters.items():
-            if param.kind in (
-                inspect.Parameter.POSITIONAL_OR_KEYWORD,
-                inspect.Parameter.KEYWORD_ONLY,
-            ) and param_name in candidate_kwargs:
+            if (
+                param.kind
+                in (
+                    inspect.Parameter.POSITIONAL_OR_KEYWORD,
+                    inspect.Parameter.KEYWORD_ONLY,
+                )
+                and param_name in candidate_kwargs
+            ):
                 bound_kwargs[param_name] = candidate_kwargs[param_name]
         if not bound_kwargs and accepts_var_kw:
             bound_kwargs["user_text"] = message
@@ -1061,9 +1069,7 @@ def create_app(
         else build_profile_repository(resolved_settings)
     )
     resolved_session_svc = (
-        session_service
-        if session_service is not None
-        else build_session_service(resolved_settings)
+        session_service if session_service is not None else build_session_service(resolved_settings)
     )
     resolved_memory_svc = (
         memory_service
@@ -1779,9 +1785,7 @@ def create_app(
                 for e in list(entries or [])
             ]
 
-        user_artifacts = list(
-            runtime.artifact_store.get(principal.composite_user_id, {}).keys()
-        )
+        user_artifacts = list(runtime.artifact_store.get(principal.composite_user_id, {}).keys())
         return {
             "exported_at_utc": datetime.now(UTC).isoformat(),
             "composite_user_id": principal.composite_user_id,

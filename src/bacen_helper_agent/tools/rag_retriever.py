@@ -213,8 +213,7 @@ class LocalHybridRetriever:
         n_docs = max(len(self._chunks), 1)
         self._avgdl: float = sum(len(t) for t in self._doc_tokens) / n_docs
         self._idf: dict[str, float] = {
-            tok: math.log(1.0 + (n_docs - freq + 0.5) / (freq + 0.5))
-            for tok, freq in df.items()
+            tok: math.log(1.0 + (n_docs - freq + 0.5) / (freq + 0.5)) for tok, freq in df.items()
         }
 
     @property
@@ -317,7 +316,9 @@ class LocalHybridRetriever:
 
         for bm25, overlap, exact_bonus, idx in raw_bm25_values:
             norm_bm25 = bm25 / max_bm25
-            combined = min(1.0, (bm25_weight * norm_bm25) + (overlap_weight * overlap) + exact_bonus)
+            combined = min(
+                1.0, (bm25_weight * norm_bm25) + (overlap_weight * overlap) + exact_bonus
+            )
             if norm_num_filter is not None and combined == 0.0:
                 combined = 0.5
             scored.append((combined, idx))
@@ -370,7 +371,11 @@ class LocalHybridRetriever:
             )
 
         has_more = (capped_offset + capped_top_k) < total_candidates
-        next_offset = (capped_offset + capped_top_k) if has_more and (capped_offset + capped_top_k) <= 50 else None
+        next_offset = (
+            (capped_offset + capped_top_k)
+            if has_more and (capped_offset + capped_top_k) <= 50
+            else None
+        )
         return HybridSearchResult(
             corpus_version=self.corpus_version,
             corpus_snapshot_date=self.corpus_snapshot_date,

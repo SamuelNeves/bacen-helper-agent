@@ -26,9 +26,7 @@ MATRIX_INTENTS: frozenset[str] = frozenset(
     }
 )
 
-LIVE_API_ERROR_STATUSES: frozenset[str] = frozenset(
-    {"timeout", "http_error", "circuit_open"}
-)
+LIVE_API_ERROR_STATUSES: frozenset[str] = frozenset({"timeout", "http_error", "circuit_open"})
 
 DEFAULT_QA_LATENCY_THRESHOLD_MS = 8_000.0
 DEFAULT_MATRIX_LATENCY_THRESHOLD_MS = 22_000.0

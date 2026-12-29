@@ -55,11 +55,7 @@ async def _purge_sessions(session_service: Any, *, app_name: str, composite_user
     sessions_list = list(raw_sessions) if raw_sessions is not None else []
     deleted = 0
     for sess in sessions_list:
-        session_id = (
-            sess.get("id")
-            if isinstance(sess, dict)
-            else getattr(sess, "id", None)
-        )
+        session_id = sess.get("id") if isinstance(sess, dict) else getattr(sess, "id", None)
         if isinstance(session_id, str) and session_id:
             await _maybe_await(
                 delete_fn(

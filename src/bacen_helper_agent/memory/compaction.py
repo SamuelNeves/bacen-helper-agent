@@ -27,7 +27,10 @@ FORBIDDEN_STATIC_PREFIX_PATTERNS: Final[tuple[tuple[str, re.Pattern[str]], ...]]
     ("active_language_key", re.compile(rf"\b{SESSION_ACTIVE_LANGUAGE}\b", re.IGNORECASE)),
     ("current_topic_key", re.compile(rf"\b{SESSION_CURRENT_TOPIC}\b", re.IGNORECASE)),
     ("active_gcp_services_key", re.compile(rf"\b{SESSION_ACTIVE_GCP_SERVICES}\b", re.IGNORECASE)),
-    ("tenant_identifier", re.compile(r"\b(?:tenant_id|composite_user_id|subject_hash)\b", re.IGNORECASE)),
+    (
+        "tenant_identifier",
+        re.compile(r"\b(?:tenant_id|composite_user_id|subject_hash)\b", re.IGNORECASE),
+    ),
     ("untrusted_notes_delimiter", re.compile(r"<untrusted_institution_notes>", re.IGNORECASE)),
 )
 

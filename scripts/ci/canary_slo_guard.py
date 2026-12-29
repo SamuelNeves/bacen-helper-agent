@@ -267,8 +267,7 @@ def fetch_slo_snapshot(
         {
             **base_params,
             "filter": (
-                f'{rev_filter} '
-                'AND metric.type="logging.googleapis.com/user/model_armor_fail_open"'
+                f'{rev_filter} AND metric.type="logging.googleapis.com/user/model_armor_fail_open"'
             ),
             "aggregation.perSeriesAligner": "ALIGN_SUM",
         },
@@ -279,8 +278,7 @@ def fetch_slo_snapshot(
         {
             **base_params,
             "filter": (
-                f'{rev_filter} '
-                'AND metric.type="run.googleapis.com/container/startup_latencies"'
+                f'{rev_filter} AND metric.type="run.googleapis.com/container/startup_latencies"'
             ),
             "aggregation.perSeriesAligner": "ALIGN_COUNT",
         },

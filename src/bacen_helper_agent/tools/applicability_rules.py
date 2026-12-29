@@ -330,12 +330,8 @@ def evaluate_applicability(
 
         else:
             # UNSPECIFIED: dual-regime guidance per SPEC-04 ORCH-ROUTE-005.
-            actions_cmn = (
-                _cross_border_actions("CMN 4.893/2021") if uses_cross_border_dr else []
-            )
-            actions_bcb = (
-                _cross_border_actions("BCB 85/2021") if uses_cross_border_dr else []
-            )
+            actions_cmn = _cross_border_actions("CMN 4.893/2021") if uses_cross_border_dr else []
+            actions_bcb = _cross_border_actions("BCB 85/2021") if uses_cross_border_dr else []
             items.append(
                 NormativeApplicabilityItem(
                     norm_id="RES-CMN-4893-2021",
@@ -371,7 +367,9 @@ def evaluate_applicability(
     # 2. Pix & RSFN / PSTI
     # ------------------------------------------------------------------
     if RegulatoryDomain.PIX in target_domains:
-        pix_active = operates_pix or pix_role != "NONE" or institution_category == InstitutionCategory.PSTI
+        pix_active = (
+            operates_pix or pix_role != "NONE" or institution_category == InstitutionCategory.PSTI
+        )
         if pix_active:
             items.append(
                 NormativeApplicabilityItem(
@@ -408,10 +406,11 @@ def evaluate_applicability(
                     ],
                 )
             )
-            if (
-                pix_role in {"PSTI", "PARTICIPANTE_INDIRETO"}
-                or institution_category in {InstitutionCategory.PSTI, InstitutionCategory.IP, InstitutionCategory.FINTECH_BAAS}
-            ):
+            if pix_role in {"PSTI", "PARTICIPANTE_INDIRETO"} or institution_category in {
+                InstitutionCategory.PSTI,
+                InstitutionCategory.IP,
+                InstitutionCategory.FINTECH_BAAS,
+            }:
                 verdict_496 = (
                     ApplicabilityVerdict.APPLICABLE
                     if institution_category == InstitutionCategory.PSTI or pix_role == "PSTI"
@@ -428,15 +427,18 @@ def evaluate_applicability(
                             "Impõe teto de R$ 15.000 por transação Pix para IPs não autorizadas e "
                             "participantes conectados via PSTI até conclusão de auditoria independente."
                         ),
-                        key_triggers=[f"pix_role={pix_role}", f"institution_category={institution_category.value}"],
+                        key_triggers=[
+                            f"pix_role={pix_role}",
+                            f"institution_category={institution_category.value}",
+                        ],
                         required_actions_summary=[
                             "Aplicar limite de R$ 15.000/tx até autorização/credenciamento e auditoria independente"
                         ],
                     )
                 )
-            if (
-                institution_category == InstitutionCategory.PSTI or pix_role == "PSTI"
-            ) and not any(i.norm_id == "RES-BCB-498-2025" for i in items):
+            if (institution_category == InstitutionCategory.PSTI or pix_role == "PSTI") and not any(
+                i.norm_id == "RES-BCB-498-2025" for i in items
+            ):
                 items.append(
                     NormativeApplicabilityItem(
                         norm_id="RES-BCB-498-2025",

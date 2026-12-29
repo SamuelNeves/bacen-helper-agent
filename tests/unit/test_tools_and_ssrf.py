@@ -151,11 +151,7 @@ async def test_toolsets_expose_all_nine_canonical_tools_and_support_filtering() 
     prof = InstitutionProfileToolset()
     ver = VerificationControlToolset()
 
-    all_names = [
-        t.name
-        for ts in (reg, gcp, prof, ver)
-        for t in await ts.get_tools()
-    ]
+    all_names = [t.name for ts in (reg, gcp, prof, ver) for t in await ts.get_tools()]
     assert set(all_names) == {
         "search_bacen_regulations",
         "lookup_bcb_normativo_live",

@@ -134,7 +134,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "attribute.ref"              = "assertion.ref"
   }
 
-  attribute_condition = "assertion.repository_owner == '${var.github_repository_owner}' && assertion.repository == '${var.github_repository}' && assertion.environment == '${var.github_environment_name}'"
+  attribute_condition = "assertion.sub == 'repo:${var.github_repository_owner}/${var.github_repository_name}:environment:${var.github_environment_name}' && assertion.repository_owner == '${var.github_repository_owner}' && assertion.repository == '${var.github_repository}' && assertion.environment == '${var.github_environment_name}'"
 
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"

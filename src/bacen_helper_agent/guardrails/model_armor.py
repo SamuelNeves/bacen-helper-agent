@@ -147,10 +147,7 @@ class ModelArmorClient:
         """True when running in deterministic offline mode or without a configured template."""
         if self._live_client is not None:
             return False
-        return (
-            self.settings.agent_test_mode == "deterministic_mock"
-            or not self._template_name
-        )
+        return self.settings.agent_test_mode == "deterministic_mock" or not self._template_name
 
     def _get_live_client(self) -> Any:
         if self._live_client is not None:
@@ -263,7 +260,8 @@ class ModelArmorClient:
             )
 
         request_payload = {
-            "name": self._template_name or f"projects/local/locations/{self.location}/templates/default",
+            "name": self._template_name
+            or f"projects/local/locations/{self.location}/templates/default",
             "user_prompt_data": {"text": user_text},
         }
         try:
@@ -323,7 +321,8 @@ class ModelArmorClient:
             )
 
         request_payload = {
-            "name": self._template_name or f"projects/local/locations/{self.location}/templates/default",
+            "name": self._template_name
+            or f"projects/local/locations/{self.location}/templates/default",
             "model_response_data": {"text": response_text},
         }
         try:

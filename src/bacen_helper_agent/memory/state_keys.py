@@ -118,7 +118,9 @@ def is_temp_key(key: str) -> bool:
     return key.startswith(TEMP_PREFIX)
 
 
-def state_scope(key: str, *, allow_undeclared: bool = False) -> Literal["temp", "session", "user", "app"]:
+def state_scope(
+    key: str, *, allow_undeclared: bool = False
+) -> Literal["temp", "session", "user", "app"]:
     """Validate and classify the ADK persistence scope of a state key."""
     validate_state_key(key, allow_undeclared=allow_undeclared)
     if key.startswith(TEMP_PREFIX):

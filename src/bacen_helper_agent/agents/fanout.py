@@ -107,22 +107,24 @@ AGENT_NAME_TO_FINDING_KEY: dict[str, str] = {
 class ConditionalResearchFanoutAgent(_BaseAgentClass):
     """Deterministic conditional parallel dispatcher over the 3 regulatory specialists."""
 
-    domain_to_agent_name: dict[str, str] = Field(
-        default_factory=lambda: dict(DOMAIN_TO_AGENT_NAME)
-    )
+    domain_to_agent_name: dict[str, str] = Field(default_factory=lambda: dict(DOMAIN_TO_AGENT_NAME))
     per_specialist_timeout_s: float = 15.0
 
     async def _run_async_impl(self, ctx: Any) -> AsyncGenerator[Any, None]:
         state: dict[str, Any] = ctx.session.state
         routed_raw = state.get("temp:routed_domains", [])
-        routed: list[str] = [str(item) for item in routed_raw] if isinstance(routed_raw, list) else []
+        routed: list[str] = (
+            [str(item) for item in routed_raw] if isinstance(routed_raw, list) else []
+        )
 
         active_names = {
             self.domain_to_agent_name[domain]
             for domain in routed
             if domain in self.domain_to_agent_name
         }
-        selected = [agent for agent in self.sub_agents if getattr(agent, "name", "") in active_names]
+        selected = [
+            agent for agent in self.sub_agents if getattr(agent, "name", "") in active_names
+        ]
 
         if not selected:
             yield make_adk_event(
@@ -130,9 +132,7 @@ class ConditionalResearchFanoutAgent(_BaseAgentClass):
                 state_delta={
                     "temp:specialist_findings": {
                         "domains": {},
-                        "partial_failures": [
-                            {"specialist": "none", "error": "NO_DOMAIN_ROUTED"}
-                        ],
+                        "partial_failures": [{"specialist": "none", "error": "NO_DOMAIN_ROUTED"}],
                         "routed_domains": routed,
                         "corpus_version": state.get("app:corpus_version", "2026.12.2"),
                     }
@@ -144,9 +144,7 @@ class ConditionalResearchFanoutAgent(_BaseAgentClass):
             agent_name = str(getattr(agent, "name", "specialist"))
             parent_branch = getattr(ctx, "branch", None)
             branch_name = (
-                f"{parent_branch}.{agent_name}"
-                if parent_branch
-                else f"{self.name}.{agent_name}"
+                f"{parent_branch}.{agent_name}" if parent_branch else f"{self.name}.{agent_name}"
             )
             branch_ctx = (
                 ctx.model_copy(update={"branch": branch_name})
@@ -155,6 +153,7 @@ class ConditionalResearchFanoutAgent(_BaseAgentClass):
             )
             collected: list[Any] = []
             try:
+
                 async def _drain() -> None:
                     async for ev in agent.run_async(branch_ctx):
                         collected.append(ev)
@@ -184,9 +183,7 @@ class ConditionalResearchFanoutAgent(_BaseAgentClass):
 
             agent_name, events, err = item
             delta_finding: Any = None
-            canonical_key = AGENT_NAME_TO_FINDING_KEY.get(
-                agent_name, f"temp:finding_{agent_name}"
-            )
+            canonical_key = AGENT_NAME_TO_FINDING_KEY.get(agent_name, f"temp:finding_{agent_name}")
             legacy_key = f"temp:_orch_findings_{agent_name}"
 
             for ev in events:

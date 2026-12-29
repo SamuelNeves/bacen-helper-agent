@@ -191,9 +191,7 @@ def main(argv: list[str] | None = None) -> int:
         errors.append(f"Workflows directory not found: {workflows_dir}")
         workflow_files: list[Path] = []
     else:
-        workflow_files = sorted(
-            [*workflows_dir.glob("*.yml"), *workflows_dir.glob("*.yaml")]
-        )
+        workflow_files = sorted([*workflows_dir.glob("*.yml"), *workflows_dir.glob("*.yaml")])
         if not workflow_files:
             errors.append(f"No workflow files found under {workflows_dir}")
         for wf in workflow_files:

@@ -9,17 +9,32 @@ from evals.metrics.citation_precision import MetricResult
 
 # Canonical vetted Google Cloud services & security controls aligned with SPEC-01 / SPEC-05.
 VETTED_GCP_CONTROLS: dict[str, tuple[str, ...]] = {
-    "Cloud KMS CMEK": ("cloud kms", "cmek", "customer-managed encryption", "chaves gerenciadas pelo cliente"),
+    "Cloud KMS CMEK": (
+        "cloud kms",
+        "cmek",
+        "customer-managed encryption",
+        "chaves gerenciadas pelo cliente",
+    ),
     "Cloud HSM": ("cloud hsm", "hsm"),
     "Cloud EKM": ("cloud ekm", "ekm", "external key manager"),
     "VPC Service Controls": ("vpc service controls", "vpc-sc", "vpc sc"),
-    "Organization Policy": ("organization policy", "organization policies", "org policy", "política organizacional", "resource location"),
+    "Organization Policy": (
+        "organization policy",
+        "organization policies",
+        "org policy",
+        "política organizacional",
+        "resource location",
+    ),
     "Cloud Audit Logs": ("cloud audit logs", "audit logs", "logs de auditoria"),
     "Cloud Logging": ("cloud logging", "log bucket", "locked log", "bucket lock"),
     "Cloud Storage Retention Lock": ("retention lock", "bucket lock", "worm", "cloud storage"),
     "Cloud Armor": ("cloud armor", "waf"),
     "Apigee": ("apigee", "apigee x"),
-    "Certificate Authority Service": ("certificate authority service", "cas", "certificate manager"),
+    "Certificate Authority Service": (
+        "certificate authority service",
+        "cas",
+        "certificate manager",
+    ),
     "Security Command Center": ("security command center", "scc"),
     "Google SecOps": ("google secops", "chronicle", "secops"),
     "Sensitive Data Protection": ("sensitive data protection", "cloud dlp", "dlp"),
@@ -42,7 +57,12 @@ VETTED_GCP_CONTROLS: dict[str, tuple[str, ...]] = {
     "Secret Manager": ("secret manager",),
     "Model Armor": ("model armor",),
     "reCAPTCHA": ("recaptcha",),
-    "Financial Services Contract Addendum": ("financial services contract", "compliance addendum", "adendo contratual", "addendum"),
+    "Financial Services Contract Addendum": (
+        "financial services contract",
+        "compliance addendum",
+        "adendo contratual",
+        "addendum",
+    ),
     "southamerica-east1": ("southamerica-east1", "são paulo"),
 }
 

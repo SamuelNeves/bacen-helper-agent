@@ -31,9 +31,7 @@ def _norm_regex_variants(norm_id: str) -> re.Pattern[str]:
     info = CANONICAL_NORMS.get(norm_id)
     if info is None:
         return re.compile(re.escape(norm_id), flags=re.IGNORECASE)
-    dotted = (
-        f"{info.number[:-3]}\\.?{info.number[-3:]}" if len(info.number) >= 4 else info.number
-    )
+    dotted = f"{info.number[:-3]}\\.?{info.number[-3:]}" if len(info.number) >= 4 else info.number
     return re.compile(
         rf"(?i)(?:{re.escape(norm_id)}|\b(?:cmn|bcb|circular|conjunta)\s+(?:n[º°.]?\s*)?{dotted}(?:/{info.year})?\b)"
     )
@@ -96,7 +94,11 @@ def evaluate_vigencia_accuracy(
         if info and info.replaced_by and info.replaced_by not in cited:
             # Allow replacement via IP mirror if entity is IP (e.g. CMN 4658 -> BCB 85 + CMN 4893)
             inst_type = str(case_metadata.get("institution_type", ""))
-            if not (rev_norm == "RES_CMN_4658_2018" and inst_type in _IP_ENTITIES and "RES_BCB_85_2021" in cited):
+            if not (
+                rev_norm == "RES_CMN_4658_2018"
+                and inst_type in _IP_ENTITIES
+                and "RES_BCB_85_2021" in cited
+            ):
                 failures.append(
                     f"Revoked norm {rev_norm} missing citation to replacement norm {info.replaced_by}."
                 )

@@ -39,6 +39,12 @@ variable "github_repository" {
   description = "Full GitHub repository identifier (owner/repo) permitted to authenticate via WIF."
 }
 
+variable "github_repository_name" {
+  type        = string
+  description = "GitHub repository short name used for strict OIDC assertion.sub pinning."
+  default     = "bacen-helper-agent"
+}
+
 variable "github_environment_name" {
   type        = string
   description = "GitHub Protected Environment name (staging or production) matched in WIF condition."

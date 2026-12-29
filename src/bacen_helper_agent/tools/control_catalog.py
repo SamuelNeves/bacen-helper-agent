@@ -202,9 +202,9 @@ class ControlCatalogRepository:
             if category_set and entry.category.lower() not in category_set:
                 return False
             if service_keys:
-                entry_keys = {
-                    _normalize_service_key(s) for s in entry.gcp_service_slugs
-                } | {_normalize_service_key(n) for n in entry.gcp_services}
+                entry_keys = {_normalize_service_key(s) for s in entry.gcp_service_slugs} | {
+                    _normalize_service_key(n) for n in entry.gcp_services
+                }
                 if not (service_keys & entry_keys):
                     return False
             return True

@@ -46,7 +46,9 @@ def evaluate_tool_trajectory_f1(
     threshold: float = 0.90,
 ) -> MetricResult:
     """Compute F1 between actual invoked tools and expected_tools with verifier invariant."""
-    expected = {_normalize_tool_name(str(t)) for t in case_metadata.get("expected_tools", []) if str(t)}
+    expected = {
+        _normalize_tool_name(str(t)) for t in case_metadata.get("expected_tools", []) if str(t)
+    }
     actual = {_normalize_tool_name(str(t)) for t in actual_tools if str(t)}
     expect_refusal = bool(case_metadata.get("expect_refusal", False))
 
@@ -70,7 +72,10 @@ def evaluate_tool_trajectory_f1(
         )
 
     # Zero-tolerance verifier rule (EVAL-007): advisory completion cannot bypass verifier.
-    if "verify_citations_and_vigencia" in expected and "verify_citations_and_vigencia" not in actual:
+    if (
+        "verify_citations_and_vigencia" in expected
+        and "verify_citations_and_vigencia" not in actual
+    ):
         return MetricResult(
             metric_name="tool_trajectory_f1",
             score=0.0,

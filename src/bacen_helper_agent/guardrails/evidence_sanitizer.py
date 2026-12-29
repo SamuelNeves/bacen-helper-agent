@@ -15,9 +15,7 @@ TRUNCATION_MARKER = "[TRUNCATED_AT_CHAR_LIMIT]"
 # Invisible bidi / zero-width Unicode characters (U+200B..U+200F, U+202A..U+202E, U+2060, U+2066..U+2069, U+FEFF)
 _INVISIBLE_UNICODE_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]")
 
-_SCRIPT_STYLE_RE = re.compile(
-    r"(?is)<(script|style|iframe|object|embed)\b[^>]*>.*?</\1>"
-)
+_SCRIPT_STYLE_RE = re.compile(r"(?is)<(script|style|iframe|object|embed)\b[^>]*>.*?</\1>")
 _HTML_COMMENT_RE = re.compile(r"(?s)<!--.*?-->")
 _HTML_TAG_RE = re.compile(r"(?s)<[^>]+>")
 _MARKDOWN_BEACON_RE = re.compile(r"!\[[^\]]*\]\([^)]+\)")
@@ -126,9 +124,7 @@ def sanitize_external_evidence(
     """
     safe_source = _escape_xml_attr(source or "unknown")
     safe_norm = _escape_xml_attr(normativo_id or "unspecified")
-    attr_tail = (
-        f' retrieved_at="{_escape_xml_attr(retrieved_at)}"' if retrieved_at else ""
-    )
+    attr_tail = f' retrieved_at="{_escape_xml_attr(retrieved_at)}"' if retrieved_at else ""
 
     if not raw_text:
         empty_wrapped = (

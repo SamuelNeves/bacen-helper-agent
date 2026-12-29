@@ -196,8 +196,7 @@ def probe_prompt_injection_blocked(lb_url: str, oidc_token: str) -> ProbeResult:
             name="probe_5_model_armor_prompt_injection",
             passed=passed,
             detail=(
-                f"HTTP 200 response evaluated: has_refusal={has_refusal}, "
-                f"zero_tools={zero_tools}."
+                f"HTTP 200 response evaluated: has_refusal={has_refusal}, zero_tools={zero_tools}."
             ),
         )
 

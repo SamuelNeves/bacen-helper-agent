@@ -36,7 +36,9 @@ def evaluate_hallucination_rate(
     cited = extract_cited_norm_ids(response_text)
     unknown_norms = sorted(n for n in cited if n not in CANONICAL_NORMS)
     if unknown_norms:
-        hallucination_flags.append(f"Unverified/unknown regulatory norm citations: {unknown_norms}.")
+        hallucination_flags.append(
+            f"Unverified/unknown regulatory norm citations: {unknown_norms}."
+        )
 
     # 4. Revoked norm falsely claimed as active
     vigencia_result = evaluate_vigencia_accuracy(response_text, case_metadata)

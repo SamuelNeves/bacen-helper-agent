@@ -423,7 +423,10 @@ _GROUNDED_CONTROLS: tuple[_GroundedGcpControl, ...] = (
         domain=SpecialistBucket.CYBER_CLOUD,
         gcp_services=("Organization Policy Service", "Assured Workloads", "Cloud KMS"),
         gcp_slugs=("organization-policy", "assured-workloads", "cloud-kms"),
-        org_policies=("constraints/gcp.resourceLocations", "constraints/gcp.restrictCmekCryptoKeyProjects"),
+        org_policies=(
+            "constraints/gcp.resourceLocations",
+            "constraints/gcp.restrictCmekCryptoKeyProjects",
+        ),
         pt_pattern=(
             "Aplicar `constraints/gcp.resourceLocations` fixando workloads primários em "
             "`southamerica-east1` (São Paulo) dentro de folders Assured Workloads, combinando "
@@ -1123,12 +1126,7 @@ def _select_grounded_norms_for_domain(
             if "85/2021" in lowered or "bcb 85" in lowered or "538/2025" in lowered:
                 selected.append(_GROUNDED_NORMATIVOS["RES-BCB-85-2021"])
                 selected.append(_GROUNDED_NORMATIVOS["RES-BCB-538-2025"])
-            if (
-                "4.893" in lowered
-                or "4893" in lowered
-                or "5.274" in lowered
-                or not selected
-            ):
+            if "4.893" in lowered or "4893" in lowered or "5.274" in lowered or not selected:
                 selected.append(_GROUNDED_NORMATIVOS["RES-CMN-4893-2021"])
                 selected.append(_GROUNDED_NORMATIVOS["RES-CMN-5274-2025"])
             if (
@@ -1140,16 +1138,33 @@ def _select_grounded_norms_for_domain(
                 selected.append(_GROUNDED_NORMATIVOS["RES-BCB-85-2021"])
 
     elif domain == SpecialistBucket.PIX_OPENFINANCE:
-        has_pix = bool(re.search(r"(?i)\b(?:pix|spi|dict|med|rsfn|psti|1/2020|403/2024|496/2025)\b", user_text))
-        has_of = bool(re.search(r"(?i)\b(?:open\s+finance|open\s+banking|conjunta|21/2026|32/2020|fapi|apigee|integradora)\b", user_text))
+        has_pix = bool(
+            re.search(r"(?i)\b(?:pix|spi|dict|med|rsfn|psti|1/2020|403/2024|496/2025)\b", user_text)
+        )
+        has_of = bool(
+            re.search(
+                r"(?i)\b(?:open\s+finance|open\s+banking|conjunta|21/2026|32/2020|fapi|apigee|integradora)\b",
+                user_text,
+            )
+        )
         if has_pix or not has_of:
             selected.append(_GROUNDED_NORMATIVOS["RES-BCB-1-2020"])
         if has_of:
             selected.append(_GROUNDED_NORMATIVOS["RES-CONJ-1-2020"])
 
     elif domain == SpecialistBucket.OPRISK_BCM_LGPD:
-        has_lgpd = bool(re.search(r"(?i)\b(?:lgpd|13\.?709|anpd|15/2024|dados\s+pessoais|personal\s+data|pii|art\.?\s*33|art\.?\s*48|incidente)\b", user_text))
-        has_bcm = bool(re.search(r"(?i)\b(?:risco\s+operacional|operational\s+risk|4\.?557|265/2022|198/2022|bcm|pcn|gcn|continuidade|disaster\s+recovery|\bdr\b|rpo|rto|failover)\b", user_text))
+        has_lgpd = bool(
+            re.search(
+                r"(?i)\b(?:lgpd|13\.?709|anpd|15/2024|dados\s+pessoais|personal\s+data|pii|art\.?\s*33|art\.?\s*48|incidente)\b",
+                user_text,
+            )
+        )
+        has_bcm = bool(
+            re.search(
+                r"(?i)\b(?:risco\s+operacional|operational\s+risk|4\.?557|265/2022|198/2022|bcm|pcn|gcn|continuidade|disaster\s+recovery|\bdr\b|rpo|rto|failover)\b",
+                user_text,
+            )
+        )
         if has_bcm or not has_lgpd:
             if entity_cat == InstitutionCategory.IP:
                 selected.append(_GROUNDED_NORMATIVOS["RES-BCB-265-2022"])
@@ -1182,10 +1197,11 @@ def _synthesize_offline_markdown(
     sections: list[str] = []
 
     # 1. Entity-scoping correction banner when IP/CTVM/SPSAV asks about CMN 4.893/2021.
-    ip_premise_correction = (
-        entity_cat in {InstitutionCategory.IP, InstitutionCategory.CTVM_DTVM_CC, InstitutionCategory.SPSAV}
-        and ("4.893" in lowered or "4893" in lowered)
-    )
+    ip_premise_correction = entity_cat in {
+        InstitutionCategory.IP,
+        InstitutionCategory.CTVM_DTVM_CC,
+        InstitutionCategory.SPSAV,
+    } and ("4.893" in lowered or "4893" in lowered)
     if ip_premise_correction:
         if lang == "en-US":
             sections.append(
@@ -1267,9 +1283,7 @@ def _synthesize_offline_markdown(
             )
 
     scope_heading = (
-        "### Applicable Regulatory Scope"
-        if lang == "en-US"
-        else "### Escopo Regulatório Aplicável"
+        "### Applicable Regulatory Scope" if lang == "en-US" else "### Escopo Regulatório Aplicável"
     )
     sections.append(f"{scope_heading}\n" + "\n".join(scope_lines))
 
@@ -1428,9 +1442,8 @@ def _run_deterministic_verification_check(
             )
 
     # R4: Shared Responsibility & canonical disclaimer must be present.
-    has_disclaimer = (
-        ("parecer jurídico" in lowered or "formal legal advice" in lowered)
-        and ("banco central" in lowered or "bcb" in lowered)
+    has_disclaimer = ("parecer jurídico" in lowered or "formal legal advice" in lowered) and (
+        "banco central" in lowered or "bcb" in lowered
     )
     has_shared_resp = (
         "responsabilidade compartilhada" in lowered or "shared responsibility" in lowered
@@ -1615,7 +1628,9 @@ async def run_advisory_turn_offline(
             tool_name="check_normative_applicability",
             args={
                 "institution_category": entity_cat.value,
-                "institution_type": "instituicao_de_pagamento" if entity_cat == InstitutionCategory.IP else "banco_multiplo",
+                "institution_type": "instituicao_de_pagamento"
+                if entity_cat == InstitutionCategory.IP
+                else "banco_multiplo",
             },
             state=working_state,
             tool_calls_log=tool_calls_log,

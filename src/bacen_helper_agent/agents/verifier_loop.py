@@ -144,9 +144,7 @@ def verifier_after_model_callback(
 
     has_blocking = any(issue.severity == "BLOCKING" for issue in verdict_obj.issues)
     final_status: Literal["PASS", "FAIL"] = (
-        "PASS"
-        if (det_passed and verdict_obj.status == "PASS" and not has_blocking)
-        else "FAIL"
+        "PASS" if (det_passed and verdict_obj.status == "PASS" and not has_blocking) else "FAIL"
     )
     enforced = verdict_obj.model_copy(
         update={
@@ -157,9 +155,7 @@ def verifier_after_model_callback(
     )
 
     state["temp:verifier_verdict"] = enforced.status
-    state["temp:verifier_feedback"] = [
-        issue.model_dump(mode="json") for issue in enforced.issues
-    ]
+    state["temp:verifier_feedback"] = [issue.model_dump(mode="json") for issue in enforced.issues]
     state["temp:_orch_last_verdict"] = enforced.model_dump(mode="json")
     return None
 
@@ -266,7 +262,9 @@ def _extract_blocking_issues(
         severity = str(item.get("severity", "BLOCKING")).upper()
         if severity != "BLOCKING":
             continue
-        rule_id = str(item.get("rule_id") or _map_issue_code_to_rule(str(item.get("issue_code", ""))))
+        rule_id = str(
+            item.get("rule_id") or _map_issue_code_to_rule(str(item.get("issue_code", "")))
+        )
         excerpt = str(item.get("excerpt") or item.get("subject") or "").strip()
         remediation = str(item.get("remediation") or "").strip()
         blocking.append(
@@ -344,9 +342,8 @@ def _append_disclaimer_and_shared_resp(
 
     disclaimer = DISCLAIMER_EN_US if language == "en-US" else DISCLAIMER_PT_BR
     has_disclaimer = (
-        ("parecer jurídico" in output.lower() or "formal legal advice" in output.lower())
-        and ("banco central" in output.lower() or "bcb" in output.lower())
-    )
+        "parecer jurídico" in output.lower() or "formal legal advice" in output.lower()
+    ) and ("banco central" in output.lower() or "bcb" in output.lower())
     if not has_disclaimer:
         output = f"{output}\n\n---\n{disclaimer}"
     return output
@@ -395,9 +392,7 @@ def apply_degraded_safe_output(
         is_substantive = bool(
             stripped and not stripped.startswith("#") and not stripped.startswith("---")
         )
-        matched_excerpt = any(
-            ex.lower() in line.lower() for ex in quarantine_excerpts
-        )
+        matched_excerpt = any(ex.lower() in line.lower() for ex in quarantine_excerpts)
         if is_substantive and matched_excerpt:
             quarantined_count += 1
             if stripped.startswith("|") and stripped.endswith("|"):

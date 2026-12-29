@@ -99,9 +99,7 @@ def load_waivers(waivers_file: Path, today: dt.date) -> tuple[list[dict[str, str
             continue
 
         if expires_on < today:
-            errors.append(
-                f"Waiver entry #{idx} ({check_id}) expired on {expires_on.isoformat()}."
-            )
+            errors.append(f"Waiver entry #{idx} ({check_id}) expired on {expires_on.isoformat()}.")
             continue
 
         if expires_on > max_expiry:

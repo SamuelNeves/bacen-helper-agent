@@ -89,7 +89,9 @@ class CloudLoggingJsonFormatter(logging.Formatter):
         }
 
     def format(self, record: logging.LogRecord) -> str:
-        timestamp = datetime.fromtimestamp(record.created, tz=UTC).isoformat().replace("+00:00", "Z")
+        timestamp = (
+            datetime.fromtimestamp(record.created, tz=UTC).isoformat().replace("+00:00", "Z")
+        )
         severity = _SEVERITY_MAP.get(record.levelno, "DEFAULT")
 
         raw_message = record.getMessage()

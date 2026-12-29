@@ -170,9 +170,7 @@ def evaluate_turn_budget(
     if cumulative_tokens > max_turn_tokens:
         return BudgetDecision(
             action="abort_turn",
-            reason=(
-                f"Turn tokens {cumulative_tokens} exceeded hard ceiling {max_turn_tokens}."
-            ),
+            reason=(f"Turn tokens {cumulative_tokens} exceeded hard ceiling {max_turn_tokens}."),
             utilization_ratio=round(utilization, 4),
         )
     return BudgetDecision(

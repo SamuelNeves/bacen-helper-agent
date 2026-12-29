@@ -417,9 +417,7 @@ def verify_citations_and_vigencia(
         ).model_dump(mode="json")
 
     active_lang_raw = state.get("active_language", "pt-BR") if state is not None else "pt-BR"
-    active_language: Literal["pt-BR", "en-US"] = (
-        "en-US" if active_lang_raw == "en-US" else "pt-BR"
-    )
+    active_language: Literal["pt-BR", "en-US"] = "en-US" if active_lang_raw == "en-US" else "pt-BR"
     iter_raw = state.get("temp:_orch_verification_iter", 1) if state is not None else 1
     iteration = max(1, min(int(iter_raw) if isinstance(iter_raw, int) else 1, 2))
 
@@ -431,9 +429,8 @@ def verify_citations_and_vigencia(
         num = _extract_number_from_record(rec)
         if num:
             grounded_by_num.setdefault(num, []).append(rec)
-        if (
-            rec.get("source_mode") == "corpus_snapshot_fallback"
-            or bool(rec.get("staleness_warning"))
+        if rec.get("source_mode") == "corpus_snapshot_fallback" or bool(
+            rec.get("staleness_warning")
         ):
             degraded_evidence_used = True
 
@@ -467,7 +464,9 @@ def verify_citations_and_vigencia(
         for rec in matched_records:
             if str(rec.get("vigencia_status", "")).upper() == VigenciaStatus.REVOGADA.value:
                 is_known_revoked = True
-                revoked_by_label = str(rec.get("revoked_by") or revoked_by_label or "normativo posterior")
+                revoked_by_label = str(
+                    rec.get("revoked_by") or revoked_by_label or "normativo posterior"
+                )
 
         if is_known_revoked:
             win_start = max(0, match.start() - 140)
@@ -539,7 +538,9 @@ def verify_citations_and_vigencia(
                     display_title=str(primary.get("citation_key") or mention_text)[:200],
                     article_ref=str(primary.get("article_ref") or "Geral")[:120],
                     vigencia_status=vig_status,
-                    source_id=str(primary.get("source_id") or primary.get("chunk_id") or "evidence")[:160],
+                    source_id=str(
+                        primary.get("source_id") or primary.get("chunk_id") or "evidence"
+                    )[:160],
                     live_verified=bool(primary.get("live_verification_performed", False)),
                     canonical_url=str(primary.get("canonical_url") or "")[:300],
                     caveat=str(primary.get("staleness_warning") or "")[:300],
@@ -665,7 +666,9 @@ def verify_citations_and_vigencia(
         state["temp:verifier_verdict"] = verdict_status
         state["temp:verifier_feedback"] = [item.model_dump(mode="json") for item in verdict.issues]
         state["temp:_orch_det_verify_passed"] = deterministic_passed
-        state["temp:cited_normativos"] = [c.model_dump(mode="json") for c in verified_citations[:30]]
+        state["temp:cited_normativos"] = [
+            c.model_dump(mode="json") for c in verified_citations[:30]
+        ]
 
     output = VerifyCitationsAndVigenciaOutput(
         verdict=verdict,

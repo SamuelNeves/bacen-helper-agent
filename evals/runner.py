@@ -368,9 +368,7 @@ async def run_evaluation_suite(
         avg = metric_averages[metric_name]
         min_req = thresholds[metric_name]
         if avg < min_req:
-            threshold_breaches.append(
-                f"{metric_name}: {avg:.4f} < required {min_req:.4f}"
-            )
+            threshold_breaches.append(f"{metric_name}: {avg:.4f} < required {min_req:.4f}")
 
     passed = len(threshold_breaches) == 0
     duration = time.perf_counter() - t_start

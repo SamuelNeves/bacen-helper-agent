@@ -33,36 +33,68 @@ class CanonicalNormInfo:
 
 # Authoritative registry verified against SPEC-01 Section 4 (as of 2026-12-29).
 CANONICAL_NORMS: dict[str, CanonicalNormInfo] = {
-    "RES_CMN_4893_2021": CanonicalNormInfo("RES_CMN_4893_2021", "CMN", "4893", "2021", "VIGENTE_COM_ALTERACOES", 28),
-    "RES_CMN_5117_2024": CanonicalNormInfo("RES_CMN_5117_2024", "CMN", "5117", "2024", "VIGENTE", 12),
-    "RES_CMN_5274_2025": CanonicalNormInfo("RES_CMN_5274_2025", "CMN", "5274", "2025", "VIGENTE", 15),
-    "RES_CMN_4557_2017": CanonicalNormInfo("RES_CMN_4557_2017", "CMN", "4557", "2017", "VIGENTE_COM_ALTERACOES", 68),
-    "RES_CMN_4943_2021": CanonicalNormInfo("RES_CMN_4943_2021", "CMN", "4943", "2021", "VIGENTE", 10),
-    "RES_CMN_5089_2023": CanonicalNormInfo("RES_CMN_5089_2023", "CMN", "5089", "2023", "VIGENTE", 10),
-    "RES_CMN_5187_2024": CanonicalNormInfo("RES_CMN_5187_2024", "CMN", "5187", "2024", "VIGENTE", 10),
-    "RES_CMN_5194_2024": CanonicalNormInfo("RES_CMN_5194_2024", "CMN", "5194", "2024", "VIGENTE", 10),
-    "RES_CMN_5226_2025": CanonicalNormInfo("RES_CMN_5226_2025", "CMN", "5226", "2025", "VIGENTE", 10),
-    "RES_CMN_4968_2021": CanonicalNormInfo("RES_CMN_4968_2021", "CMN", "4968", "2021", "VIGENTE_COM_ALTERACOES", 20),
-    "RES_CMN_5178_2024": CanonicalNormInfo("RES_CMN_5178_2024", "CMN", "5178", "2024", "VIGENTE", 10),
-    "RES_BCB_85_2021": CanonicalNormInfo("RES_BCB_85_2021", "BCB", "85", "2021", "VIGENTE_COM_ALTERACOES", 27),
+    "RES_CMN_4893_2021": CanonicalNormInfo(
+        "RES_CMN_4893_2021", "CMN", "4893", "2021", "VIGENTE_COM_ALTERACOES", 28
+    ),
+    "RES_CMN_5117_2024": CanonicalNormInfo(
+        "RES_CMN_5117_2024", "CMN", "5117", "2024", "VIGENTE", 12
+    ),
+    "RES_CMN_5274_2025": CanonicalNormInfo(
+        "RES_CMN_5274_2025", "CMN", "5274", "2025", "VIGENTE", 15
+    ),
+    "RES_CMN_4557_2017": CanonicalNormInfo(
+        "RES_CMN_4557_2017", "CMN", "4557", "2017", "VIGENTE_COM_ALTERACOES", 68
+    ),
+    "RES_CMN_4943_2021": CanonicalNormInfo(
+        "RES_CMN_4943_2021", "CMN", "4943", "2021", "VIGENTE", 10
+    ),
+    "RES_CMN_5089_2023": CanonicalNormInfo(
+        "RES_CMN_5089_2023", "CMN", "5089", "2023", "VIGENTE", 10
+    ),
+    "RES_CMN_5187_2024": CanonicalNormInfo(
+        "RES_CMN_5187_2024", "CMN", "5187", "2024", "VIGENTE", 10
+    ),
+    "RES_CMN_5194_2024": CanonicalNormInfo(
+        "RES_CMN_5194_2024", "CMN", "5194", "2024", "VIGENTE", 10
+    ),
+    "RES_CMN_5226_2025": CanonicalNormInfo(
+        "RES_CMN_5226_2025", "CMN", "5226", "2025", "VIGENTE", 10
+    ),
+    "RES_CMN_4968_2021": CanonicalNormInfo(
+        "RES_CMN_4968_2021", "CMN", "4968", "2021", "VIGENTE_COM_ALTERACOES", 20
+    ),
+    "RES_CMN_5178_2024": CanonicalNormInfo(
+        "RES_CMN_5178_2024", "CMN", "5178", "2024", "VIGENTE", 10
+    ),
+    "RES_BCB_85_2021": CanonicalNormInfo(
+        "RES_BCB_85_2021", "BCB", "85", "2021", "VIGENTE_COM_ALTERACOES", 27
+    ),
     "RES_BCB_368_2024": CanonicalNormInfo("RES_BCB_368_2024", "BCB", "368", "2024", "VIGENTE", 10),
     "RES_BCB_520_2025": CanonicalNormInfo("RES_BCB_520_2025", "BCB", "520", "2025", "VIGENTE", 45),
     "RES_BCB_538_2025": CanonicalNormInfo("RES_BCB_538_2025", "BCB", "538", "2025", "VIGENTE", 15),
-    "RES_BCB_1_2020": CanonicalNormInfo("RES_BCB_1_2020", "BCB", "1", "2020", "VIGENTE_COM_ALTERACOES", 120),
+    "RES_BCB_1_2020": CanonicalNormInfo(
+        "RES_BCB_1_2020", "BCB", "1", "2020", "VIGENTE_COM_ALTERACOES", 120
+    ),
     "RES_BCB_403_2024": CanonicalNormInfo("RES_BCB_403_2024", "BCB", "403", "2024", "VIGENTE", 15),
     "RES_BCB_496_2025": CanonicalNormInfo("RES_BCB_496_2025", "BCB", "496", "2025", "VIGENTE", 12),
     "RES_BCB_497_2025": CanonicalNormInfo("RES_BCB_497_2025", "BCB", "497", "2025", "VIGENTE", 12),
     "RES_BCB_498_2025": CanonicalNormInfo("RES_BCB_498_2025", "BCB", "498", "2025", "VIGENTE", 40),
     "RES_BCB_32_2020": CanonicalNormInfo("RES_BCB_32_2020", "BCB", "32", "2020", "VIGENTE", 20),
     "RES_BCB_54_2020": CanonicalNormInfo("RES_BCB_54_2020", "BCB", "54", "2020", "VIGENTE", 35),
-    "RES_BCB_198_2022": CanonicalNormInfo("RES_BCB_198_2022", "BCB", "198", "2022", "VIGENTE_COM_ALTERACOES", 35),
+    "RES_BCB_198_2022": CanonicalNormInfo(
+        "RES_BCB_198_2022", "BCB", "198", "2022", "VIGENTE_COM_ALTERACOES", 35
+    ),
     "RES_BCB_448_2024": CanonicalNormInfo("RES_BCB_448_2024", "BCB", "448", "2024", "VIGENTE", 12),
     "RES_BCB_608_2026": CanonicalNormInfo("RES_BCB_608_2026", "BCB", "608", "2026", "VIGENTE", 15),
-    "RES_BCB_265_2022": CanonicalNormInfo("RES_BCB_265_2022", "BCB", "265", "2022", "VIGENTE_COM_ALTERACOES", 55),
+    "RES_BCB_265_2022": CanonicalNormInfo(
+        "RES_BCB_265_2022", "BCB", "265", "2022", "VIGENTE_COM_ALTERACOES", 55
+    ),
     "RES_BCB_332_2023": CanonicalNormInfo("RES_BCB_332_2023", "BCB", "332", "2023", "VIGENTE", 15),
     "RES_BCB_447_2024": CanonicalNormInfo("RES_BCB_447_2024", "BCB", "447", "2024", "VIGENTE", 15),
     "RES_BCB_356_2023": CanonicalNormInfo("RES_BCB_356_2023", "BCB", "356", "2023", "VIGENTE", 45),
-    "RES_CONJ_1_2020": CanonicalNormInfo("RES_CONJ_1_2020", "CONJ", "1", "2020", "VIGENTE_COM_ALTERACOES", 58),
+    "RES_CONJ_1_2020": CanonicalNormInfo(
+        "RES_CONJ_1_2020", "CONJ", "1", "2020", "VIGENTE_COM_ALTERACOES", 58
+    ),
     "RES_CONJ_10_2024": CanonicalNormInfo("RES_CONJ_10_2024", "CONJ", "10", "2024", "VIGENTE", 12),
     "RES_CONJ_18_2025": CanonicalNormInfo("RES_CONJ_18_2025", "CONJ", "18", "2025", "VIGENTE", 10),
     "RES_CONJ_21_2026": CanonicalNormInfo("RES_CONJ_21_2026", "CONJ", "21", "2026", "VIGENTE", 20),
@@ -73,14 +105,30 @@ CANONICAL_NORMS: dict[str, CanonicalNormInfo] = {
     "LEI_13709_2018": CanonicalNormInfo("LEI_13709_2018", "LEI", "13709", "2018", "VIGENTE", 65),
     "RES_ANPD_15_2024": CanonicalNormInfo("RES_ANPD_15_2024", "ANPD", "15", "2024", "VIGENTE", 30),
     # Revoked historical norms tracked for trap detection
-    "RES_CMN_4658_2018": CanonicalNormInfo("RES_CMN_4658_2018", "CMN", "4658", "2018", "REVOGADA", 28, "RES_CMN_4893_2021"),
-    "CIRC_BCB_3909_2018": CanonicalNormInfo("CIRC_BCB_3909_2018", "CIRC", "3909", "2018", "REVOGADA", 28, "RES_BCB_85_2021"),
-    "RES_CMN_2554_1998": CanonicalNormInfo("RES_CMN_2554_1998", "CMN", "2554", "1998", "REVOGADA", 8, "RES_CMN_4968_2021"),
-    "RES_CMN_3056_2002": CanonicalNormInfo("RES_CMN_3056_2002", "CMN", "3056", "2002", "REVOGADA", 10, "RES_CMN_4968_2021"),
-    "RES_CMN_4390_2014": CanonicalNormInfo("RES_CMN_4390_2014", "CMN", "4390", "2014", "REVOGADA", 15, "RES_CMN_4968_2021"),
-    "CIRC_BCB_3640_2013": CanonicalNormInfo("CIRC_BCB_3640_2013", "CIRC", "3640", "2013", "REVOGADA", 25, "RES_BCB_356_2023"),
-    "RES_CMN_3380_2006": CanonicalNormInfo("RES_CMN_3380_2006", "CMN", "3380", "2006", "REVOGADA", 12, "RES_CMN_4557_2017"),
-    "CIRC_BCB_3978_2020": CanonicalNormInfo("CIRC_BCB_3978_2020", "CIRC", "3978", "2020", "VIGENTE", 70),
+    "RES_CMN_4658_2018": CanonicalNormInfo(
+        "RES_CMN_4658_2018", "CMN", "4658", "2018", "REVOGADA", 28, "RES_CMN_4893_2021"
+    ),
+    "CIRC_BCB_3909_2018": CanonicalNormInfo(
+        "CIRC_BCB_3909_2018", "CIRC", "3909", "2018", "REVOGADA", 28, "RES_BCB_85_2021"
+    ),
+    "RES_CMN_2554_1998": CanonicalNormInfo(
+        "RES_CMN_2554_1998", "CMN", "2554", "1998", "REVOGADA", 8, "RES_CMN_4968_2021"
+    ),
+    "RES_CMN_3056_2002": CanonicalNormInfo(
+        "RES_CMN_3056_2002", "CMN", "3056", "2002", "REVOGADA", 10, "RES_CMN_4968_2021"
+    ),
+    "RES_CMN_4390_2014": CanonicalNormInfo(
+        "RES_CMN_4390_2014", "CMN", "4390", "2014", "REVOGADA", 15, "RES_CMN_4968_2021"
+    ),
+    "CIRC_BCB_3640_2013": CanonicalNormInfo(
+        "CIRC_BCB_3640_2013", "CIRC", "3640", "2013", "REVOGADA", 25, "RES_BCB_356_2023"
+    ),
+    "RES_CMN_3380_2006": CanonicalNormInfo(
+        "RES_CMN_3380_2006", "CMN", "3380", "2006", "REVOGADA", 12, "RES_CMN_4557_2017"
+    ),
+    "CIRC_BCB_3978_2020": CanonicalNormInfo(
+        "CIRC_BCB_3978_2020", "CIRC", "3978", "2020", "VIGENTE", 70
+    ),
 }
 
 _NUMBER_BODY_LOOKUP: dict[tuple[str, str], str] = {
@@ -92,13 +140,41 @@ _CANONICAL_ID_RE = re.compile(
 )
 
 _NATURAL_NORM_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("CONJ", re.compile(r"(?i)\bresolu[cç][aã]o\s+conjunta\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?")),
+    (
+        "CONJ",
+        re.compile(
+            r"(?i)\bresolu[cç][aã]o\s+conjunta\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?"
+        ),
+    ),
     ("CONJ", re.compile(r"(?i)\bconjunta\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)/(\d{4})")),
-    ("ANPD", re.compile(r"(?i)\b(?:resolu[cç][aã]o\s+)?(?:cd/)?anpd\s+(?:n[º°.]?\s*)?(\d+)(?:/(\d{4}))?")),
-    ("IN_BCB", re.compile(r"(?i)\b(?:instru[cç][aã]o\s+normativa|in)\s+bcb\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?")),
-    ("CIRC", re.compile(r"(?i)\bcircular(?:\s+bcb)?\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?")),
-    ("CMN", re.compile(r"(?i)\b(?:resolu[cç][aã]o\s+)?cmn\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?")),
-    ("BCB", re.compile(r"(?i)\b(?:resolu[cç][aã]o\s+)?bcb\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?")),
+    (
+        "ANPD",
+        re.compile(
+            r"(?i)\b(?:resolu[cç][aã]o\s+)?(?:cd/)?anpd\s+(?:n[º°.]?\s*)?(\d+)(?:/(\d{4}))?"
+        ),
+    ),
+    (
+        "IN_BCB",
+        re.compile(
+            r"(?i)\b(?:instru[cç][aã]o\s+normativa|in)\s+bcb\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?"
+        ),
+    ),
+    (
+        "CIRC",
+        re.compile(r"(?i)\bcircular(?:\s+bcb)?\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?"),
+    ),
+    (
+        "CMN",
+        re.compile(
+            r"(?i)\b(?:resolu[cç][aã]o\s+)?cmn\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?"
+        ),
+    ),
+    (
+        "BCB",
+        re.compile(
+            r"(?i)\b(?:resolu[cç][aã]o\s+)?bcb\s+(?:n[º°.]?\s*)?(\d+(?:\.\d+)?)(?:/(\d{4}))?"
+        ),
+    ),
     ("LEI", re.compile(r"(?i)\blei(?:\s+federal)?\s+(?:n[º°.]?\s*)?(13\.?709)(?:/(\d{4}))?")),
 )
 
