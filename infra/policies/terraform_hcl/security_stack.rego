@@ -76,7 +76,12 @@ has_logging_cmek(cfg) if {
 
 has_cloud_run_binauthz(cfg) if {
 	ba := first_block(cfg.binary_authorization)
-	ba.evaluation_mode == "PROJECT_SINGLETON_POLICY_ENFORCE"
+	ba.use_default == true
+}
+
+has_cloud_run_binauthz(cfg) if {
+	ba := first_block(cfg.binary_authorization)
+	non_empty_string(ba.policy)
 }
 
 has_cloud_run_cmek(cfg) if {

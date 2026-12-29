@@ -163,7 +163,7 @@ def _sum_int_points(payload: dict[str, object]) -> int:
                 if "int64Value" in val:
                     total += int(val["int64Value"])
                 elif "doubleValue" in val:
-                    total += int(round(float(val["doubleValue"])))
+                    total += round(float(val["doubleValue"]))
     return total
 
 

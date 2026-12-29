@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Any, Generic, Literal, TypeVar
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -126,10 +126,7 @@ class ToolMetadata(StrictModel):
     timestamp_utc: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
-T = TypeVar("T")
-
-
-class ToolResult(BaseModel, Generic[T]):
+class ToolResult[T](BaseModel):
     """Unified deterministic tool response envelope (SPEC-02 Section 5)."""
 
     model_config = ConfigDict(extra="forbid")

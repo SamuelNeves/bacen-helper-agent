@@ -241,7 +241,7 @@ class ModelArmorClient:
                     method(request=request_payload),
                     timeout=self.timeout_s,
                 )
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 last_exc = exc
                 if attempt == 0:
                     await asyncio.sleep(self.retry_backoff_s)
@@ -281,7 +281,7 @@ class ModelArmorClient:
                 mode="live_model_armor",
                 sanitized_text=None if matched else user_text,
             )
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             err_msg = f"{type(exc).__name__}: {exc}"
             # Indirect tool payloads ALWAYS fail closed to trigger vetted RAG fallback.
             if checkpoint == "indirect_tool":
@@ -347,7 +347,7 @@ class ModelArmorClient:
                 mode="live_model_armor",
             )
             return local_check
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             # GUARD-ARMOR-002: Fail-safe local scrubber on egress timeout/5xx; fail-closed on regex hit.
             return self._local_screen_egress(
                 text=response_text,

@@ -83,7 +83,7 @@ def make_adk_event(
         actions_mod = importlib.import_module("google.adk.events.event_actions")
         actions = actions_mod.EventActions(state_delta=delta, escalate=escalate)
         return events_mod.Event(author=author, content=content, actions=actions)
-    except Exception:  # noqa: BLE001
+    except Exception:
         return FallbackEvent(
             author=author,
             content=content,
@@ -163,7 +163,7 @@ class ConditionalResearchFanoutAgent(_BaseAgentClass):
                 return agent_name, collected, None
             except TimeoutError:
                 return agent_name, collected, f"TIMEOUT_AFTER_{self.per_specialist_timeout_s}S"
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 return agent_name, collected, f"SPECIALIST_ERROR:{type(exc).__name__}"
 
         gathered = await asyncio.gather(

@@ -13,7 +13,7 @@ test_compliant_network_and_runtime_pass if {
 				"actions": ["create"],
 				"after": {
 					"ingress": "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER",
-					"binary_authorization": [{"evaluation_mode": "PROJECT_SINGLETON_POLICY_ENFORCE"}],
+					"binary_authorization": [{"use_default": true}],
 					"template": [{"vpc_access": [{"egress": "ALL_TRAFFIC"}]}],
 				},
 			},

@@ -215,7 +215,7 @@ def test_safe_http_blocks_disallowed_urls_schemes_and_ip_literals(blocked_url: s
         "172.16.5.4",  # RFC 1918
         "192.168.1.10",  # RFC 1918
         "100.64.0.1",  # RFC 6598 CGNAT
-        "0.0.0.0",  # Unspecified
+        "0.0.0.0",  # noqa: S104 - SSRF negative test fixture (unspecified IP)
         "::1",  # IPv6 loopback
         "fc00::1",  # IPv6 ULA
         "fe80::1",  # IPv6 link-local

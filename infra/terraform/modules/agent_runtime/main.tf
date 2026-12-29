@@ -4,11 +4,11 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = "~> 6.0"
+      version = "~> 7.0"
     }
     google-beta = {
       source  = "hashicorp/google-beta"
-      version = "~> 6.0"
+      version = "~> 7.0"
     }
   }
 }
@@ -89,7 +89,7 @@ resource "google_project_iam_member" "agent_identity_roles" {
 
   project = var.project_id
   role    = each.value
-  member  = google_vertex_ai_reasoning_engine.bacen_agent[0].spec[0].effective_identity
+  member  = "principal://${google_vertex_ai_reasoning_engine.bacen_agent[0].spec[0].effective_identity}"
 }
 
 resource "google_storage_bucket_iam_member" "agent_corpus_viewer" {
@@ -97,5 +97,5 @@ resource "google_storage_bucket_iam_member" "agent_corpus_viewer" {
 
   bucket = var.corpus_bucket_name
   role   = "roles/storage.objectViewer"
-  member = google_vertex_ai_reasoning_engine.bacen_agent[0].spec[0].effective_identity
+  member = "principal://${google_vertex_ai_reasoning_engine.bacen_agent[0].spec[0].effective_identity}"
 }

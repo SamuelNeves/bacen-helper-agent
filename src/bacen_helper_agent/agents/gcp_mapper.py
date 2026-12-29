@@ -68,7 +68,7 @@ def gcp_mapper_after_model_callback(
                         try:
                             ref = CitedNormativoRef.model_validate(entry)
                             validated.append(ref.model_dump(mode="json"))
-                        except Exception:  # noqa: BLE001
+                        except Exception:
                             validated.append(entry)
                 if validated:
                     state["temp:cited_normativos"] = validated

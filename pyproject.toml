@@ -59,6 +59,9 @@ ignore = [
     "E501",  # long regulatory strings in prompts/datasets
 ]
 
+[tool.ruff.lint.isort]
+known-first-party = ["bacen_helper_agent", "evals"]
+
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S108"]
 "evals/**" = ["S101", "S105", "S106"]
@@ -74,7 +77,9 @@ mypy_path = "src"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 addopts = "-q --strict-markers"
 markers = [
     "unit: Deterministic offline unit tests",

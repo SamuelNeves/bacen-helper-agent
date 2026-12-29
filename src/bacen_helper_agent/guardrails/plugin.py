@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import importlib
+import logging
 import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Literal
@@ -149,7 +150,7 @@ def make_text_content(text: str, role: str = "model") -> Any:
             role=role,
             parts=[genai_types.Part.from_text(text=text)],
         )
-    except Exception:  # noqa: BLE001
+    except Exception:
         return FallbackContent(role=role, parts=[FallbackPart(text=text)])
 
 
@@ -159,7 +160,7 @@ def make_llm_response(text: str) -> Any:
     try:
         mod = importlib.import_module("google.adk.models.llm_response")
         return mod.LlmResponse(content=content)
-    except Exception:  # noqa: BLE001
+    except Exception:
         return FallbackLlmResponse(content=content)
 
 
@@ -201,8 +202,8 @@ def _resolve_agent_tool_acl() -> dict[str, frozenset[str]]:
                 str(agent): frozenset(str(t) for t in allowed)
                 for agent, allowed in acl.items()
             }
-    except Exception:  # noqa: BLE001
-        pass
+    except Exception as exc:
+        logging.getLogger(__name__).debug("Using embedded CANONICAL_AGENT_TOOL_ACL: %s", exc)
     return CANONICAL_AGENT_TOOL_ACL
 
 

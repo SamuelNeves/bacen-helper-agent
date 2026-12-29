@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import logging
 import re
 from dataclasses import dataclass, field
 from typing import Any, Literal
@@ -93,7 +94,7 @@ def build_builtin_planner(thinking_level: ThinkingLevelLiteral) -> Any:
             thinking_level=level_value,
         )
         return planners_mod.BuiltInPlanner(thinking_config=thinking_cfg)
-    except Exception:  # noqa: BLE001
+    except Exception:
         return FallbackBuiltInPlanner(
             thinking_config=FallbackThinkingConfig(
                 include_thoughts=False,
@@ -110,7 +111,7 @@ def build_generate_content_config(temperature: float, max_output_tokens: int) ->
             temperature=temperature,
             max_output_tokens=max_output_tokens,
         )
-    except Exception:  # noqa: BLE001
+    except Exception:
         return FallbackGenerateContentConfig(
             temperature=temperature,
             max_output_tokens=max_output_tokens,
@@ -125,7 +126,7 @@ def resolve_canonical_tools(
     """Load sibling BaseToolset instances or tool functions from bacen_helper_agent.tools."""
     try:
         tools_mod = importlib.import_module("bacen_helper_agent.tools")
-    except Exception:  # noqa: BLE001
+    except Exception:
         return []
 
     resolved: list[Any] = []
@@ -138,8 +139,10 @@ def resolve_canonical_tools(
                 else:
                     resolved.append(ts_cls())
                 continue
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:
+                logging.getLogger(__name__).debug(
+                    "Falling back to direct tool functions for %s: %s", ts_name, exc
+                )
 
     if not resolved:
         for fn_name in function_names:
@@ -194,7 +197,7 @@ def create_llm_agent(
         if after_model_callback is not None:
             kwargs["after_model_callback"] = after_model_callback
         return adk_agents.LlmAgent(**kwargs)
-    except Exception:  # noqa: BLE001
+    except Exception:
         return FallbackLlmAgent(
             name=name,
             model=model,

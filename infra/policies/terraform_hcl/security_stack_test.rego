@@ -35,7 +35,7 @@ test_compliant_hcl_security_stack_passes if {
 			"google_cloud_run_v2_service": {
 				"agent": [{
 					"ingress": "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER",
-					"binary_authorization": [{"evaluation_mode": "PROJECT_SINGLETON_POLICY_ENFORCE"}],
+					"binary_authorization": [{"use_default": true}],
 					"template": [{
 						"encryption_key": "${var.cmek_cloud_run_key_id}",
 						"vpc_access": [{"egress": "ALL_TRAFFIC"}],

@@ -233,7 +233,7 @@ def build_verification_refinement_loop(settings: Settings | None = None) -> Any:
             sub_agents=[verifier, refiner],
             max_iterations=bounded_iters,
         )
-    except Exception:  # noqa: BLE001
+    except Exception:
         return FallbackLoopAgent(
             name="verification_refinement_loop",
             description=(

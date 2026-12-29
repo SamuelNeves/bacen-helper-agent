@@ -13,7 +13,13 @@ has_internal_lb_ingress(rc) if {
 }
 
 has_binauthz_enforced(rc) if {
-	rc.change.after.binary_authorization[0].evaluation_mode == "PROJECT_SINGLETON_POLICY_ENFORCE"
+	rc.change.after.binary_authorization[0].use_default == true
+}
+
+has_binauthz_enforced(rc) if {
+	p := rc.change.after.binary_authorization[0].policy
+	is_string(p)
+	p != ""
 }
 
 has_all_traffic_vpc_egress(rc) if {

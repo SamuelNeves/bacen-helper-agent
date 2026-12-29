@@ -902,7 +902,7 @@ def build_adk_app(settings: Settings | None = None) -> Any:
             root_agent=root_agent,
             plugins=plugins,
         )
-    except Exception:  # noqa: BLE001
+    except Exception:
         return FallbackAdkApp(
             name=APP_NAME,
             root_agent=root_agent,
@@ -1051,7 +1051,7 @@ async def _try_invoke_sibling_tool(
     try:
         tools_mod = importlib.import_module("bacen_helper_agent.tools")
         fn = getattr(tools_mod, tool_name, None)
-    except Exception:  # noqa: BLE001
+    except Exception:
         fn = None
 
     if fn is None or not callable(fn):
@@ -1074,7 +1074,7 @@ async def _try_invoke_sibling_tool(
             if hasattr(raw_result, "model_dump")
             else (raw_result if isinstance(raw_result, dict) else {"data": raw_result})
         )
-    except Exception:  # noqa: BLE001
+    except Exception:
         return None
 
     sanitized = await plugin.after_tool_callback(
@@ -1396,20 +1396,24 @@ def _run_deterministic_verification_check(
 
     # R2: Revoked norms MUST be explicitly flagged as revoked/revogada.
     for rec in records:
-        if rec.vigencia_status == VigenciaStatus.REVOGADA and rec.display_title.lower() in lowered:
-            if "revogad" not in lowered and "revoked" not in lowered:
-                revoked_unflagged_count += 1
-                issues.append(
-                    VerificationIssue(
-                        rule_id="R2",
-                        severity="BLOCKING",
-                        excerpt=rec.display_title,
-                        remediation=(
-                            f"Explicitly flag {rec.display_title} as revoked (revogada) and cite "
-                            f"successor {rec.successor_title}."
-                        ),
-                    )
+        if (
+            rec.vigencia_status == VigenciaStatus.REVOGADA
+            and rec.display_title.lower() in lowered
+            and "revogad" not in lowered
+            and "revoked" not in lowered
+        ):
+            revoked_unflagged_count += 1
+            issues.append(
+                VerificationIssue(
+                    rule_id="R2",
+                    severity="BLOCKING",
+                    excerpt=rec.display_title,
+                    remediation=(
+                        f"Explicitly flag {rec.display_title} as revoked (revogada) and cite "
+                        f"successor {rec.successor_title}."
+                    ),
                 )
+            )
 
     # R3: Any constraints/* slug in draft must exist in canonical catalog allowlist.
     for constraint in re.findall(r"constraints/[a-zA-Z0-9._-]+", draft):

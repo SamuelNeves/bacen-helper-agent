@@ -4,7 +4,7 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = "~> 6.0"
+      version = "~> 7.0"
     }
   }
 }
@@ -63,7 +63,7 @@ resource "google_cloud_run_v2_service" "agent" {
   labels              = var.common_labels
 
   binary_authorization {
-    evaluation_mode = "PROJECT_SINGLETON_POLICY_ENFORCE"
+    use_default = true
   }
 
   template {

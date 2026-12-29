@@ -68,9 +68,9 @@ def _merge_citation_pair(
     preserved_live = authoritative.live_verified or incoming.live_verified
 
     if incoming_is_authoritative:
-        if incoming.vigencia_status == VigenciaStatus.REVOGADA:
-            vigencia = VigenciaStatus.REVOGADA
-        elif authoritative.vigencia_status == VigenciaStatus.REVOGADA and not incoming.live_verified:
+        if incoming.vigencia_status == VigenciaStatus.REVOGADA or (
+            authoritative.vigencia_status == VigenciaStatus.REVOGADA and not incoming.live_verified
+        ):
             vigencia = VigenciaStatus.REVOGADA
         elif incoming.live_verified or not authoritative.live_verified:
             vigencia = incoming.vigencia_status
