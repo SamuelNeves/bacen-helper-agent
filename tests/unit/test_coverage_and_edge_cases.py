@@ -9,16 +9,23 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from google.adk.agents import BaseAgent
 from opentelemetry.sdk.trace.export import SpanExportResult
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.sdk.trace.sampling import Decision
+from pydantic import Field
 
+from bacen_helper_agent.agents.fanout import FallbackEvent, FallbackEventActions
 from bacen_helper_agent.agents.gcp_mapper import gcp_mapper_after_model_callback
 from bacen_helper_agent.agents.intake_router import (
     classify_intent_deterministic,
     detect_entity_category,
+    intake_router_after_model_callback,
 )
-from bacen_helper_agent.agents.root_agent import run_advisory_turn_offline
+from bacen_helper_agent.agents.root_agent import (
+    BacenHelperRootAgent,
+    run_advisory_turn_offline,
+)
 from bacen_helper_agent.agents.verifier_loop import (
     DEGRADED_BANNER_EN_US,
     DEGRADED_BANNER_PT_BR,
@@ -932,3 +939,188 @@ def test_server_session_profile_a2a_and_entity_detection_edges() -> None:
     assert detect_entity_category("Somos um PSTI conectado a RSFN") == InstitutionCategory.PSTI
     assert detect_entity_category("Fintech BaaS parceira") == InstitutionCategory.FINTECH_BAAS
     assert detect_entity_category("Banco comercial S1") == InstitutionCategory.IF_BANCO
+
+
+class _StubStageAgent(BaseAgent):
+    delta: dict[str, Any] = Field(default_factory=dict)
+    escalate: bool = False
+    invocations: int = 0
+
+    async def _run_async_impl(self, ctx: Any) -> Any:
+        self.invocations += 1
+        ctx.session.state.update(self.delta)
+        yield FallbackEvent(
+            author=self.name,
+            actions=FallbackEventActions(state_delta=dict(self.delta), escalate=self.escalate),
+        )
+
+    async def run_async(self, parent_context: Any) -> Any:
+        async for ev in self._run_async_impl(parent_context):
+            yield ev
+
+
+@dataclass
+class _RootStubSession:
+    state: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class _RootStubCtx:
+    session: _RootStubSession
+    user_content: Any = None
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_root_agent_orchestration_branches_and_intake_callback() -> None:
+    # 1. intake_router_after_model_callback: fenced JSON + malformed fallback
+    router_ctx = _MockCallbackContext(
+        agent_name="intake_router_agent",
+        state={"temp:_orch_user_input": "Requisitos da CMN 4.893/2021 no Cloud KMS"},
+    )
+    fenced = (
+        "```json\n"
+        '{"intent_type": "REGULATORY_GCP_QA", "detected_language": "pt-BR", '
+        '"routed_domains": ["cyber_cloud"], "requires_gcp_mapping": true}\n'
+        "```"
+    )
+    intake_router_after_model_callback(router_ctx, make_llm_response(fenced))
+    assert router_ctx.state["temp:routed_domains"] == ["cyber_cloud"]
+
+    bad_ctx = _MockCallbackContext(
+        agent_name="intake_router_agent",
+        state={"temp:_orch_user_input": "Requisitos da BCB 85/2021 para IP no GCP"},
+    )
+    intake_router_after_model_callback(bad_ctx, make_llm_response("{malformed"))
+    assert "cyber_cloud" in bad_ctx.state["temp:routed_domains"]
+
+    # 2. BacenHelperRootAgent fast-path bypass (skips fanout/mapper/verifier)
+    intake_fast = _StubStageAgent(
+        name="intake_router_agent",
+        delta={
+            "temp:intent_classification": {"intent_type": "OUT_OF_SCOPE_REFUSAL"},
+            "active_language": "en-US",
+        },
+    )
+    fanout_fast = _StubStageAgent(name="regulatory_research_fanout")
+    mapper_fast = _StubStageAgent(name="gcp_architect_mapper")
+    loop_fast = _StubStageAgent(name="verification_refinement_loop")
+    root_fast = BacenHelperRootAgent(
+        name="bacen_helper_root",
+        sub_agents=[intake_fast, fanout_fast, mapper_fast, loop_fast],
+    )
+    fast_ctx = _RootStubCtx(
+        session=_RootStubSession(),
+        user_content=make_text_content("Scan our live GCP cluster"),
+    )
+    fast_events = [ev async for ev in root_fast._run_async_impl(fast_ctx)]
+    assert len(fast_events) >= 1 and fanout_fast.invocations == 0
+
+    # 3. Full pipeline with escalation containment + approved PASS
+    intake_ok = _StubStageAgent(
+        name="intake_router_agent",
+        delta={
+            "temp:intent_classification": {"intent_type": "REGULATORY_GCP_QA"},
+            "active_language": "pt-BR",
+        },
+    )
+    fanout_ok = _StubStageAgent(
+        name="regulatory_research_fanout",
+        delta={
+            "temp:specialist_findings": {
+                "domains": {"cyber_cloud": {"normativos": ["Resolucao CMN 4.893/2021"]}}
+            }
+        },
+    )
+    mapper_ok = _StubStageAgent(
+        name="gcp_architect_mapper",
+        delta={"temp:draft_response": "Resposta verificada CMN 4.893/2021."},
+    )
+    loop_ok = _StubStageAgent(
+        name="verification_refinement_loop",
+        delta={"temp:_orch_approved": True},
+        escalate=True,
+    )
+    root_ok = BacenHelperRootAgent(
+        name="bacen_helper_root",
+        sub_agents=[intake_ok, fanout_ok, mapper_ok, loop_ok],
+    )
+    ok_ctx = _RootStubCtx(
+        session=_RootStubSession(),
+        user_content=make_text_content("CMN 4.893/2021 no Cloud KMS"),
+    )
+    ok_events = [ev async for ev in root_ok._run_async_impl(ok_ctx)]
+    assert len(ok_events) >= 1
+    assert all(not getattr(getattr(ev, "actions", None), "escalate", False) for ev in ok_events)
+
+    # 4. Unapproved loop triggers Degraded Safe Output
+    root_deg = BacenHelperRootAgent(
+        name="bacen_helper_root",
+        sub_agents=[
+            _StubStageAgent(
+                name="intake_router_agent",
+                delta={
+                    "temp:intent_classification": {"intent_type": "REGULATORY_GCP_QA"},
+                    "active_language": "pt-BR",
+                },
+            ),
+            _StubStageAgent(
+                name="regulatory_research_fanout",
+                delta={
+                    "temp:specialist_findings": {
+                        "domains": {"cyber_cloud": {"normativos": ["Resolucao CMN 4.893/2021"]}}
+                    }
+                },
+            ),
+            _StubStageAgent(
+                name="gcp_architect_mapper",
+                delta={"temp:draft_response": "Art. 99 da CMN 4.893/2021."},
+            ),
+            _StubStageAgent(
+                name="verification_refinement_loop",
+                delta={
+                    "temp:_orch_approved": False,
+                    "temp:verifier_feedback": [
+                        {
+                            "rule_id": "R1",
+                            "severity": "BLOCKING",
+                            "excerpt": "Art. 99",
+                            "remediation": "Fix citation.",
+                        }
+                    ],
+                },
+            ),
+        ],
+    )
+    deg_ctx = _RootStubCtx(
+        session=_RootStubSession(),
+        user_content=make_text_content("CMN 4.893/2021"),
+    )
+    _ = [ev async for ev in root_deg._run_async_impl(deg_ctx)]
+    assert deg_ctx.session.state.get("temp:_orch_degraded_mode") is True
+
+    # 5. Empty fanout domains returns unavailability message cleanly
+    root_empty = BacenHelperRootAgent(
+        name="bacen_helper_root",
+        sub_agents=[
+            _StubStageAgent(
+                name="intake_router_agent",
+                delta={
+                    "temp:intent_classification": {"intent_type": "REGULATORY_GCP_QA"},
+                    "active_language": "pt-BR",
+                },
+            ),
+            _StubStageAgent(
+                name="regulatory_research_fanout",
+                delta={"temp:specialist_findings": {"domains": {}}},
+            ),
+            _StubStageAgent(name="gcp_architect_mapper"),
+            _StubStageAgent(name="verification_refinement_loop"),
+        ],
+    )
+    empty_ctx = _RootStubCtx(
+        session=_RootStubSession(),
+        user_content=make_text_content("CMN 4.893/2021"),
+    )
+    empty_events = [ev async for ev in root_empty._run_async_impl(empty_ctx)]
+    assert len(empty_events) >= 1
