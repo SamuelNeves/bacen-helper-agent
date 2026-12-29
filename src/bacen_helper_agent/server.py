@@ -1114,7 +1114,28 @@ def create_app(
         request.state.trace_id = trace_id
         request.state.request_id = request_id
 
-        response = await call_next(request)
+        if request.url.path.startswith("/v1/") or request.url.path.startswith("/a2a/"):
+            try:
+                _authenticate_request(request, runtime.settings)
+            except _ProblemError as exc:
+                response: Response = JSONResponse(
+                    status_code=exc.status_code,
+                    media_type="application/problem+json",
+                    headers=exc.headers,
+                    content={
+                        "type": f"https://bacen-helper-agent.local/errors/{exc.error_code}",
+                        "title": exc.title,
+                        "status": exc.status_code,
+                        "detail": exc.detail,
+                        "error_code": exc.error_code,
+                        "trace_id": trace_id,
+                    },
+                )
+            else:
+                response = await call_next(request)
+        else:
+            response = await call_next(request)
+
         response.headers["X-Trace-Id"] = trace_id
         response.headers["X-Request-Id"] = request_id
         response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"

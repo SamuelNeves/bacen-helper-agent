@@ -50,7 +50,7 @@ _CREDENTIAL_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
     (
         "gcp_api_key",
-        re.compile(r"\bAIza[0-9A-Za-z\-_]{35}\b"),
+        re.compile(r"\bAIza[0-9A-Za-z\-_]{35,}\b"),
     ),
     (
         "github_token",

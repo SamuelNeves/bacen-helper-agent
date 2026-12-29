@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import pytest
+from google.adk.agents import BaseAgent
+from pydantic import Field
 
 from bacen_helper_agent.agent import app as adk_app
 from bacen_helper_agent.agent import root_agent as adk_root_agent
@@ -82,19 +84,17 @@ class _StubInvocationContext:
         )
 
 
-@dataclass
-class _StubSpecialistAgent:
-    name: str
+class _StubSpecialistAgent(BaseAgent):
     finding_key: str
     delay_s: float = 0.0
     raise_error: bool = False
     invocations: int = 0
-    observed_branches: list[str] = field(default_factory=list)
+    observed_branches: list[str] = Field(default_factory=list)
 
-    async def run_async(self, ctx: _StubInvocationContext) -> Any:
+    async def _run_async_impl(self, ctx: Any) -> Any:
         self.invocations += 1
-        if ctx.branch is not None:
-            self.observed_branches.append(ctx.branch)
+        if getattr(ctx, "branch", None) is not None:
+            self.observed_branches.append(str(ctx.branch))
         if self.delay_s > 0:
             await asyncio.sleep(self.delay_s)
         if self.raise_error:
@@ -105,6 +105,10 @@ class _StubSpecialistAgent:
             author=self.name,
             actions=FallbackEventActions(state_delta={self.finding_key: payload}),
         )
+
+    async def run_async(self, parent_context: Any) -> Any:
+        async for ev in self._run_async_impl(parent_context):
+            yield ev
 
 
 # ---------------------------------------------------------------------------
@@ -474,7 +478,7 @@ async def test_conditional_fanout_skips_unrouted_and_isolates_timeouts() -> None
     ctx = _StubInvocationContext(session=session)
 
     merged_delta: dict[str, Any] = {}
-    async for ev in fanout.run_async(ctx):
+    async for ev in fanout._run_async_impl(ctx):
         if ev.actions.state_delta:
             session.state.update(ev.actions.state_delta)
             merged_delta.update(ev.actions.state_delta)

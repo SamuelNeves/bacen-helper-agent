@@ -220,7 +220,9 @@ def get_institution_profile(
                 code=ToolErrorCode.ERR_SCHEMA_VALIDATION,
                 message=f"Schema validation failed for {tool_name}.",
                 retryable=False,
-                details={"validation_errors": exc.errors(include_url=False)[:5]},
+                details={
+                    "validation_errors": exc.errors(include_url=False, include_context=False)[:5]
+                },
             ),
             metadata=ToolMetadata(
                 tool_name=tool_name,
@@ -382,7 +384,9 @@ def update_institution_profile(
                 code=ToolErrorCode.ERR_SCHEMA_VALIDATION,
                 message=f"Schema validation failed for {tool_name}.",
                 retryable=False,
-                details={"validation_errors": exc.errors(include_url=False)[:5]},
+                details={
+                    "validation_errors": exc.errors(include_url=False, include_context=False)[:5]
+                },
             ),
             metadata=ToolMetadata(
                 tool_name=tool_name,
