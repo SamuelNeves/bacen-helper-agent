@@ -18,29 +18,29 @@ MAX_RESPONSE_BYTES: int = 2 * 1024 * 1024  # 2 MiB
 DEFAULT_USER_AGENT: str = "bacen-helper-agent/1.0 (+https://github.com/bacen-helper-agent)"
 
 BLOCKED_IPV4_NETWORKS: tuple[ipaddress.IPv4Network, ...] = (
-    ipaddress.ip_network("0.0.0.0/8"),
-    ipaddress.ip_network("10.0.0.0/8"),  # RFC 1918
-    ipaddress.ip_network("100.64.0.0/10"),  # RFC 6598 CGNAT
-    ipaddress.ip_network("127.0.0.0/8"),  # Loopback
-    ipaddress.ip_network("169.254.0.0/16"),  # Link-local / Cloud Metadata
-    ipaddress.ip_network("172.16.0.0/12"),  # RFC 1918
-    ipaddress.ip_network("192.0.0.0/24"),  # IETF Protocol Assignments
-    ipaddress.ip_network("192.0.2.0/24"),  # TEST-NET-1
-    ipaddress.ip_network("192.168.0.0/16"),  # RFC 1918
-    ipaddress.ip_network("198.18.0.0/15"),  # Benchmarking
-    ipaddress.ip_network("198.51.100.0/24"),  # TEST-NET-2
-    ipaddress.ip_network("203.0.113.0/24"),  # TEST-NET-3
-    ipaddress.ip_network("224.0.0.0/4"),  # Multicast
-    ipaddress.ip_network("240.0.0.0/4"),  # Reserved
+    ipaddress.IPv4Network("0.0.0.0/8"),
+    ipaddress.IPv4Network("10.0.0.0/8"),  # RFC 1918
+    ipaddress.IPv4Network("100.64.0.0/10"),  # RFC 6598 CGNAT
+    ipaddress.IPv4Network("127.0.0.0/8"),  # Loopback
+    ipaddress.IPv4Network("169.254.0.0/16"),  # Link-local / Cloud Metadata
+    ipaddress.IPv4Network("172.16.0.0/12"),  # RFC 1918
+    ipaddress.IPv4Network("192.0.0.0/24"),  # IETF Protocol Assignments
+    ipaddress.IPv4Network("192.0.2.0/24"),  # TEST-NET-1
+    ipaddress.IPv4Network("192.168.0.0/16"),  # RFC 1918
+    ipaddress.IPv4Network("198.18.0.0/15"),  # Benchmarking
+    ipaddress.IPv4Network("198.51.100.0/24"),  # TEST-NET-2
+    ipaddress.IPv4Network("203.0.113.0/24"),  # TEST-NET-3
+    ipaddress.IPv4Network("224.0.0.0/4"),  # Multicast
+    ipaddress.IPv4Network("240.0.0.0/4"),  # Reserved
 )
 
 BLOCKED_IPV6_NETWORKS: tuple[ipaddress.IPv6Network, ...] = (
-    ipaddress.ip_network("::/128"),  # Unspecified
-    ipaddress.ip_network("::1/128"),  # Loopback
-    ipaddress.ip_network("fc00::/7"),  # ULA
-    ipaddress.ip_network("fe80::/10"),  # Link-local
-    ipaddress.ip_network("ff00::/8"),  # Multicast
-    ipaddress.ip_network("2001:db8::/32"),  # Documentation
+    ipaddress.IPv6Network("::/128"),  # Unspecified
+    ipaddress.IPv6Network("::1/128"),  # Loopback
+    ipaddress.IPv6Network("fc00::/7"),  # ULA
+    ipaddress.IPv6Network("fe80::/10"),  # Link-local
+    ipaddress.IPv6Network("ff00::/8"),  # Multicast
+    ipaddress.IPv6Network("2001:db8::/32"),  # Documentation
 )
 
 DnsResolver = Callable[[str, int, int, int], Sequence[tuple[Any, ...]]]

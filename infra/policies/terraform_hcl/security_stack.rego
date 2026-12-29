@@ -20,7 +20,7 @@ non_empty_string(v) if {
 	v != ""
 }
 
-resources_of_type(rtype) contains {"name": name, "config": cfg} if {
+resources_of_type(rtype) := {{"name": name, "config": cfg} |
 	some name, raw in input.resource[rtype]
 	cfg := first_block(raw)
 }

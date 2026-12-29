@@ -207,7 +207,8 @@ jobs:
         run: |
           set -euo pipefail
           conftest verify --policy infra/policies
-          conftest test infra/terraform \
+          mapfile -t TF_FILES < <(find infra/terraform -path '*/.terraform' -prune -o -name '*.tf' -print | sort)
+          conftest test "${TF_FILES[@]}" \
             --parser hcl2 \
             --policy infra/policies/terraform_hcl \
             --all-namespaces

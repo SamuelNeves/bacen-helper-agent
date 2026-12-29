@@ -133,7 +133,7 @@ def _serialize_event_for_storage(event: Any, persisted_delta: dict[str, Any]) ->
         raw_ts = getattr(event, "timestamp", None)
         timestamp = float(raw_ts) if isinstance(raw_ts, int | float) else time.time()
         raw_content = getattr(event, "content", None)
-        if hasattr(raw_content, "model_dump"):
+        if raw_content is not None and hasattr(raw_content, "model_dump"):
             content = raw_content.model_dump(mode="json")
         else:
             content = raw_content

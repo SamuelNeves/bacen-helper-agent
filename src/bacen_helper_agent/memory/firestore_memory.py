@@ -415,7 +415,7 @@ class FirestoreVectorMemoryService:
                 ):
                     continue
                 raw_embedding = raw.get("embedding")
-                if hasattr(raw_embedding, "to_map_value"):
+                if raw_embedding is not None and hasattr(raw_embedding, "to_map_value"):
                     vec_values = list(raw_embedding)
                 elif isinstance(raw_embedding, list):
                     vec_values = [float(v) for v in raw_embedding]

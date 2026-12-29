@@ -513,7 +513,8 @@ def _normalize_advisory_output(
         iterations_raw = data.get("iterations", 1)
     iterations = max(0, min(2, int(iterations_raw)))
 
-    inner_state = data.get("state") if isinstance(data.get("state"), dict) else {}
+    raw_inner_state = data.get("state")
+    inner_state: dict[str, Any] = raw_inner_state if isinstance(raw_inner_state, dict) else {}
     resolved_corpus = str(
         data.get("corpus_version") or inner_state.get(APP_CORPUS_VERSION) or corpus_version
     )
@@ -902,7 +903,7 @@ def _build_adk_event_if_available(
     actions_cls = getattr(events_mod, "EventActions", None)
     content_cls = getattr(genai_types, "Content", None)
     part_cls = getattr(genai_types, "Part", None)
-    if not all((event_cls, actions_cls, content_cls, part_cls)):
+    if event_cls is None or actions_cls is None or content_cls is None or part_cls is None:
         return None
     return event_cls(
         invocation_id=f"inv_{uuid4().hex[:16]}",

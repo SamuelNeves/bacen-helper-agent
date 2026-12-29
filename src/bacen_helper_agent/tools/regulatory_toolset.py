@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from pydantic import Field, ValidationError
 
@@ -319,7 +319,7 @@ async def search_bacen_regulations(
     _record_evidence_in_state(tool_context, evidence)
 
     latency_ms = round((time.perf_counter() - started) * 1000.0, 2)
-    status = "degraded" if cb_open else "ok"
+    status: Literal["ok", "degraded", "error"] = "degraded" if cb_open else "ok"
     error = (
         ToolError(
             code=ToolErrorCode.ERR_CIRCUIT_OPEN,

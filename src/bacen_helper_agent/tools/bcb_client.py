@@ -524,7 +524,7 @@ class BcbNormativosClient:
                     last_error_code = ToolErrorCode.ERR_UPSTREAM_UNAVAILABLE
                     last_reason = f"http_{status_code}"
                 elif status_code == 200:
-                    record = self._parse_live_payload(
+                    parsed_record = self._parse_live_payload(
                         payload,
                         normativo_type=normativo_type,
                         normativo_number=normalized_num,
@@ -532,7 +532,7 @@ class BcbNormativosClient:
                         include_vinculos=include_vinculos,
                     )
                     self._circuit_breaker.record_success()
-                    if record is None:
+                    if parsed_record is None:
                         self._cache[cache_key] = _CacheEntry(
                             expires_at=time.monotonic() + self._negative_ttl_s,
                             record=None,
@@ -547,12 +547,12 @@ class BcbNormativosClient:
                         )
                     self._cache[cache_key] = _CacheEntry(
                         expires_at=time.monotonic() + self._positive_ttl_s,
-                        record=record,
+                        record=parsed_record,
                     )
                     return BcbLookupOutcome(
                         status="ok",
                         source_mode="live_bcb",
-                        record=record,
+                        record=parsed_record,
                     )
                 else:
                     last_error_code = ToolErrorCode.ERR_UPSTREAM_UNAVAILABLE
